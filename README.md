@@ -17,7 +17,7 @@ Kiwi Weather doesn't require FUSE to run, thanks to the [uruntime](https://githu
 
 ## Preview
 
-![Kiwi Weather showing a sunny day in Florida, Uruguay](data/screenshots/3_Florida_sun.png)
+<img width="800" height="739" alt="snowing" src="https://github.com/user-attachments/assets/223ca2ac-64ef-41e8-8b0b-de41afa59480" />
 
 ## Top bar and date menu
 
