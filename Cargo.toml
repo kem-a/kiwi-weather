@@ -1,6 +1,6 @@
 [package]
 name = "kiwi-weather"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Weather for the GNOME and KDE desktops, in the style of macOS Weather"
 license = "GPL-3.0-or-later"

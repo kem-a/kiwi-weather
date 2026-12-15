@@ -61,6 +61,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.0.1" date="2026-12-15">
+      <description>
+        <p>Fixes "Show in Top Bar" turning itself off after the session is locked or the laptop sleeps.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-11">
       <description>
         <p>First release.</p>

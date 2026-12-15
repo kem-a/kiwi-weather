@@ -261,8 +261,18 @@ impl Ui {
         if prefs::desktop() == prefs::Desktop::Gnome {
             let me = Rc::downgrade(&ui);
             integration::watch_kiwi(move || {
-                if let Some(ui) = me.upgrade() {
-                    ui.sync_tray(false);
+                let me = me.clone();
+                let sync = move || {
+                    if let Some(ui) = me.upgrade() {
+                        ui.sync_tray(false);
+                    }
+                };
+                // Locking the session turns off Kiwi and the tray host together, so let that
+                // settle before falling back to the tray.
+                if integration::kiwi_active() {
+                    sync();
+                } else {
+                    glib::timeout_add_seconds_local_once(3, sync);
                 }
             });
             // Give the Kiwi extension a moment to answer Ready, so the tray doesn't flash.
@@ -385,6 +395,8 @@ impl Ui {
                         }
                     }
                 }
+                // Nobody asked, so keep the setting.
+                Err(e) if !asked => eprintln!("tray: {e}"),
                 Err(e) => {
                     eprintln!("tray: {e}");
                     let msg = if prefs::desktop() == prefs::Desktop::Gnome {
