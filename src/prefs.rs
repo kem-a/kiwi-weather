@@ -46,6 +46,7 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
 
     let units = adw::PreferencesGroup::builder().title("Units").build();
     let toggle = adw::ToggleGroup::builder().valign(gtk::Align::Center).build();
+    toggle.add_css_class("round");
     toggle.add(adw::Toggle::builder().name("metric").label("°C").tooltip("Metric").build());
     toggle.add(adw::Toggle::builder().name("imperial").label("°F").tooltip("Imperial").build());
     toggle.set_active_name(Some(if current.imperial { "imperial" } else { "metric" }));
@@ -66,11 +67,28 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
         .title("Weather Animations")
         .subtitle("Moving rain, snow, clouds and stars behind the forecast")
         .active(current.animations)
+        .sensitive(!current.adwaita)
         .build();
     anim.connect_active_notify(glib::clone!(#[strong] update, move |r| {
         let on = r.is_active();
         update(&|s| s.animations = on);
     }));
+    let style = adw::ToggleGroup::builder().valign(gtk::Align::Center).can_shrink(false).build();
+    style.add_css_class("round");
+    style.add(adw::Toggle::builder().name("sky").label("Sky").build());
+    style.add(adw::Toggle::builder().name("adwaita").label("Adwaita").build());
+    style.set_active_name(Some(if current.adwaita { "adwaita" } else { "sky" }));
+    style.connect_active_name_notify(glib::clone!(#[strong] update, #[weak] anim, move |t| {
+        let adwaita = t.active_name().as_deref() == Some("adwaita");
+        anim.set_sensitive(!adwaita);
+        update(&|s| s.adwaita = adwaita);
+    }));
+    let row = adw::ActionRow::builder()
+        .title("Style")
+        .subtitle("Adwaita follows the system’s light or dark style")
+        .build();
+    row.add_suffix(&style);
+    look.add(&row);
     look.add(&anim);
     page.add(&look);
 

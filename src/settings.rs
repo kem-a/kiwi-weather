@@ -8,6 +8,8 @@ use std::{fs, io, path::Path};
 pub struct Settings {
     /// °F, mph, inches, miles and inHg instead of metric.
     pub imperial: bool,
+    /// Plain Adwaita in the system's light or dark style instead of the sky.
+    pub adwaita: bool,
     /// Moving rain, snow, clouds and stars behind the forecast.
     pub animations: bool,
     /// Show "My Location" from the system location service.
@@ -28,6 +30,7 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             imperial: false,
+            adwaita: false,
             animations: true,
             location: false,
             top_bar: false,
@@ -87,7 +90,7 @@ mod tests {
         fs::create_dir_all(&d).unwrap();
         fs::write(d.join("settings.json"), r#"{"imperial": true}"#).unwrap();
         let s = load(&d);
-        assert!(s.imperial && !s.location && s.animations);
+        assert!(s.imperial && !s.adwaita && !s.location && s.animations);
         fs::write(d.join("settings.json"), "{not json").unwrap();
         assert_eq!(load(&d), Settings::default());
         let mut s = Settings::default();

@@ -210,7 +210,8 @@ impl Ui {
             pending: Cell::new(0),
         });
         crate::units::set_imperial(ui.settings.borrow().imperial);
-        ui.sky.set_animated(ui.settings.borrow().animations);
+        ui.apply_style();
+        adw::StyleManager::default().connect_dark_notify(clone!(#[weak] ui, move |_| ui.restyle()));
         // The window owns the app state; every other handler holds it weakly.
         ui.window.connect_close_request(clone!(#[strong] ui, move |w| {
             // The top bar keeps showing the weather only while the app runs.
@@ -500,14 +501,38 @@ impl Ui {
                 self.stop_location();
             }
         }
-        if old.animations != new.animations {
-            self.sky.set_animated(new.animations);
+        if old.animations != new.animations || old.adwaita != new.adwaita {
+            self.apply_style();
+        }
+        if old.adwaita != new.adwaita {
+            self.restyle();
         }
         if old.imperial != new.imperial {
             crate::units::set_imperial(new.imperial);
             self.view.close_details();
             self.refresh_display();
         }
+    }
+
+    /// Sky is always dark; Adwaita follows the system and has no weather behind the cards.
+    fn apply_style(&self) {
+        let s = self.settings.borrow();
+        let scheme = if s.adwaita { adw::ColorScheme::Default } else { adw::ColorScheme::ForceDark };
+        if s.adwaita {
+            self.window.add_css_class("adwaita");
+        } else {
+            self.window.remove_css_class("adwaita");
+        }
+        self.sky.set_animated(s.animations && !s.adwaita);
+        drop(s);
+        // Notifies `restyle` when this turns light to dark or back.
+        adw::StyleManager::default().set_color_scheme(scheme);
+    }
+
+    /// Rebuild what is drawn in colours picked for the old style.
+    fn restyle(self: &Rc<Self>) {
+        self.view.close_details();
+        self.refresh_display();
     }
 
     fn save_settings(&self) {
@@ -559,7 +584,8 @@ impl Ui {
         let day = f.current.is_day == 1;
         let now = Sky::from_wmo(f.current.weather_code);
         self.set_sky(now.css_class(day));
-        self.sky.set_scene(Some(anim::scene(f.current.weather_code, day)));
+        let sky = !self.settings.borrow().adwaita;
+        self.sky.set_scene(sky.then(|| anim::scene(f.current.weather_code, day)));
         let today = &f.current.time[..10];
         let average = self
             .averages

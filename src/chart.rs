@@ -1,6 +1,7 @@
 //! Hourly charts for the detail popovers: lines, areas and bars over one day, drawn with
 //! Cairo, with Pango labels in the app font.
 
+use crate::gauges::{ink, tint};
 use adw::prelude::*;
 use gtk::{cairo, glib, pango};
 use std::cell::Cell;
@@ -100,7 +101,7 @@ fn layout(area: &gtk::DrawingArea, s: &str, size: i32) -> pango::Layout {
 fn text(area: &gtk::DrawingArea, cr: &cairo::Context, s: &str, size: i32, x: f64, y: f64, align: f64, alpha: f64) {
     let layout = layout(area, s, size);
     let (tw, th) = layout.pixel_size();
-    cr.set_source_rgba(1.0, 1.0, 1.0, alpha);
+    ink(cr, area, alpha);
     cr.move_to(x - tw as f64 * align, y - th as f64 / 2.0);
     pangocairo::functions::show_layout(cr, &layout);
 }
@@ -117,7 +118,7 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
 
     cr.set_line_width(1.0);
     for (at, _) in x_labels.iter().chain(std::iter::once(&(x1, String::new()))) {
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.1);
+        ink(cr, area, 0.1);
         cr.move_to(x(*at).round() + 0.5, py);
         cr.line_to(x(*at).round() + 0.5, py + ph);
         let _ = cr.stroke();
@@ -127,11 +128,11 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
     }
     if let Some((b0, b1)) = c.band {
         cr.rectangle(px, y(b1), pw, y(b0) - y(b1));
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.12);
+        ink(cr, area, 0.12);
         let _ = cr.fill();
     }
     for (v, label) in &c.ticks {
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.08);
+        ink(cr, area, 0.08);
         cr.move_to(px, y(*v).round() + 0.5);
         cr.line_to(px + pw, y(*v).round() + 0.5);
         let _ = cr.stroke();
@@ -173,13 +174,13 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
 
     for (hour, v, label) in &c.marks {
         cr.arc(x(*hour), y(*v), 3.0, 0.0, std::f64::consts::TAU);
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.9);
+        ink(cr, area, 0.9);
         let _ = cr.fill();
         text(area, cr, label, 8, x(*hour), y(*v) - 10.0, 0.5, 0.8);
     }
 
     if let (Some(now), Some(first)) = (c.now.filter(|n| *n < 24.0), c.series.first()) {
-        cr.set_source_rgba(1.0, 1.0, 1.0, 0.25);
+        ink(cr, area, 0.25);
         cr.move_to(x(now).round() + 0.5, py);
         cr.line_to(x(now).round() + 0.5, py + ph);
         let _ = cr.stroke();
@@ -193,7 +194,7 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
     let Some((at, v)) = pick(first, x0 + ((mx - px) / pw).clamp(0.0, 1.0) * (x1 - x0)) else { return };
     // Bars stand in the middle of their hour.
     let lx = x(if matches!(first.kind, Kind::Bars) { at + 0.5 } else { at });
-    cr.set_source_rgba(1.0, 1.0, 1.0, 0.5);
+    ink(cr, area, 0.5);
     cr.set_line_width(1.0);
     cr.move_to(lx.round() + 0.5, py);
     cr.line_to(lx.round() + 0.5, py + ph);
@@ -201,7 +202,8 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
     let Some(v) = v else { return };
     dot(cr, lx, y(v));
     let label = format!("{} · {}", name(at), format(v));
-    let (tw, th) = layout(area, &label, 9).pixel_size();
+    let pill = layout(area, &label, 9);
+    let (tw, th) = pill.pixel_size();
     let (bw, bh) = (tw as f64 + 12.0, th as f64 + 4.0);
     let bx = (lx - bw / 2.0).clamp(0.0, (w - bw).max(0.0));
     // Above the dot, or below it when there is no room.
@@ -213,7 +215,9 @@ fn draw(area: &gtk::DrawingArea, cr: &cairo::Context, c: &Chart, w: f64, h: f64,
     cr.close_path();
     cr.set_source_rgba(0.0, 0.0, 0.0, 0.6);
     let _ = cr.fill();
-    text(area, cr, &label, 9, bx + bw / 2.0, by + bh / 2.0, 0.5, 1.0);
+    cr.set_source_rgb(1.0, 1.0, 1.0);
+    cr.move_to(bx + 6.0, by + 2.0);
+    pangocairo::functions::show_layout(cr, &pill);
 }
 
 fn dot(cr: &cairo::Context, x: f64, y: f64) {
@@ -291,12 +295,16 @@ fn series(
             let (top, bottom) = (y(stops.last().map_or(base, |s| s.0)), y(stops.first().map_or(base, |s| s.0)));
             let g = cairo::LinearGradient::new(0.0, bottom, 0.0, top.min(bottom - 1.0));
             let span = (stops.last().unwrap().0 - stops[0].0).max(1e-6);
-            for (v, (r, gr, b)) in stops {
-                g.add_color_stop_rgba((v - stops[0].0) / span, *r, *gr, *b, a);
+            for (v, c) in stops {
+                let (r, gr, b) = tint(*c);
+                g.add_color_stop_rgba((v - stops[0].0) / span, r, gr, b, a);
             }
             let _ = cr.set_source(&g);
         }
-        None => cr.set_source_rgba(s.color.0, s.color.1, s.color.2, a),
+        None => {
+            let (r, g, b) = tint(s.color);
+            cr.set_source_rgba(r, g, b, a);
+        }
     };
     match s.kind {
         Kind::Bars => {

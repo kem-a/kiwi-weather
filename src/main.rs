@@ -39,7 +39,6 @@ fn main() -> glib::ExitCode {
     glib::set_application_name(APP_NAME);
     let app = adw::Application::builder().application_id(APP_ID).build();
     app.connect_startup(|_| {
-        adw::StyleManager::default().set_color_scheme(adw::ColorScheme::ForceDark);
         let display = gdk::Display::default().expect("display");
         let css = gtk::CssProvider::new();
         css.load_from_string(include_str!("style.css"));

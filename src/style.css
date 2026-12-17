@@ -1,4 +1,4 @@
-window.weather { font-family: Inter, Cantarell, sans-serif; }
+window.weather:not(.adwaita) { font-family: Inter, Cantarell, sans-serif; }
 
 .sky-clear-day    { background: linear-gradient(to bottom, #2C6FC9, #6BAAE8); }
 .sky-partly-day   { background: linear-gradient(to bottom, #47739F, #8FB0CF); }
@@ -100,3 +100,24 @@ popover.detail.closing > contents { animation: detail-shrink 150ms ease-in forwa
 .cal-day { font-size: 12px; font-weight: 600; }
 .cal-day.today { color: #5AC8FA; }
 .full-moon { background: alpha(white, 0.14); border-radius: 10px; padding: 2px 0; }
+
+/* Adwaita style: the same layout in the platform's own colours and font, light or dark. */
+.adwaita .weather-pane { background: var(--window-bg-color); color: var(--window-fg-color); }
+.adwaita .weather-pane headerbar { color: inherit; }
+.adwaita .weather-pane label link { color: var(--accent-color); }
+.adwaita .sidebar-sky { background: var(--sidebar-bg-color); color: var(--sidebar-fg-color); box-shadow: none; }
+.adwaita .city-card { background: none; color: inherit; box-shadow: none; }
+.adwaita .city-list row:hover .city-card { background: color-mix(in srgb, currentColor 7%, transparent); }
+.adwaita .city-list row:selected .city-card { background: color-mix(in srgb, currentColor 10%, transparent); box-shadow: none; }
+.adwaita .city-list button.remove { background: color-mix(in srgb, currentColor 15%, transparent); color: inherit; }
+.adwaita .hero { text-shadow: none; }
+.adwaita .glass { background-color: var(--card-bg-color); color: var(--card-fg-color); border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(0 0 6 / 3%), 0 1px 3px 1px rgb(0 0 6 / 7%), 0 2px 6px 2px rgb(0 0 6 / 3%); }
+.adwaita .glass:focus-visible { outline-color: color-mix(in srgb, var(--accent-color) 50%, transparent); }
+.adwaita separator.glass-sep { background: color-mix(in srgb, currentColor 15%, transparent); }
+.adwaita .precip-val, .adwaita .precip { color: oklab(from var(--accent-blue) var(--standalone-color-oklab)); }
+.adwaita popover.detail > contents { background-color: var(--popover-bg-color); color: var(--popover-fg-color); }
+.adwaita popover.detail > arrow { background-color: var(--popover-bg-color); }
+.adwaita button.day.today, .adwaita .cal-day.today { color: var(--accent-color); }
+.adwaita button.day.selected { background: var(--accent-bg-color); color: var(--accent-fg-color); }
+.adwaita .full-moon { background: color-mix(in srgb, currentColor 10%, transparent); }

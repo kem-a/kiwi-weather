@@ -758,7 +758,7 @@ impl Details {
                 let step = nice_step(max);
                 let y = (0.0, (max / step).ceil() * step);
                 vec![chart::chart(Chart {
-                    series: vec![Series { points: p, kind: Kind::Line, dashed: false, color: WHITE }],
+                    series: vec![Series { points: p, kind: Kind::Line, dashed: false, color: if icons::is_dark() { WHITE } else { GREY } }],
                     y,
                     ticks: unit_on_zero(ticks_every(y, step, ""), &format!(" {}", units::distance_unit())),
                     bands: vec![],
@@ -846,6 +846,7 @@ const MONTHS: [&str; 12] = [
 const TEAL: Rgb = (0.35, 0.8, 0.85);
 const GREEN: Rgb = (0.23, 0.71, 0.29);
 const WHITE: Rgb = (0.95, 0.95, 0.95);
+const GREY: Rgb = (0.5, 0.5, 0.5);
 const PURPLE: Rgb = (0.78, 0.45, 1.0);
 
 /// Run `act` on a primary click that isn't on a button or toggle inside the card.
