@@ -1012,10 +1012,12 @@ dependencies = [
 name = "kiwi-weather"
 version = "1.1.0"
 dependencies = [
+ "cc",
  "gtk4",
  "ksni",
  "libadwaita",
  "pangocairo",
+ "pkg-config",
  "serde",
  "serde_json",
  "ureq",

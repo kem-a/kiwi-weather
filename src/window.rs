@@ -7,7 +7,7 @@ use crate::view::{label, pill, vbox, WeatherView};
 use crate::climate::Climate;
 use crate::settings::{self, Settings};
 use crate::places::Row;
-use crate::{anim, autostart, climate, integration, location, places, prefs, tray, APP_NAME};
+use crate::{anim, autostart, climate, integration, kwin_frames, location, places, plasma_look, prefs, tray, APP_NAME};
 use adw::prelude::*;
 use gtk::{gio, glib, glib::clone, gsk};
 use std::cell::{Cell, RefCell};
@@ -54,8 +54,13 @@ pub struct Ui {
 impl Ui {
     pub fn new(app: &adw::Application) -> Rc<Ui> {
         migrate_old_folders();
+        let settings = settings::load(&config_dir());
+        if settings.adwaita && prefs::desktop() == prefs::Desktop::Kde {
+            kwin_frames::enable();
+        }
         // Sidebar: search on top, then saved cities or search results.
         let side_header = adw::HeaderBar::builder().show_title(false).build();
+        side_header.add_css_class("buttons-only");
         let search = gtk::SearchEntry::builder()
             .placeholder_text("Search for a city")
             .margin_start(8)
@@ -195,7 +200,7 @@ impl Ui {
             error,
             list,
             places: RefCell::new(places::load(&config_dir())),
-            settings: RefCell::new(settings::load(&config_dir())),
+            settings: RefCell::new(settings),
             toasts,
             prefs_dialog: RefCell::default(),
             my_location: RefCell::default(),
@@ -459,8 +464,8 @@ impl Ui {
             app.set_accels_for_action(&format!("app.{name}"), accels);
         };
         action("preferences", &["<Ctrl>comma"], Box::new(|ui| ui.show_preferences()));
-        action("support", &[], Box::new(|ui| prefs::support().present(Some(&ui.window))));
-        action("about", &[], Box::new(|ui| prefs::about().present(Some(&ui.window))));
+        action("support", &[], Box::new(|ui| kwin_frames::present(&ui.window, |parent| prefs::support().present(parent))));
+        action("about", &[], Box::new(|ui| kwin_frames::present(&ui.window, |parent| prefs::about().present(parent))));
         action("quit", &["<Ctrl>q"], Box::new(|ui| ui.window.application().unwrap().quit()));
     }
 
@@ -472,7 +477,7 @@ impl Ui {
             }
         });
         *self.prefs_dialog.borrow_mut() = dialog.downgrade();
-        dialog.present(Some(&self.window));
+        kwin_frames::present(&self.window, |parent| dialog.present(parent));
     }
 
     /// Save new preferences and apply what changed.
@@ -514,7 +519,7 @@ impl Ui {
         }
     }
 
-    /// Sky is always dark; Adwaita follows the system and has no weather behind the cards.
+    /// Sky is always dark; Adwaita and Plasma follow the system and have no weather behind the cards.
     fn apply_style(&self) {
         let s = self.settings.borrow();
         let scheme = if s.adwaita { adw::ColorScheme::Default } else { adw::ColorScheme::ForceDark };
@@ -524,6 +529,7 @@ impl Ui {
             self.window.remove_css_class("adwaita");
         }
         self.sky.set_animated(s.animations && !s.adwaita);
+        plasma_look::set_enabled(s.adwaita && prefs::desktop() == prefs::Desktop::Kde);
         drop(s);
         // Notifies `restyle` when this turns light to dark or back.
         adw::StyleManager::default().set_color_scheme(scheme);

@@ -2,6 +2,7 @@
 //! or GNOME with a tray extension such as AppIndicator Support.
 
 use crate::api::Forecast;
+use crate::prefs::{desktop, Desktop};
 use crate::sky::{self, Sky};
 use crate::units;
 use gtk::{cairo, gdk, gio, glib, prelude::*};
@@ -13,6 +14,8 @@ const SIZE: i32 = 64;
 pub struct Tray {
     title: String,
     text: String,
+    /// Used when there is no pixmap.
+    icon_name: String,
     icon: Vec<ksni::Icon>,
 }
 
@@ -24,7 +27,7 @@ impl ksni::Tray for Tray {
         crate::APP_NAME.into()
     }
     fn icon_name(&self) -> String {
-        if self.icon.is_empty() { crate::APP_ID.into() } else { String::new() }
+        if self.icon.is_empty() { self.icon_name.clone() } else { String::new() }
     }
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
         self.icon.clone()
@@ -78,7 +81,7 @@ pub fn host_available() -> bool {
 /// With `wait`, a missing tray host isn't an error: the icon appears once one starts, as at
 /// login or while GNOME Shell restarts its extensions.
 pub fn start(wait: bool) -> Result<Handle, String> {
-    Tray { title: crate::APP_NAME.into(), text: String::new(), icon: vec![] }
+    Tray { title: crate::APP_NAME.into(), text: String::new(), icon_name: crate::APP_ID.into(), icon: vec![] }
         .assume_sni_available(wait)
         .spawn()
         .map_err(|e| e.to_string())
@@ -87,11 +90,14 @@ pub fn start(wait: bool) -> Result<Handle, String> {
 /// Show the current weather of `place`.
 pub fn set(handle: &Handle, place: &str, f: &Forecast) {
     let c = &f.current;
-    let icon = pixmap(Sky::from_wmo(c.weather_code).icon(c.is_day == 1));
+    let sky = Sky::from_wmo(c.weather_code).icon(c.is_day == 1);
+    // Plasma draws a named symbolic icon in its panel's text colour; it can't recolour pixels.
+    let icon = if desktop() == Desktop::Kde { vec![] } else { pixmap(sky) };
     let (title, text) = tooltip(place, f);
     handle.update(move |t| {
         t.title = title;
         t.text = text;
+        t.icon_name = symbolic(sky).into();
         t.icon = icon;
     });
 }

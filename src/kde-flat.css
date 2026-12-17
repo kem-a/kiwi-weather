@@ -1,0 +1,11 @@
+/* Plasma only, loaded just above kde.css (plasma_look::set_enabled). GTK lets the
+   higher-priority file win whatever the selector, so kde.css's button frame would also
+   reach the buttons libadwaita keeps flat. Those are listed here again, and only at rest:
+   hovered, pressed and checked flat buttons take kde.css's Breeze states. */
+button.flat:not(:hover):not(:active):not(:checked),
+menubutton.flat > button:not(:hover):not(:active):not(:checked),
+headerbar button.image-button:not(:hover):not(:active):not(:checked),
+headerbar menubutton.image-button > button:not(:hover):not(:active):not(:checked) {
+  background-color: transparent;
+  box-shadow: none;
+}

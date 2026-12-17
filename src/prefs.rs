@@ -76,7 +76,11 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     let style = adw::ToggleGroup::builder().valign(gtk::Align::Center).can_shrink(false).build();
     style.add_css_class("round");
     style.add(adw::Toggle::builder().name("sky").label("Sky").build());
-    style.add(adw::Toggle::builder().name("adwaita").label("Adwaita").build());
+    let (native, hint) = match desktop() {
+        Desktop::Kde => ("Plasma", "Plasma uses your color scheme, Breeze controls and KWin title bars. Title bars change after a restart."),
+        _ => ("Adwaita", "Adwaita follows the system’s light or dark style"),
+    };
+    style.add(adw::Toggle::builder().name("adwaita").label(native).build());
     style.set_active_name(Some(if current.adwaita { "adwaita" } else { "sky" }));
     style.connect_active_name_notify(glib::clone!(#[strong] update, #[weak] anim, move |t| {
         let adwaita = t.active_name().as_deref() == Some("adwaita");
@@ -85,7 +89,7 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     }));
     let row = adw::ActionRow::builder()
         .title("Style")
-        .subtitle("Adwaita follows the system’s light or dark style")
+        .subtitle(hint)
         .build();
     row.add_suffix(&style);
     look.add(&row);

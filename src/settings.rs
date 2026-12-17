@@ -8,7 +8,7 @@ use std::{fs, io, path::Path};
 pub struct Settings {
     /// °F, mph, inches, miles and inHg instead of metric.
     pub imperial: bool,
-    /// Plain Adwaita in the system's light or dark style instead of the sky.
+    /// The desktop's own look in light or dark instead of the sky: Adwaita, or Plasma on KDE.
     pub adwaita: bool,
     /// Moving rain, snow, clouds and stars behind the forecast.
     pub animations: bool,
