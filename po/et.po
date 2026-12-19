@@ -1,0 +1,1615 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "Ilmaolud"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "Tuul"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "UV-indeks"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "Sademed"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "Nähtavus"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "Niiskus"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "Õhurõhk"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "Päike"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "Kuu"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "Keskmised"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "Täna"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "Eile"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "Homme"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "Esmaspäeval"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "Teisipäeval"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "Kolmapäeval"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "Neljapäeval"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "Reedel"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "Laupäeval"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "Pühapäeval"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "Esmaspäev"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "Teisipäev"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "Kolmapäev"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "Neljapäev"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "Reede"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "Laupäev"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "Pühapäev"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "E"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "T"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "K"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "N"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "R"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "L"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "P"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "täiesti selge"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "kergelt vinune"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "vinune"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "udune"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "Andmed puuduvad"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "Tegelik: %s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "Tajutav temperatuur, %s"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "Puhangud: %s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "Puhangud kuni %s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "Maailma Terviseorganisatsiooni UVI"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "Kokku päeva jooksul"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "Kastepunkt: %s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "Keskmine"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "Keskmine; kastepunkt %s kuni %s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "Tõuseb"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "Langeb"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "Püsiv"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "Andmed puuduvad."
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%s oli tuule kiirus %s kuni %s."
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%s on tuule kiirus %s kuni %s."
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%s on tuule kiirus %s kuni %s."
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%s oli tuule kiirus %s kuni %s, puhangutes kuni %s."
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%s on tuule kiirus %s kuni %s, puhangutes kuni %s."
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr "%s on tuule kiirus %s kuni %s, puhangutes kuni %s."
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "Praegu on tuule kiirus %s, suund %s."
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "Kasuta päikesekaitset kell %s–%s."
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "%s tase kogu päeva."
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%s sademeid ei olnud."
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%s sademeid ei ole oodata."
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%s sadas %s."
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%s on oodata %s sademeid."
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "Tõenäosus on suurim umbes kell %s, %s%%."
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%s oli %s, nähtavus %s kuni %s."
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%s on %s, nähtavus %s kuni %s."
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%s on %s, nähtavus %s kuni %s."
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%s oli keskmine õhuniiskus %s%%. Kastepunkt oli %s kuni %s."
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%s on keskmine õhuniiskus %s%%. Kastepunkt on %s kuni %s."
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%s on keskmine õhuniiskus %s%%. Kastepunkt on %s kuni %s."
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%s oli keskmine õhuniiskus %s%%."
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%s on keskmine õhuniiskus %s%%."
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%s on keskmine õhuniiskus %s%%."
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%s oli keskmine õhurõhk %s ja madalaim %s."
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%s on keskmine õhurõhk %s ja madalaim %s."
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr "%s on keskmine õhurõhk %s ja madalaim %s."
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "Õhurõhk on praegu %s ja tõuseb."
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "Õhurõhk on praegu %s ja langeb."
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "Õhurõhk on praegu %s ja püsib stabiilsena."
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "Tuule tippkiirus on suurem kui eelmisel päeval."
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "Tuule tippkiirus on väiksem kui eelmisel päeval."
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "Tuule tippkiirus on sarnane eelmise päevaga."
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "Maksimaalne UV-indeks on kõrgem kui eelmisel päeval."
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "Maksimaalne UV-indeks on madalam kui eelmisel päeval."
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "Maksimaalne UV-indeks on sarnane eelmise päevaga."
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "Sademeid on kokku rohkem kui eelmisel päeval."
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "Sademeid on kokku vähem kui eelmisel päeval."
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "Sademeid on kokku umbes sama palju kui eelmisel päeval."
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "Keskmine nähtavus on parem kui eelmisel päeval."
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "Keskmine nähtavus on halvem kui eelmisel päeval."
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "Keskmine nähtavus on sarnane eelmise päevaga."
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "Keskmine õhuniiskus on kõrgem kui eelmisel päeval."
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "Keskmine õhuniiskus on madalam kui eelmisel päeval."
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "Keskmine õhuniiskus on sarnane eelmise päevaga."
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "Päeva kokkuvõte"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "Päevade võrdlus"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "Õhurõhust"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"Olulisi ja kiireid õhurõhu muutusi kasutatakse ilmamuutuste ennustamiseks. "
+"Rõhu langus võib tähendada, et tulemas on vihm või lumi; tõusev rõhk toob "
+"tavaliselt püsiva ilma."
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "Päikesetõus"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "Päikesetõus täna"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "Päikeseloojang"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "Päikeseloojang täna"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "Päikesetõus homme"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "Kesköine päike"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "Päike on terve ööpäeva horisondi kohal."
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "Polaaröö"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "Päike ei tõuse täna horisondi kohale."
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "Selle koha päikesetõusu ja -loojangu ajad puuduvad."
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "Puudub"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "Koidik"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "Päikesetõus täna"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "Päikeseloojang täna"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "Hämariku lõpp"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "Päeva pikkus"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "Päeva pikkus aasta jooksul"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "Päike ei looju ligikaudu ajavahemikul %s – %s."
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "Päike ei tõuse ligikaudu ajavahemikul %s – %s."
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "Pikim päev: %2$s, %1$s."
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "Lühim päev: %2$s, %1$s."
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "Selle koha Kuu andmed puuduvad."
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s kell %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "Valgustatus"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "Kuutõus"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "Kuuloojang"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "Järgmine täiskuu"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "Teadmata"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "Kaugus"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "Kalender"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%s %s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "Täiskuu"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "Temperatuur"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"Keskmised pole veel saadaval. Need laaditakse ilmaarhiivist pärast "
+"prognoosi; proovi hetke pärast uuesti."
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "%s° keskmisest"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "10 aasta keskmine maksimum: %s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "10 aasta vahemik (%s kuni %s)"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "Kokkuvõte"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"Viimase 10 aasta jooksul on sel kuupäeval (%s) temperatuur olnud %s kuni %s "
+"ja keskmine maksimum %s. Tänane maksimum on %s."
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "Kuu keskmised"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr ""
+"Viimase 10 aasta jooksul oli selle kuu (%s) keskmine ööpäevane miinimum %s "
+"ja keskmine maksimum %s."
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "Viimase 10 aasta keskmine: %s"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"Viimase 10 aasta jooksul on selles kuus (%s) sadanud keskmiselt %s ning "
+"vähemalt 1 mm sademetega päevi on olnud umbes %s."
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "min"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "max"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "Tegelik"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "Tajutav temperatuur"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr "Milline temperatuur tundub niiskuse, päikesevalguse või tuule tõttu."
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "Tegelik temperatuur."
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "Puhangud"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "Madal"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "Mõõdukas"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "Kõrge"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "Väga kõrge"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "Nõrk"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "Tugev"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr ""
+"Kogu päeva tõenäosus on tavaliselt suurem kui iga üksiku tunni tõenäosus."
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "Tänane tõenäosus: %s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "Eilne tõenäosus: %s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "Homne tõenäosus: %s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "%s: tõenäosus %s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "Sademete tõenäosus"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "jaanuar"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "veebruar"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "märts"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "aprill"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "mai"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "juuni"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "juuli"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "august"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "september"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "oktoober"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "november"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "detsember"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "J"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "V"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "M"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "A"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "M"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "J"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "J"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "A"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "S"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "O"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "N"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "D"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s h"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s h %s min"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "%s. jaanuar"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "%s. veebruar"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "%s. märts"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "%s. aprill"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "%s. mai"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "%s. juuni"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "%s. juuli"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "%s. august"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "%s. september"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "%s. oktoober"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "%s. november"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "%s. detsember"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%s, %s %s"
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "Noorkuu"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "Kasvav sirp"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "Esimene veerand"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "Kasvav kuu"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "Täiskuu"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "Kahanev kuu"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "Viimane veerand"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "Kahanev sirp"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "%s tase päeva lõpuni."
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s päev"
+msgstr[1] "%s päeva"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "Homme on oodata umbes %s lund."
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "Homme on oodata %s sademeid."
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "Homme sademeid ei ole oodata."
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "Tuul (%s)"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "Asukohateenused pole saadaval."
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "Juurdepääs asukohale keelati."
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "Asukohateenus ei vastanud."
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "Asukohta ei leitud."
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "Käivita ilma akent näitamata"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "Ühikud"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "Meetrilised ühikud"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "Imperiaalsed ühikud"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°F vahetab ka teised ühikud: mph, tollid, miilid ja inHg"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "Välimus"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "Ilmaanimatsioonid"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "Liikuv vihm, lumi, pilved ja tähed prognoosi taustal"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "Taevas"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"Plasma kasutab sinu värviskeemi, Breeze juhtelemente ja KWin tiitliribasid. "
+"Tiitliribad muutuvad pärast taaskäivitust."
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaita järgib süsteemi heledat või tumedat stiili"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "Stiil"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "Asukoht"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "Kasuta minu asukohta"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"Näitab ilma sinu asukohas süsteemi asukohateenuse põhjal. Open-Meteo "
+"teenusele saadetakse ainult umbes 1 km täpsuseni ümardatud koordinaadid."
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "Töölaud"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Temperatuuriga ilmanupp, mida kuvab Kiwi laiendus. Klõpsa sellel, et avada "
+"Kiwi Weather, mis jääb tööle ka pärast akna sulgemist."
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"Salveikoon ilma ja temperatuuriga. Klõpsa sellel, et avada Kiwi Weather, mis "
+"jääb tööle ka pärast akna sulgemist."
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr "Vajab Kiwi laiendust või salvelaiendust, näiteks AppIndicator Support."
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "Vajab süsteemisalve, kuid see pole käivitatud."
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "Näita ülemisel ribal"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "Tööta taustal"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"Jätka töötamist ka pärast akna sulgemist, et ülemine riba ja kuupäevamenüü "
+"oleksid ajakohased"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "Käivita sisselogimisel"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "Käivita sisselogimisel ilma aknata"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "Kuupäevamenüü"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"Ainult GNOME. Kiwi laiendus (GNOME Shell) näitab kuupäeva- ja kalendrimenüüs "
+"järgmist viit tundi."
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "Näita kuupäevamenüüs"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Vajab Kiwi laiendust, kuid see pole käivitatud"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Hangi Kiwi"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "Kuupäevamenüüs näidatakse"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "Eelistused"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "Ilmaandmed"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "Ilmaandmed"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr "Ilmaandmed: Open-Meteo.com, litsents CC BY 4.0."
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Meteocons ikoonid"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "Toeta mind ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "Hakka GitHubis toetajaks"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "Märgi %s tärniga"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "Märgi %s GitHubis tärniga"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "Panustajad"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "Vaata panustajaid GitHubis"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "Toeta projekti %s"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "Selge"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "Peamiselt selge"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "Vahelduv pilvisus"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "Pilves"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "Udu"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "Jäätuv udu"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "Nõrk uduvihm"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "Uduvihm"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "Tugev uduvihm"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "Jäätuv uduvihm"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "Nõrk vihm"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "Vihm"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "Tugev vihm"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "Jäätuv vihm"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "Nõrk lumesadu"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "Lumesadu"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "Tugev lumesadu"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "Lumeterad"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "Nõrgad hoovihmad"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "Hoovihmad"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "Tugevad hoovihmad"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "Hooglumi"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "Tugev hooglumi"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "Äike"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "Äike rahega"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "Max: %s  Min: %s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "Äärmuslik"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "N"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "NNE"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "NE"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "ENE"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "E"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "ESE"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "SE"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "SSE"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "S"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "SSW"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "SW"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "WSW"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "W"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "WNW"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "NW"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "NNW"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "Tuule tõttu tundub külmem."
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "Niiskuse tõttu tundub soojem."
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "Sarnane tegeliku temperatuuriga."
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "Täiesti selge nähtavus."
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "Kerge vine vähendab nähtavust."
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "Vine mõjutab nähtavust."
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "Udu piirab nähtavust."
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Ava Kiwi Weather"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "Välju"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "Tajutav temperatuur %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "Max: %s Min: %s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "Tuul %s %s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "Niiskus %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "Sademete tõenäosus %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "Sademete tõenäosus (%)"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "Tuule kiirus (%s)"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "Temperatuur (%s)"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "Ilmaandmed: %s · Ikoonid: %s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "Praegu"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "Suund"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "Päikeseloojang: %s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "Päikesetõus: %s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "Keskmine pole veel saadaval."
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "keskmisest päeva maksimumist"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "Max: %s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "Kastepunkt on praegu %s."
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "E"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "T"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "K"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "N"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "R"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "L"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "P"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "Otsi linna"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "Proovi uuesti"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "Ilma laadimine ebaõnnestus"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "Lisa linn"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "Linnad puuduvad"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "Otsi linna, et näha selle ilma."
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "Näita või peida külgriba"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "_Toeta projekti %s"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "_Eelistused"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "_Rakendusest %s"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "_Välju"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "Peamenüü"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "Minu asukoht"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"Miski ei saa seda kuvada. GNOME vajab Kiwi laiendust või salvelaiendust, "
+"näiteks AppIndicator Support."
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "Süsteemisalv pole saadaval."
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "Sisselogimisel käivitamist ei õnnestunud muuta."
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "Päring jooksis kokku."
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "Praegune asukoht"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "Eemalda linn"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "Otsing nurjus"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "Tulemusi pole"

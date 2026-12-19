@@ -8,6 +8,7 @@ use crate::detail::Details;
 use crate::details::{self, SunArc, Trend};
 use crate::glide::Glide;
 use crate::hero::Hero;
+use crate::i18n::{gettext, gettext_q, i18n_f};
 use crate::sky::{self, deg, Sky};
 use crate::{gauges, icons, units};
 use adw::prelude::*;
@@ -57,19 +58,30 @@ const WIDE_CELLS: [Cell; 14] = [
     ("footer", 0, 5, 6, 1),
 ];
 
-/// Conditions card tabs: id, icon, tooltip.
-const METRICS: [(&str, &str, &str); 3] = [
-    ("temperature", "weather-few-clouds-symbolic", "Temperature"),
-    ("precipitation", "weather-showers-symbolic", "Precipitation"),
-    ("wind", "weather-windy-symbolic", "Wind"),
+/// Conditions card tabs: id, icon.
+const METRICS: [(&str, &str); 3] = [
+    ("temperature", "weather-few-clouds-symbolic"),
+    ("precipitation", "weather-showers-symbolic"),
+    ("wind", "weather-windy-symbolic"),
 ];
+
+/// Conditions card tab tooltip.
+fn metric_name(id: &str) -> String {
+    match id {
+        "precipitation" => gettext("Precipitation"),
+        "wind" => gettext("Wind"),
+        _ => gettext("Temperature"),
+    }
+}
 
 /// Conditions card subtitle for a tab, in the chosen units.
 fn metric_subtitle(id: &str) -> String {
     match id {
-        "precipitation" => "Chance of Precipitation (%)".into(),
-        "wind" => format!("Wind Speed ({})", units::speed_unit()),
-        _ => format!("Temperature ({})", units::temp_unit()),
+        "precipitation" => gettext("Chance of Precipitation (%)"),
+        // xgettext:c-format
+        "wind" => i18n_f("Wind Speed (%s)", &[units::speed_unit()]),
+        // xgettext:c-format
+        _ => i18n_f("Temperature (%s)", &[units::temp_unit()]),
     }
 }
 
@@ -99,11 +111,9 @@ impl WeatherView {
             layout.set_child(slot, &Glide::new());
         }
 
-        let footer = label(
-            "Weather data by <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> · \
-             Icons by <a href=\"https://meteocons.com/\">Meteocons</a>",
-            &["footer"],
-        );
+        let links = ["<a href=\"https://open-meteo.com/\">Open-Meteo.com</a>", "<a href=\"https://meteocons.com/\">Meteocons</a>"];
+        // xgettext:c-format
+        let footer = label(&i18n_f("Weather data by %s · Icons by %s", &links), &["footer"]);
         footer.set_use_markup(true);
         footer.set_wrap(true);
         footer.set_justify(gtk::Justification::Center);
@@ -244,7 +254,7 @@ fn conditions(
     metric: &Rc<RefCell<String>>,
     on_change: Rc<dyn Fn(&str)>,
 ) -> gtk::Box {
-    let title = label("Conditions", &["cond-title"]);
+    let title = label(&gettext("Conditions"), &["cond-title"]);
     title.set_xalign(0.0);
     let sub = label("", &["cond-sub"]);
     sub.set_xalign(0.0);
@@ -257,8 +267,8 @@ fn conditions(
     group.add_css_class("round");
     group.set_valign(gtk::Align::Center);
     let stack = gtk::Stack::builder().transition_type(gtk::StackTransitionType::Crossfade).build();
-    for (id, icon_name, tip) in METRICS {
-        group.add(adw::Toggle::builder().name(id).icon_name(icon_name).tooltip(tip).build());
+    for (id, icon_name) in METRICS {
+        group.add(adw::Toggle::builder().name(id).icon_name(icon_name).tooltip(metric_name(id)).build());
         stack.add_named(&strip(f, start, id, page), Some(id));
     }
     let select = {
@@ -292,7 +302,7 @@ fn strip(f: &Forecast, start: usize, metric: &str, page: &gtk::Adjustment) -> gt
         let now = i == start;
         let col = vbox(4);
         col.set_width_request(52);
-        col.append(&label(if now { "Now" } else { &h.time[i][11..13] }, &["hour-time"]));
+        col.append(&label(&if now { gettext("Now") } else { h.time[i][11..13].to_string() }, &["hour-time"]));
         let (middle, value): (gtk::Widget, gtk::Label) = match metric {
             "wind" => {
                 let (speed, dir) = if now {
@@ -427,13 +437,13 @@ fn daily(f: &Forecast, mode: &str) -> (gtk::Box, Vec<(gtk::Widget, String)>) {
 fn wind(f: &Forecast) -> gtk::Box {
     let c = &f.current;
     let rows = rows(&[
-        ("Wind", units::speed_text(c.wind_speed_10m)),
-        ("Gusts", units::speed_text(c.wind_gusts_10m)),
-        ("Direction", format!("{}° {}", c.wind_direction_10m.round() as i64, sky::compass(c.wind_direction_10m))),
+        (&gettext("Wind"), units::speed_text(c.wind_speed_10m)),
+        (&gettext("Gusts"), units::speed_text(c.wind_gusts_10m)),
+        (&gettext("Direction"), format!("{}° {}", c.wind_direction_10m.round() as i64, sky::compass(c.wind_direction_10m))),
     ]);
     let dial = gtk::Overlay::builder().child(&gauges::compass(c.wind_direction_10m, 104)).valign(gtk::Align::Center).build();
-    for (text, h, v) in [("N", gtk::Align::Center, gtk::Align::Start), ("S", gtk::Align::Center, gtk::Align::End), ("E", gtk::Align::End, gtk::Align::Center), ("W", gtk::Align::Start, gtk::Align::Center)] {
-        let l = label(text, &["dial-small"]);
+    for (text, h, v) in [(gettext("N"), gtk::Align::Center, gtk::Align::Start), (gettext("S"), gtk::Align::Center, gtk::Align::End), (gettext("E"), gtk::Align::End, gtk::Align::Center), (gettext("W"), gtk::Align::Start, gtk::Align::Center)] {
+        let l = label(&text, &["dial-small"]);
         l.set_halign(h);
         l.set_valign(v);
         l.set_margin_top(0);
@@ -451,29 +461,25 @@ fn wind(f: &Forecast) -> gtk::Box {
     let body = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     body.append(&rows);
     body.append(&dial);
-    tile("wind", "Wind", &body)
+    tile("wind", &gettext("Wind"), &body)
 }
 
 fn moon(f: &Forecast) -> gtk::Box {
     let Some(m) = details::moon(f) else {
-        return tile("moon-new", "Moon", &desc("No moon data for this place."));
+        return tile("moon-new", &gettext("Moon"), &desc(&gettext("No moon data for this place.")));
     };
-    let mut list = vec![("Illumination", format!("{}%", (m.illumination * 100.0).round() as i64))];
+    let (illumination, next_full) = (gettext("Illumination"), gettext("Next Full Moon"));
+    let mut list = vec![(illumination.as_str(), format!("{}%", (m.illumination * 100.0).round() as i64))];
     if let Some((event, time)) = &m.next_event {
-        list.push((*event, time.clone()));
+        list.push((event, time.clone()));
     }
-    let days = match m.days_to_full {
-        0 => "Today".to_string(),
-        1 => "1 day".to_string(),
-        n => format!("{n} days"),
-    };
-    list.push(("Next Full Moon", days));
+    list.push((&next_full, details::days_away(m.days_to_full)));
     let body = gtk::Box::new(gtk::Orientation::Horizontal, 12);
     body.append(&rows(&list));
     let disc = gauges::moon_disc(m.phase, 74, f.latitude < 0.0);
     disc.set_valign(gtk::Align::Center);
     body.append(&disc);
-    tile(&details::moon_glyph(m.name), m.name, &body)
+    tile(details::moon_glyph(m.phase), &m.name, &body)
 }
 
 fn sun(f: &Forecast) -> gtk::Box {
@@ -482,26 +488,30 @@ fn sun(f: &Forecast) -> gtk::Box {
     match details::sun_arc(f) {
         Some(SunArc::Normal { rise, set, now }) => {
             let next_day = |v: &Vec<String>| v.get(1).map_or("--:--".into(), |s| hm(s));
+            // xgettext:c-format
+            let sunset = |t: String| i18n_f("Sunset: %s", &[&t]);
+            // xgettext:c-format
+            let sunrise = |t: String| i18n_f("Sunrise: %s", &[&t]);
             let (glyph, name, value, other) = if now < rise {
-                ("sunrise", "Sunrise", hm(&d.sunrise[0]), format!("Sunset: {}", hm(&d.sunset[0])))
+                ("sunrise", gettext("Sunrise"), hm(&d.sunrise[0]), sunset(hm(&d.sunset[0])))
             } else if now < set {
-                ("sunset", "Sunset", hm(&d.sunset[0]), format!("Sunrise: {}", next_day(&d.sunrise)))
+                ("sunset", gettext("Sunset"), hm(&d.sunset[0]), sunrise(next_day(&d.sunrise)))
             } else {
-                ("sunrise", "Sunrise", next_day(&d.sunrise), format!("Sunset: {}", next_day(&d.sunset)))
+                ("sunrise", gettext("Sunrise"), next_day(&d.sunrise), sunset(next_day(&d.sunset)))
             };
             let body = vbox(2);
             body.append(&value_label(&value));
             body.append(&gauges::sun_arc(rise, set, now));
             body.append(&desc(&other));
-            tile(glyph, name, &body)
+            tile(glyph, &name, &body)
         }
         Some(SunArc::Polar(up)) => {
             let body = vbox(2);
-            body.append(&sub_label(if up { "Midnight Sun" } else { "Polar Night" }));
-            body.append(&desc(if up { "The sun stays up all day." } else { "The sun stays below the horizon today." }));
-            tile(if up { "sunrise" } else { "sunset" }, "Sun", &body)
+            body.append(&sub_label(&if up { gettext("Midnight Sun") } else { gettext("Polar Night") }));
+            body.append(&desc(&if up { gettext("The sun stays up all day.") } else { gettext("The sun stays below the horizon today.") }));
+            tile(if up { "sunrise" } else { "sunset" }, &gettext("Sun"), &body)
         }
-        None => tile("sunrise", "Sun", &desc("No sun times for this place.")),
+        None => tile("sunrise", &gettext("Sun"), &desc(&gettext("No sun times for this place."))),
     }
 }
 
@@ -509,52 +519,55 @@ fn uv(f: &Forecast, start: usize) -> gtk::Box {
     let uv = f.current.uv_index.unwrap_or(0.0);
     let body = vbox(2);
     body.append(&value_label(&format!("{}", uv.round() as i64)));
-    body.append(&sub_label(sky::uv_level(uv)));
+    body.append(&sub_label(&sky::uv_level(uv)));
     let bar = gauges::uv_bar(uv);
     bar.set_margin_top(4);
     body.append(&bar);
     body.append(&desc(&details::uv_advice(f, start)));
-    tile("uv-index", "UV Index", &body)
+    tile("uv-index", &gettext("UV Index"), &body)
 }
 
 fn feels(f: &Forecast) -> gtk::Box {
     let c = &f.current;
-    simple_tile("thermometer", "Feels Like", &deg(c.apparent_temperature), None, sky::feels_like_text(c.temperature_2m, c.apparent_temperature))
+    simple_tile("thermometer", &gettext("Feels Like"), &deg(c.apparent_temperature), None, &sky::feels_like_text(c.temperature_2m, c.apparent_temperature))
 }
 
 fn averages(f: &Forecast, climate: Option<&Climate>) -> gtk::Box {
     let today = f.daily.temperature_2m_max[0];
     let Some(avg) = climate.map(|c| c.avg_high) else {
-        return simple_tile("thermometer-warmer", "Averages", "--", None, "No average available yet.");
+        return simple_tile("thermometer-warmer", &gettext("Averages"), "--", None, &gettext("No average available yet."));
     };
     let diff = units::temp_delta(today - avg).round() as i64;
     let value = if diff > 0 { format!("+{diff}°") } else { format!("{diff}°") };
     let body = vbox(2);
     body.append(&value_label(&value));
-    body.append(&desc("from average daily high"));
-    let table = rows_small(&[("Today", format!("H:{}", deg(today))), ("Average", format!("H:{}", deg(avg)))]);
+    body.append(&desc(&gettext("from average daily high")));
+    // xgettext:c-format
+    let high = |t: f64| i18n_f("H:%s", &[&deg(t)]);
+    let table = rows_small(&[(&gettext("Today"), high(today)), (&gettext("Average"), high(avg))]);
     table.set_vexpand(true);
     table.set_valign(gtk::Align::End);
     body.append(&table);
-    tile("thermometer-warmer", "Averages", &body)
+    tile("thermometer-warmer", &gettext("Averages"), &body)
 }
 
 fn precip_tile(f: &Forecast) -> gtk::Box {
     let mm = f.daily.precipitation_sum[0].unwrap_or(0.0);
     let value = units::precip_text(mm);
-    simple_tile("raindrop", "Precipitation", &value, Some("Today"), &details::precip_outlook(&f.daily))
+    simple_tile("raindrop", &gettext("Precipitation"), &value, Some(&gettext("Today")), &details::precip_outlook(&f.daily))
 }
 
 fn visibility(f: &Forecast) -> gtk::Box {
     let vis = f.current.visibility.unwrap_or(0.0);
     let km = units::distance_text(vis / 1000.0);
-    simple_tile("mist", "Visibility", &km, None, sky::visibility_text(vis))
+    simple_tile("mist", &gettext("Visibility"), &km, None, &sky::visibility_text(vis))
 }
 
 fn humidity(f: &Forecast) -> gtk::Box {
     let c = &f.current;
-    let text = format!("The dew point is {} right now.", deg(c.dew_point_2m));
-    simple_tile("humidity", "Humidity", &format!("{}%", c.relative_humidity_2m.round() as i64), None, &text)
+    // xgettext:c-format
+    let text = i18n_f("The dew point is %s right now.", &[&deg(c.dew_point_2m)]);
+    simple_tile("humidity", &gettext("Humidity"), &format!("{}%", c.relative_humidity_2m.round() as i64), None, &text)
 }
 
 fn pressure(f: &Forecast, start: usize) -> gtk::Box {
@@ -577,13 +590,13 @@ fn pressure(f: &Forecast, start: usize) -> gtk::Box {
     centre.append(&label(&units::pressure_number(hpa), &["dial-value"]));
     centre.append(&label(units::pressure_unit(), &["dial-small"]));
     dial.add_overlay(&centre);
-    for (text, h) in [("Low", gtk::Align::Start), ("High", gtk::Align::End)] {
-        let l = label(text, &["dial-small"]);
+    for (text, h) in [(gettext("Low"), gtk::Align::Start), (gettext("High"), gtk::Align::End)] {
+        let l = label(&text, &["dial-small"]);
         l.set_halign(h);
         l.set_valign(gtk::Align::End);
         dial.add_overlay(&l);
     }
-    tile("barometer", "Pressure", &dial)
+    tile("barometer", &gettext("Pressure"), &dial)
 }
 
 /// A tile with a value, optional second line, and a description at the bottom.
@@ -719,10 +732,19 @@ fn icon(name: &str, size: i32) -> gtk::Image {
 
 fn day_name(date: &str, index: usize) -> String {
     if index == 0 {
-        return "Today".into();
+        return gettext("Today");
     }
     let part = |r: std::ops::Range<usize>| date.get(r).and_then(|s| s.parse().ok()).unwrap_or(1);
     glib::DateTime::from_utc(part(0..4), part(5..7), part(8..10), 0, 0, 0.0)
-        .map(|dt| ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][(dt.day_of_week() - 1) as usize % 7].to_string())
+        .map(|dt| match dt.day_of_week() {
+            // TRANSLATORS: short weekday names
+            1 => gettext("Mon"),
+            2 => gettext("Tue"),
+            3 => gettext("Wed"),
+            4 => gettext("Thu"),
+            5 => gettext("Fri"),
+            6 => gettext("Sat"),
+            _ => gettext_q("weekday|Sun"),
+        })
         .unwrap_or_default()
 }

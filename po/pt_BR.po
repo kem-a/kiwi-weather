@@ -1,0 +1,1618 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "Condições"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "Vento"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "Índice UV"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "Precipitação"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "Visibilidade"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "Umidade"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "Pressão"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "Sol"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "Lua"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "Médias"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "Hoje"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "Amanhã"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "Na segunda-feira"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "Na terça-feira"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "Na quarta-feira"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "Na quinta-feira"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "Na sexta-feira"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "No sábado"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "No domingo"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "Segunda-feira"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "Terça-feira"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "Quarta-feira"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "Quinta-feira"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "Sexta-feira"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "Sábado"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "Domingo"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "S"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "T"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "Q"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "Q"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "S"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "S"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "D"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "perfeitamente límpido"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "levemente enevoado"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "enevoado"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "com neblina"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "Sem dados"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "Real: %s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "Sensação térmica, %s"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "Rajadas: %s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "Rajadas de até %s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "IUV da Organização Mundial da Saúde"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "Total do dia"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "Ponto de orvalho: %s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "Média"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "Média; ponto de orvalho de %s a %s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "Subindo"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "Caindo"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "Estável"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "Sem dados."
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%s, a velocidade do vento foi de %s a %s."
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%s, a velocidade do vento é de %s a %s."
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%s, a velocidade do vento será de %s a %s."
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%s, a velocidade do vento foi de %s a %s, com rajadas de até %s."
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%s, a velocidade do vento é de %s a %s, com rajadas de até %s."
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr "%s, a velocidade do vento será de %s a %s, com rajadas de até %s."
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "No momento, o vento sopra a %s, vindo de %s."
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "Use proteção solar das %s às %s."
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "%s durante todo o dia."
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%s, não houve precipitação."
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%s, não há previsão de precipitação."
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%s, a precipitação foi de %s."
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%s, a previsão é de %s de precipitação."
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "A chance é maior por volta das %s, com %s%%."
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%s, o ar estava %s, com visibilidade de %s a %s."
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%s, o ar está %s, com visibilidade de %s a %s."
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%s, o ar estará %s, com visibilidade de %s a %s."
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%s, a umidade média foi de %s%%. O ponto de orvalho foi de %s a %s."
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%s, a umidade média é de %s%%. O ponto de orvalho é de %s a %s."
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%s, a umidade média será de %s%%. O ponto de orvalho será de %s a %s."
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%s, a umidade média foi de %s%%."
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%s, a umidade média é de %s%%."
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%s, a umidade média será de %s%%."
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%s, a pressão média foi de %s, e a mínima foi de %s."
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%s, a pressão média é de %s, e a mínima é de %s."
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr "%s, a pressão média será de %s, e a mínima será de %s."
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "No momento, a pressão está em %s e subindo."
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "No momento, a pressão está em %s e caindo."
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "No momento, a pressão está em %s e estável."
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "A velocidade máxima do vento é maior que a do dia anterior."
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "A velocidade máxima do vento é menor que a do dia anterior."
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "A velocidade máxima do vento é semelhante à do dia anterior."
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "O índice UV máximo é maior que o do dia anterior."
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "O índice UV máximo é menor que o do dia anterior."
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "O índice UV máximo é semelhante ao do dia anterior."
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "A precipitação total é maior que a do dia anterior."
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "A precipitação total é menor que a do dia anterior."
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "A precipitação total é semelhante à do dia anterior."
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "A visibilidade média é maior que a do dia anterior."
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "A visibilidade média é menor que a do dia anterior."
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "A visibilidade média é semelhante à do dia anterior."
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "A umidade média é maior que a do dia anterior."
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "A umidade média é menor que a do dia anterior."
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "A umidade média é semelhante à do dia anterior."
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "Resumo diário"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "Comparação diária"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "Sobre a pressão"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"Mudanças significativas e rápidas na pressão são usadas para prever mudanças "
+"no tempo. Uma queda pode indicar a chegada de chuva ou neve; a pressão em "
+"alta geralmente traz tempo estável."
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "Nascer do sol"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "Nascer do sol hoje"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "Pôr do sol"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "Pôr do sol hoje"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "Nascer do sol amanhã"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "Sol da meia-noite"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "O sol fica acima do horizonte o dia todo."
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "Noite polar"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "O sol fica abaixo do horizonte hoje."
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "Não há horários do sol para este local."
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "Nenhum"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "Primeira luz"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "Nascer do sol hoje"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "Pôr do sol hoje"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "Última luz"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "Total de luz do dia"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "Luz do dia ao longo do ano"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "O sol não se põe de cerca de %s até cerca de %s."
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "O sol não nasce de cerca de %s até cerca de %s."
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "Dia mais longo: %s em %s."
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "Dia mais curto: %s em %s."
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "Não há dados da lua para este local."
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s às %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "Iluminação"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "Nascer da lua"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "Pôr da lua"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "Próxima lua cheia"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "Distância"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "Calendário"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%s de %s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "Lua cheia"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"As médias ainda não estão disponíveis. Elas são carregadas do arquivo "
+"meteorológico após a previsão; tente novamente em instantes."
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "%s° em relação à média"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "Máxima média de 10 anos: %s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "Variação de 10 anos (%s a %s)"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "Resumo"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"Em %s, nos últimos 10 anos, as temperaturas diárias variaram de %s a %s, e a "
+"máxima média foi de %s. A máxima de hoje é de %s."
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "Médias mensais"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr ""
+"Em %s, nos últimos 10 anos, a mínima diária média foi de %s e a máxima "
+"diária média foi de %s."
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "Média de %s, últimos 10 anos"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"Nos últimos 10 anos, a precipitação média em %s foi de %s; dias com pelo "
+"menos 1 mm: cerca de %s."
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "Mín"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "Máx"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "Real"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "Sensação térmica"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr "Como a temperatura é sentida por causa da umidade, do sol ou do vento."
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "A temperatura real."
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "Rajadas"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "Baixo"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "Moderado"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "Alto"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "Muito alto"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "Leve"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "Forte"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr ""
+"A chance para o dia inteiro tende a ser maior que a chance para cada hora."
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "Hoje: chance de %s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "Ontem: chance de %s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "Amanhã: chance de %s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "%s: chance de %s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "Chance de precipitação"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "janeiro"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "fevereiro"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "março"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "abril"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "maio"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "junho"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "julho"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "agosto"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "setembro"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "outubro"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "novembro"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "dezembro"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "J"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "F"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "M"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "A"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "M"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "J"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "J"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "A"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "S"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "O"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "N"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "D"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s h"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s h %s min"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "%s de janeiro"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "%s de fevereiro"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "%s de março"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "%s de abril"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "%s de maio"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "%s de junho"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "%s de julho"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "%s de agosto"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "%s de setembro"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "%s de outubro"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "%s de novembro"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "%s de dezembro"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%s, %s de %s"
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "Lua nova"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "Lua crescente"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "Quarto crescente"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "Crescente gibosa"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "Lua cheia"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "Minguante gibosa"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "Quarto minguante"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "Lua minguante"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "%s pelo resto do dia."
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s dia"
+msgstr[1] "%s dias"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "Previsão de cerca de %s de neve amanhã."
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "Previsão de %s amanhã."
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "Nenhuma precipitação prevista para amanhã."
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "Vento (%s)"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "Os serviços de localização não estão disponíveis."
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "O acesso à localização foi negado."
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "O serviço de localização não respondeu."
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "Nenhuma localização foi encontrada."
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "Iniciar sem mostrar a janela"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "Unidades"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "Métrico"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "Imperial"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°F também muda para mph, polegadas, milhas e inHg"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "Aparência"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "Animações do tempo"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "Chuva, neve, nuvens e estrelas em movimento atrás da previsão"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "Céu"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"O Plasma usa seu esquema de cores, os controles Breeze e as barras de título "
+"do KWin. As barras de título mudam após reiniciar."
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaita segue o estilo claro ou escuro do sistema"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "Estilo"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "Localização"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "Usar minha localização"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"Mostra o tempo onde você está, pelo serviço de localização do sistema. "
+"Apenas coordenadas arredondadas para cerca de 1 km são enviadas ao Open-"
+"Meteo."
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Um botão do tempo com a temperatura, exibido pela extensão Kiwi. Clique nele "
+"para abrir o Kiwi Weather, que continua em execução quando a janela é "
+"fechada."
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"Um ícone na bandeja com o tempo e a temperatura. Clique nele para abrir o "
+"Kiwi Weather, que continua em execução quando a janela é fechada."
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr ""
+"Requer a extensão Kiwi ou uma extensão de bandeja, como AppIndicator Support."
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "Requer uma bandeja do sistema, que não está em execução."
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "Mostrar na barra superior"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "Executar em segundo plano"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"Continuar em execução quando a janela for fechada, para manter a barra "
+"superior e o menu de data atualizados"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "Iniciar no login"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "Iniciar sem janela quando você fizer login"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "Menu de data"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"Somente GNOME. A extensão Kiwi do GNOME Shell mostra as próximas cinco horas "
+"no menu de data e calendário."
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "Mostrar no menu de data"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Requer a extensão Kiwi, que não está em execução"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Obter o Kiwi"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "O menu de data mostra"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "Preferências"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "Dados meteorológicos"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "Dados meteorológicos"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr "Dados meteorológicos do Open-Meteo.com, licenciados sob CC BY 4.0."
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Ícones Meteocons"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "Patrocine-me ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "Torne-se um patrocinador no GitHub"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "Marcar o %s com estrela"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "Marcar o %s com estrela no GitHub"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "Colaboradores"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "Ver colaboradores no GitHub"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "Apoiar o %s"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "Céu limpo"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "Predominantemente limpo"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "Parcialmente nublado"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "Nublado"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "Neblina"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "Neblina congelante"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "Garoa fraca"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "Garoa"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "Garoa forte"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "Garoa congelante"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "Chuva fraca"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "Chuva"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "Chuva forte"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "Chuva congelante"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "Neve fraca"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "Neve"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "Neve forte"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "Grãos de neve"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "Pancadas de chuva fracas"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "Pancadas de chuva"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "Pancadas de chuva fortes"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "Pancadas de neve"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "Pancadas de neve fortes"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "Trovoada"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "Trovoada com granizo"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "Máx.: %s  Mín.: %s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "Extremo"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "N"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "NNE"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "NE"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "LNE"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "L"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "LSE"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "SE"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "SSE"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "S"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "SSO"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "SO"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "OSO"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "O"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "ONO"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "NO"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "NNO"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "O vento faz parecer mais frio."
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "A umidade faz parecer mais quente."
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "Semelhante à temperatura real."
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "Visibilidade perfeita."
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "Uma névoa leve está reduzindo a visibilidade."
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "A névoa está afetando a visibilidade."
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "A neblina está limitando a visibilidade."
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Abrir o Kiwi Weather"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "Sair"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "Sensação de %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "Máx.: %s Mín.: %s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "Vento %s %s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "Umidade %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "Chance de precipitação %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "Celsius (°C)"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "Chance de precipitação (%)"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "Velocidade do vento (%s)"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "Temperatura (%s)"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "Dados meteorológicos: %s · Ícones: %s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "Agora"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "Direção"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "Pôr do sol: %s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "Nascer do sol: %s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "Nenhuma média disponível ainda."
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "em relação à máxima diária média"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "Máx.: %s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "O ponto de orvalho está em %s agora."
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "Seg"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "Ter"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "Qua"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "Qui"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "Sex"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "Sáb"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "Dom"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "Pesquisar uma cidade"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "Tentar novamente"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "Não foi possível carregar o tempo"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "Adicionar uma cidade"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "Nenhuma cidade"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "Pesquise uma cidade para ver o tempo."
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "Alternar barra lateral"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "_Apoiar o %s"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "_Preferências"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "_Sobre o %s"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "Sa_ir"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "Minha localização"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"Nada pode exibi-lo. O GNOME requer a extensão Kiwi ou uma extensão de "
+"bandeja, como AppIndicator Support."
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "Nenhuma bandeja do sistema disponível."
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "Não foi possível alterar o início no login."
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "A solicitação falhou."
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "Localização atual"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "Remover cidade"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "A pesquisa falhou"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "Nenhum resultado"

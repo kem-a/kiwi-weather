@@ -2,6 +2,7 @@
 //! or GNOME with a tray extension such as AppIndicator Support.
 
 use crate::api::Forecast;
+use crate::i18n::{gettext, i18n_f};
 use crate::prefs::{desktop, Desktop};
 use crate::sky::{self, Sky};
 use crate::units;
@@ -41,9 +42,9 @@ impl ksni::Tray for Tray {
     fn menu(&self) -> Vec<ksni::MenuItem<Self>> {
         use ksni::menu::StandardItem;
         vec![
-            StandardItem { label: "Open Kiwi Weather".into(), activate: Box::new(|_| on_main(|app| app.activate())), ..Default::default() }.into(),
+            StandardItem { label: gettext("Open Kiwi Weather"), activate: Box::new(|_| on_main(|app| app.activate())), ..Default::default() }.into(),
             ksni::MenuItem::Separator,
-            StandardItem { label: "Quit".into(), icon_name: "application-exit".into(), activate: Box::new(|_| on_main(|app| app.quit())), ..Default::default() }.into(),
+            StandardItem { label: gettext("Quit"), icon_name: "application-exit".into(), activate: Box::new(|_| on_main(|app| app.quit())), ..Default::default() }.into(),
         ]
     }
 }
@@ -106,20 +107,22 @@ pub fn set(handle: &Handle, place: &str, f: &Forecast) {
 fn tooltip(place: &str, f: &Forecast) -> (String, String) {
     let c = &f.current;
     let title = format!("{place}  {}", sky::deg(c.temperature_2m));
-    let mut text = format!(
-        "{}\nFeels like {}\nH:{} L:{}\nWind {} {}\nHumidity {}%",
-        sky::description(c.weather_code),
-        sky::deg(c.apparent_temperature),
-        sky::deg(f.daily.temperature_2m_max[0]),
-        sky::deg(f.daily.temperature_2m_min[0]),
-        units::speed_text(c.wind_speed_10m),
-        sky::compass(c.wind_direction_10m),
-        c.relative_humidity_2m.round() as i64,
-    );
+    let (high, low) = (sky::deg(f.daily.temperature_2m_max[0]), sky::deg(f.daily.temperature_2m_min[0]));
+    let (speed, from) = (units::speed_text(c.wind_speed_10m), sky::compass(c.wind_direction_10m));
+    // xgettext:c-format
+    let feels = i18n_f("Feels like %s", &[&sky::deg(c.apparent_temperature)]);
+    // xgettext:c-format
+    let high_low = i18n_f("H:%s L:%s", &[&high, &low]);
+    // xgettext:c-format
+    let wind = i18n_f("Wind %s %s", &[&speed, &from]);
+    // xgettext:c-format
+    let humidity = i18n_f("Humidity %s%%", &[&(c.relative_humidity_2m.round() as i64).to_string()]);
+    let mut lines = vec![sky::description(c.weather_code), feels, high_low, wind, humidity];
     if let Some(p) = f.daily.precipitation_probability_max[0] {
-        text += &format!("\nPrecipitation chance {p}%");
+        // xgettext:c-format
+        lines.push(i18n_f("Precipitation chance %s%%", &[&p.to_string()]));
     }
-    (title, text)
+    (title, lines.join("\n"))
 }
 
 /// The theme's symbolic weather icon, the family GNOME's own weather uses.

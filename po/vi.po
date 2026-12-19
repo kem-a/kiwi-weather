@@ -1,0 +1,1615 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "Thời tiết"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "Gió"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "Chỉ số UV"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "Lượng mưa"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "Tầm nhìn"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "Độ ẩm"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "Áp suất"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "Mặt trời"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "Mặt trăng"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "Trung bình"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "Hôm nay"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "Vào thứ Hai"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "Vào thứ Ba"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "Vào thứ Tư"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "Vào thứ Năm"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "Vào thứ Sáu"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "Vào thứ Bảy"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "Vào Chủ Nhật"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "Thứ Hai"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "T2"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "T3"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "T4"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "T5"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "T6"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "T7"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "CN"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "hoàn toàn rõ"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "hơi mờ"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "mờ"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "có sương mù"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "Không có dữ liệu"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "Thực tế: %s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "Cảm giác như, %s"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "Gió giật: %s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "Gió giật đến %s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "Chỉ số UV của Tổ chức Y tế Thế giới"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "Tổng trong ngày"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "Điểm sương: %s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "Trung bình"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "Trung bình; điểm sương từ %s đến %s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "Đang tăng"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "Đang giảm"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "Ổn định"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "Không có dữ liệu."
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%s, tốc độ gió từ %s đến %s."
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%s, tốc độ gió từ %s đến %s."
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%s, tốc độ gió sẽ từ %s đến %s."
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%s, tốc độ gió từ %s đến %s, gió giật đến %s."
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%s, tốc độ gió từ %s đến %s, gió giật đến %s."
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr "%s, tốc độ gió sẽ từ %s đến %s, gió giật đến %s."
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "Hiện gió thổi từ hướng %2$s với tốc độ %1$s."
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "Nên chống nắng trong khoảng %s–%s."
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "Mức %s cả ngày."
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%s, không có mưa."
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%s, không dự kiến có mưa."
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%s, lượng mưa là %s."
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%s, dự kiến lượng mưa là %s."
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "Khả năng cao nhất vào khoảng %s, ở mức %s%%."
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%s, tầm nhìn %s, từ %s đến %s."
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%s, tầm nhìn %s, từ %s đến %s."
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%s, tầm nhìn sẽ %s, từ %s đến %s."
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%s, độ ẩm trung bình là %s%%. Điểm sương từ %s đến %s."
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%s, độ ẩm trung bình là %s%%. Điểm sương từ %s đến %s."
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%s, độ ẩm trung bình sẽ là %s%%. Điểm sương sẽ từ %s đến %s."
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%s, độ ẩm trung bình là %s%%."
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%s, độ ẩm trung bình là %s%%."
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%s, độ ẩm trung bình sẽ là %s%%."
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%s, áp suất trung bình là %s, thấp nhất là %s."
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%s, áp suất trung bình là %s, thấp nhất là %s."
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr "%s, áp suất trung bình sẽ là %s, thấp nhất sẽ là %s."
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "Áp suất hiện là %s và đang tăng."
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "Áp suất hiện là %s và đang giảm."
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "Áp suất hiện là %s và ổn định."
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "Tốc độ gió cao nhất cao hơn ngày hôm trước."
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "Tốc độ gió cao nhất thấp hơn ngày hôm trước."
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "Tốc độ gió cao nhất tương tự ngày hôm trước."
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "Chỉ số UV cao nhất cao hơn ngày hôm trước."
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "Chỉ số UV cao nhất thấp hơn ngày hôm trước."
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "Chỉ số UV cao nhất tương tự ngày hôm trước."
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "Tổng lượng mưa nhiều hơn ngày hôm trước."
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "Tổng lượng mưa ít hơn ngày hôm trước."
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "Tổng lượng mưa tương tự ngày hôm trước."
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "Tầm nhìn trung bình tốt hơn ngày hôm trước."
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "Tầm nhìn trung bình kém hơn ngày hôm trước."
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "Tầm nhìn trung bình tương tự ngày hôm trước."
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "Độ ẩm trung bình cao hơn ngày hôm trước."
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "Độ ẩm trung bình thấp hơn ngày hôm trước."
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "Độ ẩm trung bình tương tự ngày hôm trước."
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "Tóm tắt trong ngày"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "So sánh theo ngày"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "Về áp suất"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"Những thay đổi áp suất lớn và nhanh được dùng để dự đoán thay đổi thời tiết. "
+"Áp suất giảm có thể báo hiệu mưa hoặc tuyết sắp đến; áp suất tăng thường "
+"mang lại thời tiết ổn định."
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "Bình minh"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "Bình minh hôm nay"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "Hoàng hôn"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "Hoàng hôn hôm nay"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "Bình minh ngày mai"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "Mặt trời lúc nửa đêm"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "Mặt trời không lặn suốt cả ngày."
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "Đêm địa cực"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "Hôm nay mặt trời ở dưới đường chân trời."
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "Không có giờ mặt trời cho địa điểm này."
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "Không có"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "Rạng đông"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "Bình minh hôm nay"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "Hoàng hôn hôm nay"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "Chạng vạng"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "Tổng thời gian ban ngày"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "Thời gian ban ngày trong năm"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "Mặt trời không lặn từ khoảng %s đến khoảng %s."
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "Mặt trời không mọc từ khoảng %s đến khoảng %s."
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "Ngày dài nhất: %s vào %s."
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "Ngày ngắn nhất: %s vào %s."
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "Không có dữ liệu mặt trăng cho địa điểm này."
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s lúc %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "Độ chiếu sáng"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "Trăng mọc"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "Trăng lặn"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "Trăng tròn tiếp theo"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "Khoảng cách"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "Lịch"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%s năm %s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "Trăng tròn"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"Chưa có số liệu trung bình. Dữ liệu được tải từ kho lưu trữ thời tiết sau "
+"khi có dự báo; vui lòng thử lại sau giây lát."
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "%s° so với trung bình"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "Nhiệt độ cao trung bình 10 năm: %s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "Phạm vi 10 năm (%s đến %s)"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"Vào ngày %s, nhiệt độ hằng ngày trong 10 năm qua dao động từ %s đến %s, "
+"nhiệt độ cao trung bình là %s. Nhiệt độ cao nhất hôm nay là %s."
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "Trung bình hằng tháng"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr ""
+"Trong %s, 10 năm qua, nhiệt độ thấp trung bình hằng ngày là %s và nhiệt độ "
+"cao trung bình hằng ngày là %s."
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "Trung bình %s, 10 năm qua"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"%s có lượng mưa trung bình %s trong 10 năm qua, với khoảng %s ngày có ít "
+"nhất 1 mm."
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "T"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "C"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "Thực tế"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "Cảm giác như"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr "Nhiệt độ cảm nhận được do độ ẩm, ánh nắng hoặc gió."
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "Nhiệt độ thực tế."
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "Gió giật"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "Thấp"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "Trung bình"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "Cao"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "Rất cao"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "Nhẹ"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "Lớn"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr "Khả năng trong cả ngày thường cao hơn khả năng trong từng giờ."
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "Khả năng hôm nay: %s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "Khả năng hôm qua: %s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "Khả năng ngày mai: %s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "Khả năng %s: %s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "Khả năng có mưa"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "Tháng 1"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "Tháng 2"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "Tháng 3"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "Tháng 4"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "Tháng 5"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "Tháng 6"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "Tháng 7"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "Tháng 8"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "Tháng 9"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "Tháng 10"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "Tháng 11"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "Tháng 12"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "1"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "2"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "3"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "4"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "5"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "6"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "7"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "8"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "9"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "10"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "11"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "12"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s giờ"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s giờ %s phút"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "%s tháng 1"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "%s tháng 2"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "%s tháng 3"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "%s tháng 4"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "%s tháng 5"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "%s tháng 6"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "%s tháng 7"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "%s tháng 8"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "%s tháng 9"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "%s tháng 10"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "%s tháng 11"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "%s tháng 12"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%s, %s năm %s"
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "Trăng non"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "Trăng lưỡi liềm đầu tháng"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "Trăng bán nguyệt đầu tháng"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "Trăng khuyết đầu tháng"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "Trăng tròn"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "Trăng khuyết cuối tháng"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "Trăng bán nguyệt cuối tháng"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "Trăng lưỡi liềm cuối tháng"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "Mức %s trong phần còn lại của ngày."
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s ngày"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "Dự kiến ngày mai có khoảng %s tuyết."
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "Dự kiến ngày mai có lượng mưa %s."
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "Ngày mai không dự kiến có mưa."
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "Gió (%s)"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "Dịch vụ định vị không khả dụng."
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "Quyền truy cập vị trí bị từ chối."
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "Dịch vụ định vị không phản hồi."
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "Không tìm thấy vị trí."
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "Khởi động mà không hiện cửa sổ"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "Đơn vị"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "Hệ mét"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "Hệ Anh"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°F cũng chuyển sang mph, inch, dặm và inHg"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "Giao diện"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "Hoạt ảnh thời tiết"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "Mưa, tuyết, mây và sao chuyển động phía sau bản dự báo"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "Bầu trời"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"Plasma dùng bảng màu của bạn, điều khiển Breeze và thanh tiêu đề KWin. Thanh "
+"tiêu đề thay đổi sau khi khởi động lại."
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaita theo kiểu sáng hoặc tối của hệ thống"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "Kiểu"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "Vị trí"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "Dùng vị trí của tôi"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"Hiển thị thời tiết nơi bạn đang ở, từ dịch vụ định vị của hệ thống. Chỉ tọa "
+"độ được làm tròn đến khoảng 1 km được gửi đến Open-Meteo."
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Một nút thời tiết kèm nhiệt độ, do tiện ích Kiwi vẽ. Nhấn vào để mở Kiwi "
+"Weather, ứng dụng vẫn chạy khi cửa sổ đã đóng."
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"Một biểu tượng khay hệ thống với thời tiết và nhiệt độ. Nhấn vào để mở Kiwi "
+"Weather, ứng dụng vẫn chạy khi cửa sổ đã đóng."
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr ""
+"Cần tiện ích Kiwi hoặc một tiện ích khay hệ thống, chẳng hạn AppIndicator "
+"Support."
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "Cần khay hệ thống, nhưng khay hệ thống không chạy."
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "Hiện trên thanh trên cùng"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "Chạy nền"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"Tiếp tục chạy khi cửa sổ đóng, để thanh trên cùng và menu ngày luôn được cập "
+"nhật"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "Khởi động khi đăng nhập"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "Khởi động không có cửa sổ khi bạn đăng nhập"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "Menu ngày"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"Chỉ dành cho GNOME. Tiện ích Kiwi của GNOME Shell hiển thị năm giờ tới trong "
+"menu ngày và lịch."
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "Hiện trong menu ngày"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Cần tiện ích Kiwi, nhưng tiện ích này không chạy"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Tải Kiwi"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "Menu ngày hiển thị"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "Tùy chọn"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "Dữ liệu thời tiết"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "Dữ liệu thời tiết"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr "Dữ liệu thời tiết từ Open-Meteo.com, theo giấy phép CC BY 4.0."
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Biểu tượng Meteocons"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "Tài trợ cho tôi ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "Trở thành nhà tài trợ trên GitHub"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "Gắn sao %s"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "Gắn sao %s trên GitHub"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "Người đóng góp"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "Xem người đóng góp trên GitHub"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "Ủng hộ %s"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "Quang đãng"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "Phần lớn quang đãng"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "Có mây rải rác"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "Nhiều mây"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "Sương mù"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "Sương mù băng giá"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "Mưa phùn nhẹ"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "Mưa phùn"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "Mưa phùn dày"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "Mưa phùn băng giá"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "Mưa nhẹ"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "Mưa"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "Mưa to"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "Mưa băng giá"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "Tuyết nhẹ"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "Tuyết"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "Tuyết dày"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "Hạt tuyết"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "Mưa rào nhẹ"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "Mưa rào"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "Mưa rào to"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "Mưa tuyết rào"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "Mưa tuyết rào dày"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "Dông"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "Dông kèm mưa đá"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "C:%s  T:%s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "Cực cao"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "B"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "BĐB"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "ĐB"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "ĐĐB"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "Đ"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "ĐĐN"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "ĐN"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "NĐN"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "N"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "NTN"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "TN"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "TTN"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "T"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "TTB"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "TB"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "BTB"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "Gió khiến cảm giác lạnh hơn."
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "Độ ẩm khiến cảm giác nóng hơn."
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "Tương tự nhiệt độ thực tế."
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "Tầm nhìn hoàn toàn rõ."
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "Sương mờ nhẹ làm giảm tầm nhìn."
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "Sương mờ ảnh hưởng đến tầm nhìn."
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "Sương mù hạn chế tầm nhìn."
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Mở Kiwi Weather"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "Thoát"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "Cảm giác như %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "C:%s T:%s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "Gió %s %s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "Độ ẩm %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "Khả năng mưa %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "Độ F (°F)"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "Độ C (°C)"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "Khả năng có mưa (%)"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "Tốc độ gió (%s)"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "Nhiệt độ (%s)"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "Dữ liệu thời tiết từ %s · Biểu tượng từ %s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "Bây giờ"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "Hướng"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "Hoàng hôn: %s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "Bình minh: %s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "Chưa có số liệu trung bình."
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "so với nhiệt độ cao trung bình hằng ngày"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "C:%s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "Điểm sương hiện là %s."
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "T2"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "T3"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "T4"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "T5"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "T6"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "T7"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "CN"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "Tìm thành phố"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "Thử lại"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "Không thể tải thời tiết"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "Thêm thành phố"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "Chưa có thành phố"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "Tìm một thành phố để xem thời tiết."
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "Bật/tắt thanh bên"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "_Ủng hộ %s"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "Tùy _chọn"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "_Giới thiệu %s"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "_Thoát"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "Menu chính"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "Vị trí của tôi"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"Không có gì để hiển thị. GNOME cần tiện ích Kiwi hoặc một tiện ích khay hệ "
+"thống, chẳng hạn AppIndicator Support."
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "Không có khay hệ thống."
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "Không thể thay đổi khởi động khi đăng nhập."
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "Yêu cầu bị lỗi."
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "Vị trí hiện tại"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "Xóa thành phố"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "Tìm kiếm thất bại"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "Không có kết quả"

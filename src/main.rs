@@ -10,6 +10,7 @@ mod details;
 mod gauges;
 mod glide;
 mod hero;
+mod i18n;
 mod icons;
 mod integration;
 mod kwin_frames;
@@ -26,6 +27,7 @@ mod view;
 mod window;
 
 use adw::prelude::*;
+use i18n::gettext;
 use gtk::{gdk, glib};
 use std::cell::Cell;
 use std::ops::ControlFlow;
@@ -40,6 +42,7 @@ pub const APP_NAME: &str = "Kiwi Weather";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 fn main() -> glib::ExitCode {
+    i18n::init_i18n();
     glib::set_application_name(APP_NAME);
     let app = adw::Application::builder().application_id(APP_ID).build();
     app.connect_startup(|_| {
@@ -56,7 +59,7 @@ fn main() -> glib::ExitCode {
         glib::Char(0),
         glib::OptionFlags::NONE,
         glib::OptionArg::None,
-        "Start without showing the window",
+        &gettext("Start without showing the window"),
         None,
     );
     app.connect_handle_local_options(|_, options| {

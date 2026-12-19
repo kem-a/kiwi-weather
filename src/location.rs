@@ -1,6 +1,7 @@
 //! "My Location" through the XDG desktop portal (org.freedesktop.portal.Location), which asks
 //! GeoClue and, where the desktop supports it, the user. City-level accuracy is requested.
 
+use crate::i18n::gettext;
 use gtk::gio::{self, prelude::*};
 use gtk::glib::{self, Variant, VariantDict};
 use std::cell::{Cell, RefCell};
@@ -64,7 +65,7 @@ pub fn start(update: impl Fn(Result<(f64, f64), String>) + 'static) -> Rc<Sessio
         Ok(c) => c,
         Err(e) => {
             eprintln!("location: no session bus: {e}");
-            update(Err("Location services aren't available.".into()));
+            update(Err(gettext("Location services aren't available.")));
             return Rc::new(Session { conn: None, subs: RefCell::default(), handle: RefCell::default(), done: Cell::new(true) });
         }
     };
@@ -132,7 +133,7 @@ pub fn start(update: impl Fn(Result<(f64, f64), String>) + 'static) -> Rc<Sessio
             move |sig| {
                 let code = sig.parameters.child_value(0).get::<u32>().unwrap_or(2);
                 if code != 0 {
-                    fail(if code == 1 { "Location access was denied.".into() } else { "The location service didn't answer.".into() });
+                    fail(if code == 1 { gettext("Location access was denied.") } else { gettext("The location service didn't answer.") });
                 }
             },
         )
@@ -162,7 +163,7 @@ pub fn start(update: impl Fn(Result<(f64, f64), String>) + 'static) -> Rc<Sessio
                 Ok(v) => v.child_value(0).str().unwrap_or_default().to_string(),
                 Err(e) => {
                     eprintln!("location portal: {}", e.message());
-                    return fail2("Location services aren't available.".into());
+                    return fail2(gettext("Location services aren't available."));
                 }
             };
             *session.handle.borrow_mut() = Some(handle.clone());
@@ -183,7 +184,7 @@ pub fn start(update: impl Fn(Result<(f64, f64), String>) + 'static) -> Rc<Sessio
                 move |res| {
                     if let Err(e) = res {
                         eprintln!("location portal: {}", e.message());
-                        fail3("Location services aren't available.".into());
+                        fail3(gettext("Location services aren't available."));
                     }
                 },
             );
@@ -194,7 +195,7 @@ pub fn start(update: impl Fn(Result<(f64, f64), String>) + 'static) -> Rc<Sessio
     let fail4 = fail.clone();
     glib::timeout_add_local_once(Duration::from_secs(60), move || {
         if !got_fix.get() {
-            fail4("No location was found.".into());
+            fail4(gettext("No location was found."));
         }
     });
     session

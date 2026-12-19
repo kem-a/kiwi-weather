@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# translations.sh - Manage Switchcraft translation files
+# translations.sh - Manage Kiwi Weather translation files
 #
 # Extracts translatable strings from Rust sources, GtkBuilder UI, desktop
 # metadata, GSettings schemas and AppStream metadata. It regenerates the .pot
@@ -40,13 +40,13 @@ die()  { err "$*"; exit 1; }
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 PO_DIR="$PROJECT_DIR/po"
-POT_FILE="$PO_DIR/switchcraft.pot"
+POT_FILE="$PO_DIR/kiwi-weather.pot"
 LINGUAS_FILE="$PO_DIR/LINGUAS"
 POTFILES_FILE="$PO_DIR/POTFILES"
 
 PACKAGE_NAME=$(sed -n 's/^name = "\(.*\)"/\1/p' "$PROJECT_DIR/Cargo.toml" | head -1)
 PACKAGE_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$PROJECT_DIR/Cargo.toml" | head -1)
-BUGS_ADDRESS="https://github.com/kem-a/switchcraft/issues"
+BUGS_ADDRESS="https://github.com/kem-a/kiwi-weather/issues"
 
 # xgettext keywords matching GLib preset (Vala / C gettext conventions)
 XGETTEXT_KEYWORDS=(
@@ -198,11 +198,12 @@ def escape_yaml_value(s):
 
 entries = parse_po(po_file)
 
-# Filter: only untranslated, non-fuzzy entries
+# Filter: only untranslated, non-fuzzy entries. Plural entries have msgstr[N]
+# lines, which --import can't write, so they are translated in the .po file.
 untranslated = []
 for e in entries:
     msgstr = unescape_po(e['msgstr'])
-    if msgstr == '' and 'fuzzy' not in e['flags']:
+    if msgstr == '' and 'fuzzy' not in e['flags'] and not e['msgid_plural']:
         untranslated.append(e)
 
 if not untranslated:
@@ -259,6 +260,10 @@ if [[ -n "$IMPORT_LANG" ]]; then
     ok "Pre-import validation passed - $PRE_STATS"
 
     msg "Importing translations from ${LANG_CODE}.yaml → ${LANG_CODE}.po"
+
+    # Long strings are wrapped over several lines, where the search below
+    # can't find them. Unwrap for the import and wrap again after it.
+    msgcat --no-wrap -o "$PO_FILE" "$PO_FILE"
 
     python3 - "$PO_FILE" "$YAML_FILE" "$LANG_CODE" << 'PYEOF'
 import sys, re
@@ -362,6 +367,7 @@ PYEOF
     if [[ $IMPORT_RESULT -ne 0 ]]; then
         die "Import failed."
     fi
+    msgcat -o "$PO_FILE" "$PO_FILE"
 
     # Post-import validation
     msg "Validating ${LANG_CODE}.po after import…"
@@ -440,10 +446,11 @@ extract_file() {
 
     case "$file" in
         *.rs)
-            # gettext() and i18n_f() from src/i18n.rs. Strings with %s or %d
-            # carry a "// xgettext:c-format" comment, so msgfmt checks them.
+            # gettext(), gettext_q(), i18n_f() and ngettext() from src/i18n.rs.
+            # Strings with %s or %d carry a "// xgettext:c-format" comment, so
+            # msgfmt checks them.
             xgettext --language=Rust --add-comments='TRANSLATORS:' \
-                "${XGETTEXT_COMMON[@]}" --keyword=gettext --keyword=i18n_f:1 \
+                "${XGETTEXT_COMMON[@]}" --keyword=gettext --keyword=gettext_q --keyword=i18n_f:1 \
                 --output="$out" "$file"
             ;;
         *.ui)
@@ -498,7 +505,7 @@ else
     rm -rf "$TMP_DIR"
 
     NOW=$(date +"%Y-%m-%d %H:%M%z")
-    sed -i "1s/.*/# Switchcraft translation template./" "$POT_FILE.tmp"
+    sed -i "1s/.*/# Kiwi Weather translation template./" "$POT_FILE.tmp"
     sed -i "s/^\"POT-Creation-Date: .*$/\"POT-Creation-Date: $NOW\\\\n\"/" "$POT_FILE.tmp"
     mv "$POT_FILE.tmp" "$POT_FILE"
     ok ".pot template updated: $POT_FILE"

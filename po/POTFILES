@@ -1,0 +1,14 @@
+# List of source files containing translatable strings
+
+src/days.rs
+src/detail.rs
+src/details.rs
+src/integration.rs
+src/location.rs
+src/main.rs
+src/prefs.rs
+src/sky.rs
+src/tray.rs
+src/units.rs
+src/view.rs
+src/window.rs

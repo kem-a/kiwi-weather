@@ -1,6 +1,7 @@
 //! Display units. Forecast data stays metric; only what is shown is converted, so the
 //! thresholds behind descriptions ("Wind is making it feel colder") don't change.
 
+use crate::i18n::gettext;
 use std::cell::Cell;
 
 thread_local! {
@@ -28,8 +29,8 @@ pub fn temp_unit() -> &'static str {
     if imperial() { "°F" } else { "°C" }
 }
 
-pub fn temp_name() -> &'static str {
-    if imperial() { "Fahrenheit (°F)" } else { "Celsius (°C)" }
+pub fn temp_name() -> String {
+    if imperial() { gettext("Fahrenheit (°F)") } else { gettext("Celsius (°C)") }
 }
 
 pub fn speed(kmh: f64) -> f64 {

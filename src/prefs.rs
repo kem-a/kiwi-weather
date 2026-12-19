@@ -1,5 +1,6 @@
 //! Preferences and About dialogs.
 
+use crate::i18n::{gettext, i18n_f};
 use crate::settings::Settings;
 use crate::{APP_ID, APP_NAME, VERSION};
 use adw::prelude::*;
@@ -44,28 +45,28 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
 
     let page = adw::PreferencesPage::new();
 
-    let units = adw::PreferencesGroup::builder().title("Units").build();
+    let units = adw::PreferencesGroup::builder().title(gettext("Units")).build();
     let toggle = adw::ToggleGroup::builder().valign(gtk::Align::Center).build();
     toggle.add_css_class("round");
-    toggle.add(adw::Toggle::builder().name("metric").label("°C").tooltip("Metric").build());
-    toggle.add(adw::Toggle::builder().name("imperial").label("°F").tooltip("Imperial").build());
+    toggle.add(adw::Toggle::builder().name("metric").label("°C").tooltip(gettext("Metric")).build());
+    toggle.add(adw::Toggle::builder().name("imperial").label("°F").tooltip(gettext("Imperial")).build());
     toggle.set_active_name(Some(if current.imperial { "imperial" } else { "metric" }));
     toggle.connect_active_name_notify(glib::clone!(#[strong] update, move |t| {
         let imperial = t.active_name().as_deref() == Some("imperial");
         update(&|s| s.imperial = imperial);
     }));
     let row = adw::ActionRow::builder()
-        .title("Temperature")
-        .subtitle("°F also switches to mph, inches, miles and inHg")
+        .title(gettext("Temperature"))
+        .subtitle(gettext("°F also switches to mph, inches, miles and inHg"))
         .build();
     row.add_suffix(&toggle);
     units.add(&row);
     page.add(&units);
 
-    let look = adw::PreferencesGroup::builder().title("Appearance").build();
+    let look = adw::PreferencesGroup::builder().title(gettext("Appearance")).build();
     let anim = adw::SwitchRow::builder()
-        .title("Weather Animations")
-        .subtitle("Moving rain, snow, clouds and stars behind the forecast")
+        .title(gettext("Weather Animations"))
+        .subtitle(gettext("Moving rain, snow, clouds and stars behind the forecast"))
         .active(current.animations)
         .sensitive(!current.adwaita)
         .build();
@@ -75,10 +76,13 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     }));
     let style = adw::ToggleGroup::builder().valign(gtk::Align::Center).can_shrink(false).build();
     style.add_css_class("round");
-    style.add(adw::Toggle::builder().name("sky").label("Sky").build());
+    style.add(adw::Toggle::builder().name("sky").label(gettext("Sky")).build());
     let (native, hint) = match desktop() {
-        Desktop::Kde => ("Plasma", "Plasma uses your color scheme, Breeze controls and KWin title bars. Title bars change after a restart."),
-        _ => ("Adwaita", "Adwaita follows the system’s light or dark style"),
+        Desktop::Kde => (
+            "Plasma",
+            gettext("Plasma uses your color scheme, Breeze controls and KWin title bars. Title bars change after a restart."),
+        ),
+        _ => ("Adwaita", gettext("Adwaita follows the system’s light or dark style")),
     };
     style.add(adw::Toggle::builder().name("adwaita").label(native).build());
     style.set_active_name(Some(if current.adwaita { "adwaita" } else { "sky" }));
@@ -88,7 +92,7 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
         update(&|s| s.adwaita = adwaita);
     }));
     let row = adw::ActionRow::builder()
-        .title("Style")
+        .title(gettext("Style"))
         .subtitle(hint)
         .build();
     row.add_suffix(&style);
@@ -96,10 +100,12 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     look.add(&anim);
     page.add(&look);
 
-    let location = adw::PreferencesGroup::builder().title("Location").build();
+    let location = adw::PreferencesGroup::builder().title(gettext("Location")).build();
     let loc = adw::SwitchRow::builder()
-        .title("Use My Location")
-        .subtitle("Shows the weather where you are, from the system location service. Only coordinates rounded to about 1 km go to Open-Meteo.")
+        .title(gettext("Use My Location"))
+        .subtitle(gettext(
+            "Shows the weather where you are, from the system location service. Only coordinates rounded to about 1 km go to Open-Meteo.",
+        ))
         .active(current.location)
         .build();
     loc.set_widget_name("location");
@@ -112,17 +118,19 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
 
     let desk = desktop();
     let kiwi = desk == Desktop::Gnome && crate::integration::kiwi_active();
-    let shell = adw::PreferencesGroup::builder().title("Desktop").build();
+    let shell = adw::PreferencesGroup::builder().title(gettext("Desktop")).build();
     let top_hint = if kiwi {
-        "A weather button with the temperature, drawn by the Kiwi extension. Click it to open Kiwi Weather, which keeps running when its window is closed."
+        gettext(
+            "A weather button with the temperature, drawn by the Kiwi extension. Click it to open Kiwi Weather, which keeps running when its window is closed.",
+        )
     } else if crate::tray::host_available() {
-        "A tray icon with the weather and temperature. Click it to open Kiwi Weather, which keeps running when its window is closed."
+        gettext("A tray icon with the weather and temperature. Click it to open Kiwi Weather, which keeps running when its window is closed.")
     } else if desk == Desktop::Gnome {
-        "Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+        gettext("Needs the Kiwi extension or a tray extension, such as AppIndicator Support.")
     } else {
-        "Needs a system tray, which isn't running."
+        gettext("Needs a system tray, which isn't running.")
     };
-    let top = adw::SwitchRow::builder().title("Show in Top Bar").subtitle(top_hint).active(current.top_bar).build();
+    let top = adw::SwitchRow::builder().title(gettext("Show in Top Bar")).subtitle(top_hint).active(current.top_bar).build();
     top.set_widget_name("top_bar");
     top.connect_active_notify(glib::clone!(#[strong] update, move |r| {
         let on = r.is_active();
@@ -131,8 +139,8 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     shell.add(&top);
 
     let background = adw::SwitchRow::builder()
-        .title("Run in Background")
-        .subtitle("Keep running when the window is closed, so the top bar and date menu stay up to date")
+        .title(gettext("Run in Background"))
+        .subtitle(gettext("Keep running when the window is closed, so the top bar and date menu stay up to date"))
         .active(current.background)
         .build();
     background.connect_active_notify(glib::clone!(#[strong] update, move |r| {
@@ -142,8 +150,8 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     shell.add(&background);
 
     let login = adw::SwitchRow::builder()
-        .title("Start on Login")
-        .subtitle("Start without a window when you log in")
+        .title(gettext("Start on Login"))
+        .subtitle(gettext("Start without a window when you log in"))
         .active(current.autostart)
         .build();
     login.set_widget_name("autostart");
@@ -157,23 +165,23 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
     // GNOME's date menu has no app API; the Kiwi extension shows these hours there.
     if desk == Desktop::Gnome {
         let menu = adw::PreferencesGroup::builder()
-            .title("Date Menu")
-            .description("GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the date and calendar menu.")
+            .title(gettext("Date Menu"))
+            .description(gettext("GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the date and calendar menu."))
             .build();
         let show = adw::SwitchRow::builder()
-            .title("Show in Date Menu")
-            .subtitle(if kiwi { "" } else { "Needs the Kiwi extension, which isn’t running" })
+            .title(gettext("Show in Date Menu"))
+            .subtitle(if kiwi { String::new() } else { gettext("Needs the Kiwi extension, which isn’t running") })
             .active(current.date_menu)
             .build();
         if !kiwi {
-            let get = gtk::LinkButton::with_label(KIWI_URL, "Get Kiwi");
+            let get = gtk::LinkButton::with_label(KIWI_URL, &gettext("Get Kiwi"));
             get.set_valign(gtk::Align::Center);
             show.add_suffix(&get);
         }
         let what = adw::ComboRow::builder()
-            .title("Date Menu Shows")
+            .title(gettext("Date Menu Shows"))
             .sensitive(current.date_menu)
-            .model(&gtk::StringList::new(&["Temperature", "Precipitation", "Wind"]))
+            .model(&gtk::StringList::new(&[&gettext("Temperature"), &gettext("Precipitation"), &gettext("Wind")]))
             .selected(match current.calendar_metric.as_str() {
                 "precipitation" => 1,
                 "wind" => 2,
@@ -194,7 +202,7 @@ pub fn dialog(current: &Settings, changed: impl Fn(Settings) + 'static) -> adw::
         page.add(&menu);
     }
 
-    let dialog = adw::PreferencesDialog::builder().title("Preferences").search_enabled(false).build();
+    let dialog = adw::PreferencesDialog::builder().title(gettext("Preferences")).search_enabled(false).build();
     dialog.add(&page);
     dialog
 }
@@ -211,14 +219,14 @@ pub fn about() -> adw::AboutDialog {
         .license_type(gtk::License::Gpl30)
         .copyright("© 2026 Arnis Kemlers")
         .build();
-    about.add_credit_section(Some("Weather Data"), &["Open-Meteo https://open-meteo.com/"]);
+    about.add_credit_section(Some(&gettext("Weather Data")), &["Open-Meteo https://open-meteo.com/"]);
     about.add_legal_section(
-        "Weather data",
+        &gettext("Weather data"),
         Some("Open-Meteo.com"),
         gtk::License::Custom,
-        Some("Weather data by Open-Meteo.com, licensed under CC BY 4.0."),
+        Some(&gettext("Weather data by Open-Meteo.com, licensed under CC BY 4.0.")),
     );
-    about.add_legal_section("Meteocons icons", Some("© 2020-present Bas Milius"), gtk::License::MitX11, None);
+    about.add_legal_section(&gettext("Meteocons icons"), Some("© 2020-present Bas Milius"), gtk::License::MitX11, None);
     about
 }
 
@@ -244,14 +252,14 @@ pub fn support() -> adw::Dialog {
             .child(&gtk::Image::builder().icon_name("kiwi-weather-qrcode-symbolic").pixel_size(160).build())
             .halign(gtk::Align::Center)
             .build(),
-        "Buy Me a Coffee",
+        &gettext("Buy Me a Coffee"),
         "https://buymeacoffee.com/arnisk".into(),
     );
     qr.add_css_class("flat");
     let sponsor = pill(
         "kiwi-weather-github-symbolic",
-        "Sponsor Me ♡",
-        "Become a Sponsor on GitHub",
+        &gettext("Sponsor Me ♡"),
+        &gettext("Become a Sponsor on GitHub"),
         "https://github.com/sponsors/kem-a".into(),
     );
     sponsor.add_css_class("suggested-action");
@@ -262,11 +270,15 @@ pub fn support() -> adw::Dialog {
         .halign(gtk::Align::Center)
         .build();
     buttons.append(&sponsor);
-    buttons.append(&pill("starred-symbolic", &format!("Star {APP_NAME}"), &format!("Star {APP_NAME} on GitHub"), WEBSITE.into()));
+    // xgettext:c-format
+    let star = i18n_f("Star %s", &[APP_NAME]);
+    // xgettext:c-format
+    let star_tip = i18n_f("Star %s on GitHub", &[APP_NAME]);
+    buttons.append(&pill("starred-symbolic", &star, &star_tip, WEBSITE.into()));
     buttons.append(&pill(
         "system-users-symbolic",
-        "Contributors",
-        "View Contributors on GitHub",
+        &gettext("Contributors"),
+        &gettext("View Contributors on GitHub"),
         format!("{WEBSITE}/graphs/contributors"),
     ));
 
@@ -286,7 +298,8 @@ pub fn support() -> adw::Dialog {
     toolbar.add_top_bar(&adw::HeaderBar::new());
     toolbar.set_content(Some(&content));
     adw::Dialog::builder()
-        .title(format!("Support {APP_NAME}"))
+        // xgettext:c-format
+        .title(i18n_f("Support %s", &[APP_NAME]))
         .content_width(360)
         .content_height(480)
         .child(&toolbar)

@@ -2,19 +2,20 @@
 
 use crate::api::{Daily, Forecast};
 use crate::astro;
+use crate::i18n::{gettext, i18n_f, ngettext};
 use crate::sky::uv_level;
 
 const SYNODIC_DAYS: f64 = 29.53;
 
 pub struct Moon {
-    pub name: &'static str,
+    pub name: String,
     /// Position in the cycle: 0 new, 0.5 full.
     pub phase: f64,
     /// Lit fraction of the disc, 0 to 1.
     pub illumination: f64,
     pub days_to_full: i64,
     /// Next rise or set after now: ("Moonrise" or "Moonset", "HH:MM").
-    pub next_event: Option<(&'static str, String)>,
+    pub next_event: Option<(String, String)>,
 }
 
 pub fn moon(f: &Forecast) -> Option<Moon> {
@@ -22,10 +23,10 @@ pub fn moon(f: &Forecast) -> Option<Moon> {
     let phase = d.moon_phase.first().copied().flatten()?.rem_euclid(1.0);
     let now = f.current.time.as_str();
     let next_event = (0..d.time.len().min(2))
-        .flat_map(|i| [("Moonrise", &d.moonrise[i]), ("Moonset", &d.moonset[i])])
-        .filter_map(|(label, t)| t.as_deref().filter(|t| *t > now).map(|t| (label, t)))
+        .flat_map(|i| [(true, &d.moonrise[i]), (false, &d.moonset[i])])
+        .filter_map(|(rise, t)| t.as_deref().filter(|t| *t > now).map(|t| (rise, t)))
         .min_by(|a, b| a.1.cmp(b.1))
-        .map(|(label, t)| (label, t.get(11..16).unwrap_or(t).to_string()));
+        .map(|(rise, t)| (if rise { gettext("Moonrise") } else { gettext("Moonset") }, t.get(11..16).unwrap_or(t).to_string()));
     Some(Moon {
         name: phase_name(phase),
         phase,
@@ -77,17 +78,31 @@ pub fn full_moons_in(f: &Forecast, first: &str) -> Vec<String> {
         .collect()
 }
 
-pub fn phase_name(p: f64) -> &'static str {
+/// Which of the eight phases `p` is in, 0 new moon to 7 waning crescent.
+fn phase_index(p: f64) -> usize {
     let day = 1.0 / SYNODIC_DAYS;
     match p.rem_euclid(1.0) {
-        p if p < day || p > 1.0 - day => "New Moon",
-        p if (p - 0.25).abs() < day => "First Quarter",
-        p if (p - 0.5).abs() < day => "Full Moon",
-        p if (p - 0.75).abs() < day => "Last Quarter",
-        p if p < 0.25 => "Waxing Crescent",
-        p if p < 0.5 => "Waxing Gibbous",
-        p if p < 0.75 => "Waning Gibbous",
-        _ => "Waning Crescent",
+        p if p < day || p > 1.0 - day => 0,
+        p if (p - 0.25).abs() < day => 2,
+        p if (p - 0.5).abs() < day => 4,
+        p if (p - 0.75).abs() < day => 6,
+        p if p < 0.25 => 1,
+        p if p < 0.5 => 3,
+        p if p < 0.75 => 5,
+        _ => 7,
+    }
+}
+
+pub fn phase_name(p: f64) -> String {
+    match phase_index(p) {
+        0 => gettext("New Moon"),
+        1 => gettext("Waxing Crescent"),
+        2 => gettext("First Quarter"),
+        3 => gettext("Waxing Gibbous"),
+        4 => gettext("Full Moon"),
+        5 => gettext("Waning Gibbous"),
+        6 => gettext("Last Quarter"),
+        _ => gettext("Waning Crescent"),
     }
 }
 
@@ -103,11 +118,13 @@ pub fn uv_advice(f: &Forecast, start: usize) -> String {
     match (high.first(), high.last()) {
         (Some(&a), Some(&b)) => {
             let end = (h.time[b][11..13].parse::<u32>().unwrap_or(0) + 1) % 24;
-            format!("Use sun protection {}–{end:02}:00.", &h.time[a][11..16])
+            // xgettext:c-format
+            i18n_f("Use sun protection %s–%s.", &[&h.time[a][11..16], &format!("{end:02}:00")])
         }
         _ => {
             let max = rest.iter().map(|(_, uv)| *uv).fold(f.current.uv_index.unwrap_or(0.0), f64::max);
-            format!("{} for the rest of the day.", uv_level(max))
+            // xgettext:c-format
+            i18n_f("%s for the rest of the day.", &[&uv_level(max)])
         }
     }
 }
@@ -117,6 +134,15 @@ pub enum Trend {
     Rising,
     Falling,
     Steady,
+}
+
+/// How far off the next full moon is: "Today", "1 day", "13 days".
+pub fn days_away(n: i64) -> String {
+    match n {
+        0 => gettext("Today"),
+        // xgettext:c-format
+        n => ngettext("%s day", "%s days", n as u32),
+    }
 }
 
 /// Pressure change over three hours: the last three if available, else the next three.
@@ -139,11 +165,13 @@ pub fn precip_outlook(d: &Daily) -> String {
     let snow = d.snowfall_sum.get(1).copied().flatten().unwrap_or(0.0);
     let total = d.precipitation_sum.get(1).copied().flatten().unwrap_or(0.0);
     if snow >= 0.5 {
-        format!("About {} of snow expected tomorrow.", crate::units::snow_text(snow))
+        // xgettext:c-format
+        i18n_f("About %s of snow expected tomorrow.", &[&crate::units::snow_text(snow)])
     } else if total >= 0.2 {
-        format!("{} expected tomorrow.", crate::units::precip_text(total))
+        // xgettext:c-format
+        i18n_f("%s expected tomorrow.", &[&crate::units::precip_text(total)])
     } else {
-        "None expected tomorrow.".into()
+        gettext("None expected tomorrow.")
     }
 }
 
@@ -160,9 +188,13 @@ pub fn hours(day: &str, t: &str) -> Option<f64> {
     Some(offset + h + m / 60.0)
 }
 
-/// Glyph for a moon phase name, as in `phase_name`.
-pub fn moon_glyph(name: &str) -> String {
-    format!("moon-{}", name.to_lowercase().replace(" moon", "").replace(' ', "-"))
+/// Glyph for the moon phase `p`.
+pub fn moon_glyph(p: f64) -> &'static str {
+    const GLYPHS: [&str; 8] = [
+        "moon-new", "moon-waxing-crescent", "moon-first-quarter", "moon-waxing-gibbous",
+        "moon-full", "moon-waning-gibbous", "moon-last-quarter", "moon-waning-crescent",
+    ];
+    GLYPHS[phase_index(p)]
 }
 
 pub enum SunArc {
@@ -205,7 +237,7 @@ mod tests {
         assert_eq!(m.name, "Waxing Crescent");
         assert!((m.illumination - 0.06).abs() < 0.015, "{}", m.illumination);
         assert_eq!(m.days_to_full, 13);
-        assert_eq!(m.next_event, Some(("Moonset", "17:15".to_string())));
+        assert_eq!(m.next_event, Some(("Moonset".to_string(), "17:15".to_string())));
     }
 
     #[test]
@@ -317,8 +349,8 @@ mod tests {
     #[test]
     fn every_glyph_exists() {
         for p in [0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9] {
-            let g = moon_glyph(phase_name(p));
-            assert!(crate::icons::mono_bytes(&g).is_some(), "{g}");
+            let g = moon_glyph(p);
+            assert!(crate::icons::mono_bytes(g).is_some(), "{g}");
         }
         for g in ["wind", "sunrise", "sunset", "uv-index", "thermometer", "thermometer-warmer", "raindrop", "mist", "humidity", "barometer"] {
             assert!(crate::icons::mono_bytes(g).is_some(), "{g}");

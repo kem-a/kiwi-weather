@@ -1,4 +1,4 @@
-use std::{env, path::Path, process::Command};
+use std::{env, fs, path::Path, process::Command};
 
 // KWin title bars (src/kwin_frames.rs). The C helper needs GTK's Wayland
 // backend and the KDE protocol code from wayland-scanner. Without them it
@@ -36,5 +36,26 @@ fn main() {
     // After the static library, so the linker keeps it
     if wayland {
         pkg_config::probe_library("wayland-client").unwrap();
+    }
+
+    compile_translations(&out_dir);
+}
+
+// .mo files for `cargo run` (src/i18n.rs). The AppImage scripts build their own.
+fn compile_translations(out_dir: &str) {
+    println!("cargo::rerun-if-changed=po");
+    let linguas = fs::read_to_string("po/LINGUAS").unwrap_or_default();
+    for lang in linguas.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+        let po = format!("po/{lang}.po");
+        if !Path::new(&po).exists() {
+            continue;
+        }
+        let dir = Path::new(out_dir).join("locale").join(lang).join("LC_MESSAGES");
+        fs::create_dir_all(&dir).unwrap();
+        let built = Command::new("msgfmt").arg("-o").arg(dir.join("kiwi-weather.mo")).arg(&po).status();
+        if !built.is_ok_and(|status| status.success()) {
+            println!("cargo::warning=msgfmt failed for {po}: no translations in this build");
+            return;
+        }
     }
 }

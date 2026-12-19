@@ -5,6 +5,7 @@ use crate::sky::{self, deg, Sky};
 use crate::sky_view::SkyView;
 use crate::view::{label, pill, vbox, WeatherView};
 use crate::climate::Climate;
+use crate::i18n::{gettext, i18n_f};
 use crate::settings::{self, Settings};
 use crate::places::Row;
 use crate::{anim, autostart, climate, integration, kwin_frames, location, places, plasma_look, prefs, tray, APP_NAME};
@@ -62,7 +63,7 @@ impl Ui {
         let side_header = adw::HeaderBar::builder().show_title(false).build();
         side_header.add_css_class("buttons-only");
         let search = gtk::SearchEntry::builder()
-            .placeholder_text("Search for a city")
+            .placeholder_text(gettext("Search for a city"))
             .margin_start(8)
             .margin_end(8)
             .margin_bottom(6)
@@ -90,17 +91,17 @@ impl Ui {
 
         // Weather pane
         let view = WeatherView::new();
-        let retry = pill("Try Again", false);
+        let retry = pill(&gettext("Try Again"), false);
         let error = adw::StatusPage::builder()
             .icon_name("network-offline-symbolic")
-            .title("Couldn't Load the Weather")
+            .title(gettext("Couldn't Load the Weather"))
             .child(&retry)
             .build();
-        let welcome_add = pill("Add a City", true);
+        let welcome_add = pill(&gettext("Add a City"), true);
         let welcome = adw::StatusPage::builder()
             .icon_name("weather-few-clouds-symbolic")
-            .title("No Cities")
-            .description("Search for a city to see its weather.")
+            .title(gettext("No Cities"))
+            .description(gettext("Search for a city to see its weather."))
             .child(&welcome_add)
             .build();
         let spinner = adw::Spinner::builder().width_request(48).height_request(48).build();
@@ -122,24 +123,26 @@ impl Ui {
 
         let toggle = gtk::ToggleButton::builder()
             .icon_name("sidebar-show-symbolic")
-            .tooltip_text("Toggle Sidebar")
+            .tooltip_text(gettext("Toggle Sidebar"))
             .build();
         let pane_header = adw::HeaderBar::builder().show_title(false).build();
         pane_header.pack_start(&toggle);
         let menu = gio::Menu::new();
         let support_section = gio::Menu::new();
-        support_section.append(Some(&format!("_Support {APP_NAME}")), Some("app.support"));
+        // xgettext:c-format
+        support_section.append(Some(&i18n_f("_Support %s", &[APP_NAME])), Some("app.support"));
         menu.append_section(None, &support_section);
         let main_section = gio::Menu::new();
-        main_section.append(Some("_Preferences"), Some("app.preferences"));
-        main_section.append(Some(&format!("_About {APP_NAME}")), Some("app.about"));
+        main_section.append(Some(&gettext("_Preferences")), Some("app.preferences"));
+        // xgettext:c-format
+        main_section.append(Some(&i18n_f("_About %s", &[APP_NAME])), Some("app.about"));
         menu.append_section(None, &main_section);
         let quit_section = gio::Menu::new();
-        quit_section.append(Some("_Quit"), Some("app.quit"));
+        quit_section.append(Some(&gettext("_Quit")), Some("app.quit"));
         menu.append_section(None, &quit_section);
         let menu_button = gtk::MenuButton::builder()
             .icon_name("open-menu-symbolic")
-            .tooltip_text("Main Menu")
+            .tooltip_text(gettext("Main Menu"))
             .menu_model(&menu)
             .primary(true)
             .build();
@@ -340,7 +343,7 @@ impl Ui {
     fn on_location(self: &Rc<Self>, res: Result<(f64, f64), String>) {
         match res {
             Ok((lat, lon)) => {
-                let place = Place { name: "My Location".into(), latitude: lat, longitude: lon, country: None, admin1: None, here: true };
+                let place = Place { name: gettext("My Location"), latitude: lat, longitude: lon, country: None, admin1: None, here: true };
                 if self.my_location.borrow().as_ref() == Some(&place) {
                     return;
                 }
@@ -406,11 +409,11 @@ impl Ui {
                 Err(e) => {
                     eprintln!("tray: {e}");
                     let msg = if prefs::desktop() == prefs::Desktop::Gnome {
-                        "Nothing can show it. GNOME needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+                        gettext("Nothing can show it. GNOME needs the Kiwi extension or a tray extension, such as AppIndicator Support.")
                     } else {
-                        "No system tray is available."
+                        gettext("No system tray is available.")
                     };
-                    self.refuse("top_bar", msg, |s| s.top_bar = false);
+                    self.refuse("top_bar", &msg, |s| s.top_bar = false);
                 }
             }
         } else if !wanted && running {
@@ -493,7 +496,7 @@ impl Ui {
         if old.autostart != new.autostart {
             if let Err(e) = autostart::set(&glib::user_config_dir(), new.autostart) {
                 eprintln!("could not change the login entry: {e}");
-                self.refuse("autostart", "Couldn't change starting on login.", |s| s.autostart = false);
+                self.refuse("autostart", &gettext("Couldn't change starting on login."), |s| s.autostart = false);
             }
         }
         if old.calendar_metric != new.calendar_metric {
@@ -653,7 +656,7 @@ impl Ui {
             let p = place.clone();
             let res = gio::spawn_blocking(move || fetch(&p))
                 .await
-                .unwrap_or_else(|_| Err("The request crashed.".into()));
+                .unwrap_or_else(|_| Err(gettext("The request crashed.")));
             ui.pending.set(ui.pending.get() - 1);
             let key = places::key(&place);
             let is_selected = ui.is_selected(&key);
@@ -791,7 +794,7 @@ impl Ui {
         let name = text(&p.name, "city-name", 0.0);
         name.set_ellipsize(gtk::pango::EllipsizeMode::End);
         name.set_hexpand(true);
-        let sub = text(if removable { p.subtitle() } else { "Current location".into() }.as_str(), "city-sub", 0.0);
+        let sub = text(if removable { p.subtitle() } else { gettext("Current location") }.as_str(), "city-sub", 0.0);
         sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
         let cond = text("", "city-cond", 0.0);
         cond.set_valign(gtk::Align::End);
@@ -812,7 +815,7 @@ impl Ui {
 
         let remove = gtk::Button::builder()
             .icon_name("window-close-symbolic")
-            .tooltip_text("Remove City")
+            .tooltip_text(gettext("Remove City"))
             .halign(gtk::Align::End)
             .valign(gtk::Align::Start)
             .build();
@@ -853,12 +856,12 @@ impl Ui {
                 let places = match res {
                     Ok(Ok(places)) => places,
                     _ => {
-                        results.append(&label("Search failed", &["dim-label"]));
+                        results.append(&label(&gettext("Search failed"), &["dim-label"]));
                         return;
                     }
                 };
                 if places.is_empty() {
-                    results.append(&label("No results", &["dim-label"]));
+                    results.append(&label(&gettext("No results"), &["dim-label"]));
                 }
                 for p in &places {
                     let row = adw::ActionRow::builder()
@@ -900,13 +903,9 @@ impl CityCard {
         let c = &f.current;
         let sky = Sky::from_wmo(c.weather_code);
         set_sky(self.card.upcast_ref(), sky.css_class(c.is_day == 1));
-        self.cond.set_text(sky::description(c.weather_code));
+        self.cond.set_text(&sky::description(c.weather_code));
         self.temp.set_text(&deg(c.temperature_2m));
-        self.hl.set_text(&format!(
-            "H:{}  L:{}",
-            deg(f.daily.temperature_2m_max[0]),
-            deg(f.daily.temperature_2m_min[0])
-        ));
+        self.hl.set_text(&sky::high_low(f.daily.temperature_2m_max[0], f.daily.temperature_2m_min[0]));
     }
 }
 

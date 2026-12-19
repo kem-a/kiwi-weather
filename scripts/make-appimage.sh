@@ -9,6 +9,7 @@
 #
 # Requirements:
 #   - Compiled build: run `cargo build --release` first
+#   - gettext (msgfmt), for the translations
 #   - appimagetool (will be downloaded if not found)
 #   - desktop-file-utils (optional, for validation)
 
@@ -71,6 +72,13 @@ for icon in kiwi-weather-qrcode-symbolic kiwi-weather-github-symbolic; do
     install -Dm644 "$PROJECT_DIR/data/icons/hicolor/scalable/actions/$icon.svg" \
         "$APPDIR/usr/share/icons/hicolor/scalable/actions/$icon.svg"
 done
+# Translations, next to the binary where src/i18n.rs looks first
+while IFS= read -r lang; do
+    case "$lang" in \#*|"") continue ;; esac
+    [ -f "$PROJECT_DIR/po/$lang.po" ] || continue
+    mkdir -p "$APPDIR/usr/share/locale/$lang/LC_MESSAGES"
+    msgfmt -o "$APPDIR/usr/share/locale/$lang/LC_MESSAGES/kiwi-weather.mo" "$PROJECT_DIR/po/$lang.po"
+done < "$PROJECT_DIR/po/LINGUAS"
 
 # AppRun: expose the bundled icons to the icon theme. No LD_LIBRARY_PATH,
 # the host's GTK4/libadwaita are used.

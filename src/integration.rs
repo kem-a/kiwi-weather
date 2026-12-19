@@ -3,6 +3,7 @@
 //! only when the app's settings ask for it.
 
 use crate::api::Forecast;
+use crate::i18n::{gettext, i18n_f};
 use crate::settings::Settings;
 use crate::sky::{self, Sky};
 use crate::units;
@@ -103,9 +104,10 @@ pub fn forecast_json(place: &str, f: &Forecast, s: &Settings) -> String {
         .collect();
     // The unit goes in the title, so five values fit across the menu.
     let title = match metric {
-        "precipitation" => "Precipitation".to_string(),
-        "wind" => format!("Wind ({})", units::speed_unit()),
-        _ => "Temperature".to_string(),
+        "precipitation" => gettext("Precipitation"),
+        // xgettext:c-format
+        "wind" => i18n_f("Wind (%s)", &[units::speed_unit()]),
+        _ => gettext("Temperature"),
     };
     serde_json::json!({
         "top_bar": s.top_bar,

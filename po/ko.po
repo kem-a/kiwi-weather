@@ -1,0 +1,1612 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "날씨"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "바람"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "자외선 지수"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "강수량"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "가시거리"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "습도"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "기압"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "해"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "달"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "평균"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "오늘"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "어제"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "내일"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "월요일"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "화요일"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "수요일"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "목요일"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "금요일"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "토요일"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "일요일"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "월요일"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "화요일"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "수요일"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "목요일"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "금요일"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "토요일"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "일요일"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "월"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "화"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "수"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "목"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "금"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "토"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "일"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "매우 맑음"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "약한 연무"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "연무"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "안개"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "데이터 없음"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "실제 기온: %s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "체감 온도(%s)"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "돌풍: %s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "돌풍 최대 %s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "세계보건기구 자외선 지수"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "하루 합계"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "이슬점: %s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "평균"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "평균, 이슬점 %s~%s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "상승 중"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "하강 중"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "안정"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "데이터가 없습니다."
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%s 풍속은 %s~%s 범위였습니다."
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%s 풍속은 %s~%s입니다."
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%s 풍속은 %s~%s 범위로 예상됩니다."
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%s 풍속은 %s~%s 범위였으며, 돌풍은 최대 %s에 달했습니다."
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%s 풍속은 %s~%s 범위이며, 돌풍은 최대 %s에 달합니다."
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr ""
+"%s 풍속은 %s~%s 범위로 예상되며, 돌풍은 최대 %s에 달할 것으로 보입니다."
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "현재 %2$s풍, 풍속 %1$s입니다."
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "%s~%s에는 자외선 차단이 필요합니다."
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "하루 종일 %s 수준입니다."
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%s 강수는 없었습니다."
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%s 강수는 예상되지 않습니다."
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%s %s의 강수가 있었습니다."
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%s %s의 강수가 예상됩니다."
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "확률은 %s경에 %s%%로 가장 높습니다."
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%1$s 가시거리는 %3$s~%4$s 범위였으며, %2$s 상태였습니다."
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%1$s 가시거리는 %3$s~%4$s 범위이며, %2$s 상태입니다."
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%1$s 가시거리는 %3$s~%4$s 범위로, %2$s 상태가 예상됩니다."
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%s 평균 습도는 %s%%였습니다. 이슬점은 %s~%s 범위였습니다."
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%s 평균 습도는 %s%%입니다. 이슬점은 %s~%s입니다."
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%s 평균 습도는 %s%%, 이슬점은 %s~%s 범위로 예상됩니다."
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%s 평균 습도는 %s%%였습니다."
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%s 평균 습도는 %s%%입니다."
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%s 평균 습도는 %s%%로 예상됩니다."
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%s 평균 기압은 %s 수준이었고, 최저 기압은 %s까지 내려갔습니다."
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%s 평균 기압은 %s 수준이며, 최저 기압은 %s까지 내려갑니다."
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr ""
+"%s 평균 기압은 %s 수준이며, 최저 기압은 %s까지 내려갈 것으로 예상됩니다."
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "현재 기압은 %s, 상승 중입니다."
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "현재 기압은 %s, 하강 중입니다."
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "현재 기압은 %s, 안정적입니다."
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "최대 풍속이 전날보다 높습니다."
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "최대 풍속이 전날보다 낮습니다."
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "최대 풍속이 전날과 비슷합니다."
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "최고 자외선 지수가 전날보다 높습니다."
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "최고 자외선 지수가 전날보다 낮습니다."
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "최고 자외선 지수가 전날과 비슷합니다."
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "총 강수량이 전날보다 많습니다."
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "총 강수량이 전날보다 적습니다."
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "총 강수량이 전날과 비슷합니다."
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "평균 가시거리가 전날보다 깁니다."
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "평균 가시거리가 전날보다 짧습니다."
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "평균 가시거리가 전날과 비슷합니다."
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "평균 습도가 전날보다 높습니다."
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "평균 습도가 전날보다 낮습니다."
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "평균 습도가 전날과 비슷합니다."
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "일일 요약"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "일일 비교"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "기압 정보"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"기압의 급격하고 큰 변화는 날씨 변화를 예측하는 데 사용됩니다. 기압이 떨어지"
+"면 비나 눈이 올 수 있으며, 기압이 오르면 대개 날씨가 안정됩니다."
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "일출"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "오늘 일출"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "일몰"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "오늘 일몰"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "내일 일출"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "백야"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "해가 하루 종일 지지 않습니다."
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "극야"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "오늘은 해가 지평선 위로 떠오르지 않습니다."
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "이 장소의 일출·일몰 시간이 없습니다."
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "없음"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "여명"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "오늘 일출"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "오늘 일몰"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "황혼"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "낮의 길이"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "연중 낮의 길이"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "%s경부터 %s경까지 해가 지지 않습니다."
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "%s경부터 %s경까지 해가 뜨지 않습니다."
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "낮이 가장 긴 날: %2$s(%1$s)."
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "낮이 가장 짧은 날: %2$s(%1$s)."
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "이 장소의 달 데이터가 없습니다."
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "밝기"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "월출"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "월몰"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "다음 보름달"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "거리"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "달력"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%2$s년 %1$s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "보름달"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "기온"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"평균값을 아직 사용할 수 없습니다. 예보를 불러온 뒤 기상 기록 보관소에서 불러"
+"옵니다. 잠시 후 다시 시도하세요."
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "평균 대비 %s°"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "10년 평균 최고 기온: %s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "10년 범위(%s~%s)"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "요약"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"지난 10년간 %s의 일 기온은 %s~%s 범위였고, 평균 최고 기온은 %s였습니다. 오늘 "
+"최고 기온은 %s입니다."
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "월 평균"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr "지난 10년간 %s의 평균 최저 기온은 %s, 평균 최고 기온은 %s였습니다."
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "%s 평균(지난 10년)"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"지난 10년간 %s의 평균 강수량은 %s이며, 1 mm 이상 내린 날은 약 %s일이었습니다."
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "최저"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "최고"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "실제"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "체감 온도"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr "습도, 햇빛, 바람의 영향으로 느껴지는 온도입니다."
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "실제 기온입니다."
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "돌풍"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "낮음"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "보통"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "높음"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "매우 높음"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "약함"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "강함"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr "하루 전체의 확률은 시간별 확률보다 높은 경향이 있습니다."
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "오늘 확률: %s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "어제 확률: %s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "내일 확률: %s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "%s 확률: %s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "강수 확률"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "1월"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "2월"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "3월"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "4월"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "5월"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "6월"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "7월"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "8월"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "9월"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "10월"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "11월"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "12월"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "1"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "2"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "3"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "4"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "5"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "6"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "7"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "8"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "9"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "10"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "11"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "12"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s시간"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s시간 %s분"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "1월 %s일"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "2월 %s일"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "3월 %s일"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "4월 %s일"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "5월 %s일"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "6월 %s일"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "7월 %s일"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "8월 %s일"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "9월 %s일"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "10월 %s일"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "11월 %s일"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "12월 %s일"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%3$s년 %2$s %1$s"
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "신월"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "초승달"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "상현달"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "차가는 달"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "보름달"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "기우는 달"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "하현달"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "그믐달"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "오늘 남은 시간 동안 %s 수준입니다."
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s일 후"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "내일 약 %s의 눈이 예상됩니다."
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "내일 %s의 강수가 예상됩니다."
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "내일은 강수가 예상되지 않습니다."
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "바람(%s)"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "위치 서비스를 사용할 수 없습니다."
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "위치 접근이 거부되었습니다."
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "위치 서비스가 응답하지 않았습니다."
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "위치를 찾을 수 없습니다."
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "창을 표시하지 않고 시작"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "단위"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "미터법"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "야드파운드법"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°F로 바꾸면 mph, 인치, 마일, inHg로도 바뀝니다"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "모양"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "날씨 애니메이션"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "예보 뒤로 움직이는 비, 눈, 구름, 별"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "하늘"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"Plasma에서는 색 구성표, Breeze 컨트롤, KWin 제목 표시줄을 사용합니다. 제목 표"
+"시줄은 다시 시작한 후에 바뀝니다."
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaita는 시스템의 밝은 스타일 또는 어두운 스타일을 따릅니다"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "스타일"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "위치"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "내 위치 사용"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"시스템 위치 서비스를 통해 현재 위치의 날씨를 표시합니다. Open-Meteo에는 약 1 "
+"km 단위로 반올림한 좌표만 전송됩니다."
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "데스크톱"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Kiwi 확장 기능이 표시하는 기온이 포함된 날씨 버튼입니다. 클릭하면 Kiwi "
+"Weather가 열리며, 창을 닫아도 Kiwi Weather는 계속 실행됩니다."
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"날씨와 기온을 표시하는 트레이 아이콘입니다. 클릭하면 Kiwi Weather가 열리며, "
+"창을 닫아도 Kiwi Weather는 계속 실행됩니다."
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr ""
+"Kiwi 확장 기능 또는 AppIndicator Support 같은 트레이 확장 기능이 필요합니다."
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "시스템 트레이가 필요하지만 실행되고 있지 않습니다."
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "상단 표시줄에 표시"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "백그라운드에서 실행"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"창을 닫아도 계속 실행하여 상단 표시줄과 날짜 메뉴를 최신 상태로 유지합니다"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "로그인할 때 시작"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "로그인할 때 창 없이 시작합니다"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "날짜 메뉴"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"GNOME 전용. Kiwi GNOME Shell 확장 기능이 날짜 및 달력 메뉴에 앞으로 5시간의 "
+"날씨를 표시합니다."
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "날짜 메뉴에 표시"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Kiwi 확장 기능이 필요하지만 실행되고 있지 않습니다"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Kiwi 받기"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "날짜 메뉴 표시 항목"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "기본 설정"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "날씨 데이터"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "날씨 데이터"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr ""
+"날씨 데이터는 Open-Meteo.com에서 제공하며 CC BY 4.0 라이선스를 따릅니다."
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Meteocons 아이콘"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "후원하기 ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "GitHub에서 후원자 되기"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "%s에 스타 주기"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "GitHub에서 %s에 스타 주기"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "기여자"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "GitHub에서 기여자 보기"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "%s 후원하기"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "맑음"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "대체로 맑음"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "구름 조금"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "흐림"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "안개"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "어는 안개"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "약한 이슬비"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "이슬비"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "강한 이슬비"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "어는 이슬비"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "약한 비"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "비"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "폭우"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "어는 비"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "약한 눈"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "눈"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "폭설"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "쌀알눈"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "약한 소나기"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "소나기"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "강한 소나기"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "소낙눈"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "강한 소낙눈"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "뇌우"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "우박을 동반한 뇌우"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "최고:%s  최저:%s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "위험"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "북"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "북북동"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "북동"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "동북동"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "동"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "동남동"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "남동"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "남남동"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "남"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "남남서"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "남서"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "서남서"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "서"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "서북서"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "북서"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "북북서"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "바람 때문에 더 춥게 느껴집니다."
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "습도 때문에 더 덥게 느껴집니다."
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "실제 기온과 비슷합니다."
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "시야가 매우 맑습니다."
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "약한 연무로 가시거리가 줄었습니다."
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "연무가 가시거리에 영향을 주고 있습니다."
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "안개로 가시거리가 제한되고 있습니다."
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Kiwi Weather 열기"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "끝내기"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "체감 %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "최고:%s 최저:%s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "%2$s풍 %1$s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "습도 %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "강수 확률 %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "화씨(°F)"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "섭씨(°C)"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "강수 확률(%)"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "풍속(%s)"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "기온(%s)"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "날씨 데이터: %s · 아이콘: %s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "지금"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "풍향"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "일몰: %s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "일출: %s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "아직 평균값이 없습니다."
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "평균 최고 기온 대비"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "최고:%s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "현재 이슬점은 %s입니다."
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "월"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "화"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "수"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "목"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "금"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "토"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "일"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "도시 검색"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "다시 시도"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "날씨를 불러올 수 없습니다"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "도시 추가"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "도시 없음"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "도시를 검색하여 날씨를 확인하세요."
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "사이드바 전환"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "%s 후원하기(_S)"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "기본 설정(_P)"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "%s 정보(_A)"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "끝내기(_Q)"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "주 메뉴"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "내 위치"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"표시할 방법이 없습니다. GNOME에서는 Kiwi 확장 기능 또는 AppIndicator Support "
+"같은 트레이 확장 기능이 필요합니다."
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "시스템 트레이를 사용할 수 없습니다."
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "로그인할 때 시작 설정을 변경할 수 없습니다."
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "요청이 비정상적으로 종료되었습니다."
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "현재 위치"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "도시 제거"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "검색 실패"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "결과 없음"

@@ -68,6 +68,10 @@ A few environment variables help when working on the UI:
 - `WF_SIZE=WxH` sets the starting window size.
 - `WF_FAKE_LOCATION=lat,lon` stands in for the location portal.
 
+## Translations
+
+The UI uses gettext. [po/README.md](po/README.md) explains the workflow. To refresh the template without touching the existing `.po` files, run `./scripts/translations.sh --pot-only`.
+
 ## Credits
 
 Weather data by [Open-Meteo.com](https://open-meteo.com), licensed under CC BY 4.0. Weather icons from [Meteocons](https://github.com/basmilius/weather-icons) by Bas Milius, MIT licensed (see `assets/icons/LICENSE-meteocons`).

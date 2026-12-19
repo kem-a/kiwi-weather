@@ -1,0 +1,1621 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "Ауа райы жағдайы"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "Жел"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "УК индексі"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "Жауын-шашын"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "Көріну"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "Ылғалдылық"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "Қысым"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "Күн"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "Ай"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "Орташа көрсеткіштер"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "Бүгін"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "Кеше"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "Ертең"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "Дүйсенбіде"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "Сейсенбіде"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "Сәрсенбіде"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "Бейсенбіде"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "Жұмада"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "Сенбіде"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "Жексенбіде"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "Дүйсенбі"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "Сейсенбі"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "Сәрсенбі"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "Бейсенбі"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "Жұма"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "Сенбі"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "Жексенбі"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "Дс"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "Сс"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "Ср"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "Бс"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "Жм"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "Сб"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "Жс"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "өте жақсы"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "сәл төмен"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "төмен"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "нашар"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "Деректер жоқ"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "Нақты: %s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "Сезілуі, %s"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "Екпіні: %s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "Ең күшті екпін: %s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "ДДСҰ шкаласы бойынша УК индексі"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "Күн бойғы жалпы мөлшер"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "Шық нүктесі: %s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "Орташа"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "Орташа; шық нүктесі %s – %s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "Көтерілуде"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "Төмендеуде"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "Тұрақты"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "Деректер жоқ."
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%s жел жылдамдығы %s–%s болды."
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%s жел жылдамдығы %s–%s."
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%s жел жылдамдығы %s–%s болады."
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%s жел жылдамдығы %s–%s, ең күшті екпіні %s болды."
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%s жел жылдамдығы %s–%s, ең күшті екпіні %s."
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr "%s жел жылдамдығы %s–%s, ең күшті екпіні %s болады."
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "Қазір жел жылдамдығы %s, бағыты %s."
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "Сағат %s–%s аралығында күннен қорғаныңыз."
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "%s деңгей күні бойы сақталады."
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%s жауын-шашын болған жоқ."
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%s жауын-шашын күтілмейді."
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%s %s жауын-шашын түсті."
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%s %s жауын-шашын күтіледі."
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "Ең жоғары ықтималдық: шамамен сағат %s, %s%%."
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%s көріну %s болды, %s–%s."
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%s көріну %s, %s–%s."
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%s көріну %s болады, %s–%s."
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%s орташа ылғалдылық %s%% болды. Шық нүктесі %s – %s болды."
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%s орташа ылғалдылық %s%%. Шық нүктесі %s – %s."
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%s орташа ылғалдылық %s%% болады. Шық нүктесі %s – %s болады."
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%s орташа ылғалдылық %s%% болды."
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%s орташа ылғалдылық %s%%."
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%s орташа ылғалдылық %s%% болады."
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%s орташа қысым %s, ең төменгісі %s болды."
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%s орташа қысым %s, ең төменгісі %s."
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr "%s орташа қысым %s, ең төменгісі %s болады."
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "Қазір қысым %s және көтерілуде."
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "Қазір қысым %s және төмендеуде."
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "Қазір қысым %s және тұрақты."
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "Желдің ең жоғары жылдамдығы алдыңғы күнмен салыстырғанда жоғары."
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "Желдің ең жоғары жылдамдығы алдыңғы күнмен салыстырғанда төмен."
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "Желдің ең жоғары жылдамдығы алдыңғы күнмен шамалас."
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "Ең жоғары УК индексі алдыңғы күнмен салыстырғанда жоғары."
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "Ең жоғары УК индексі алдыңғы күнмен салыстырғанда төмен."
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "Ең жоғары УК индексі алдыңғы күнмен шамалас."
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "Жалпы жауын-шашын мөлшері алдыңғы күнмен салыстырғанда көп."
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "Жалпы жауын-шашын мөлшері алдыңғы күнмен салыстырғанда аз."
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "Жалпы жауын-шашын мөлшері алдыңғы күнмен шамалас."
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "Орташа көріну алдыңғы күнмен салыстырғанда жақсы."
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "Орташа көріну алдыңғы күнмен салыстырғанда нашар."
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "Орташа көріну алдыңғы күнмен шамалас."
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "Орташа ылғалдылық алдыңғы күнмен салыстырғанда жоғары."
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "Орташа ылғалдылық алдыңғы күнмен салыстырғанда төмен."
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "Орташа ылғалдылық алдыңғы күнмен шамалас."
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "Күн қорытындысы"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "Күндерді салыстыру"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "Қысым туралы"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"Қысымның елеулі әрі жылдам өзгерістері ауа райының өзгеруін болжау үшін "
+"қолданылады. Қысымның төмендеуі жаңбыр немесе қар жақындап келе жатқанын "
+"білдіруі мүмкін; қысымның көтерілуі әдетте тұрақты ауа райын әкеледі."
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "Күннің шығуы"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "Бүгін күннің шығуы"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "Күннің батуы"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "Бүгін күннің батуы"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "Ертең күннің шығуы"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "Полярлық күн"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "Күн тәулік бойы батпайды."
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "Полярлық түн"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "Бүгін күн көкжиектен көтерілмейді."
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "Бұл жер үшін күннің шығу және бату уақыты жоқ."
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "Жоқ"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "Таң атуы"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "Бүгін күннің шығуы"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "Бүгін күннің батуы"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "Ымырт түсуі"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "Күн ұзақтығы"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "Жыл бойғы күн ұзақтығы"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "Шамамен %s – %s аралығында күн батпайды."
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "Шамамен %s – %s аралығында күн шықпайды."
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "Ең ұзақ күн: %2$s, %1$s."
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "Ең қысқа күн: %2$s, %1$s."
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "Бұл жер үшін Ай деректері жоқ."
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s, сағат %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "Жарықталуы"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "Айдың шығуы"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "Айдың батуы"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "Келесі толған ай"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "Белгісіз"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "Қашықтық"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "Күнтізбе"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%2$s ж. %1$s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "Толған ай"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "Температура"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"Орташа көрсеткіштер әлі қолжетімсіз. Олар болжамнан кейін ауа райы "
+"мұрағатынан жүктеледі; сәлден соң қайталап көріңіз."
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "Орташадан %s°"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "10 жылдық орташа максимум: %s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "10 жылдық ауқым (%s – %s)"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "Қорытынды"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"Соңғы 10 жылда %s күні тәуліктік температура %s – %s аралығында болды, "
+"орташа максимум %s болды. Бүгінгі максимум: %s."
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "Айлық орташа мәндер"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr ""
+"Соңғы 10 жылда %s айында орташа тәуліктік минимум %s, орташа тәуліктік "
+"максимум %s болды."
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "Орташа мән: %s айы, соңғы 10 жыл"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"Соңғы 10 жылда %s айында орта есеппен %s жауын-шашын түсті. Кемінде 1 mm "
+"жауын-шашын болған күндер: шамамен %s."
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "мин"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "макс"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "Нақты"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "Сезілуі"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr ""
+"Ылғалдылық, күн сәулесі немесе жел әсерінен температураның қалай сезілетіні."
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "Нақты температура."
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "Екпін"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "Төмен"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "Орташа"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "Жоғары"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "Өте жоғары"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "Әлсіз"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "Күшті"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr ""
+"Тәулік бойғы ықтималдық әдетте әр сағаттағы ықтималдықтан жоғары болады."
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "Бүгінгі ықтималдық: %s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "Кешегі ықтималдық: %s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "Ертеңгі ықтималдық: %s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "%s: ықтималдық %s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "Жауын-шашын ықтималдығы"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "қаңтар"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "ақпан"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "наурыз"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "сәуір"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "мамыр"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "маусым"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "шілде"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "тамыз"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "қыркүйек"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "қазан"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "қараша"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "желтоқсан"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "Қ"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "А"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "Н"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "С"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "М"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "М"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "Ш"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "Т"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "Қ"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "Қ"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "Қ"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "Ж"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s сағ"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s сағ %s мин"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "%s қаңтар"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "%s ақпан"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "%s наурыз"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "%s сәуір"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "%s мамыр"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "%s маусым"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "%s шілде"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "%s тамыз"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "%s қыркүйек"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "%s қазан"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "%s қараша"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "%s желтоқсан"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%s, %s %s ж."
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "Жаңа ай"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "Өсіп келе жатқан орақ"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "Бірінші ширек"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "Өсіп келе жатқан ай"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "Толған ай"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "Кеміп келе жатқан ай"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "Соңғы ширек"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "Кеміп келе жатқан орақ"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "%s деңгей күннің соңына дейін сақталады."
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s күннен кейін"
+msgstr[1] "%s күннен кейін"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "Ертең шамамен %s қар күтіледі."
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "Ертең %s жауын-шашын күтіледі."
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "Ертең жауын-шашын күтілмейді."
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "Жел (%s)"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "Орналасу қызметтері қолжетімсіз."
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "Орналасуға рұқсат берілмеді."
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "Орналасу қызметі жауап бермеді."
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "Орналасу табылмады."
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "Терезені көрсетпей іске қосу"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "Өлшем бірліктері"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "Метрлік"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "Империялық"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°F сонымен бірге mph, дюйм, миля және inHg бірліктеріне ауыстырады"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "Сыртқы түрі"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "Ауа райы анимациялары"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "Болжамның артында қозғалатын жаңбыр, қар, бұлт және жұлдыздар"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "Аспан"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"Plasma сіздің түстер схемаңызды, Breeze басқару элементтерін және KWin "
+"тақырып жолақтарын пайдаланады. Тақырып жолақтары қайта іске қосқаннан кейін "
+"өзгереді."
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaita жүйенің ашық не күңгірт стиліне ілеседі"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "Стиль"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "Орналасу"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "Менің орналасуымды пайдалану"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"Жүйенің орналасу қызметі арқылы сіз тұрған жердің ауа райын көрсетеді. Open-"
+"Meteo қызметіне тек шамамен 1 km дәлдікке дейін дөңгелектенген координаттар "
+"жіберіледі."
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "Жұмыс үстелі"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Kiwi кеңейтімі салатын, температурасы бар ауа райы батырмасы. Kiwi Weather "
+"ашу үшін оны басыңыз; қолданба терезесі жабылғаннан кейін де жұмысын "
+"жалғастырады."
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"Ауа райы мен температура көрсетілетін жүйелік трей белгішесі. Kiwi Weather "
+"ашу үшін оны басыңыз; қолданба терезесі жабылғаннан кейін де жұмысын "
+"жалғастырады."
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr ""
+"Kiwi кеңейтімі немесе AppIndicator Support сияқты трей кеңейтімі қажет."
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "Жүйелік трей қажет, бірақ ол іске қосылмаған."
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "Жоғарғы панельде көрсету"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "Фонда жұмыс істеу"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"Жоғарғы панель мен күн мәзірі өзекті болып тұруы үшін терезе жабылғаннан "
+"кейін де жұмысты жалғастыру"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "Жүйеге кіргенде іске қосу"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "Жүйеге кіргенде терезесіз іске қосу"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "Күн мәзірі"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"Тек GNOME үшін. Kiwi GNOME Shell кеңейтімі күн және күнтізбе мәзірінде "
+"келесі бес сағатты көрсетеді."
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "Күн мәзірінде көрсету"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Kiwi кеңейтімі қажет, бірақ ол іске қосылмаған"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Kiwi орнату"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "Күн мәзірінде көрсетілетіні"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "Баптаулар"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "Ауа райы деректері"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "Ауа райы деректері"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr "Ауа райы деректерін Open-Meteo.com ұсынады, лицензиясы CC BY 4.0."
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Meteocons белгішелері"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "Мені қолдаңыз ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "GitHub-та демеуші болу"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "%s жобасына жұлдызша қою"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "GitHub-та %s жобасына жұлдызша қою"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "Үлес қосушылар"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "Үлес қосушыларды GitHub-та қарау"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "%s жобасын қолдау"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "Ашық"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "Негізінен ашық"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "Ішінара бұлтты"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "Бұлтты"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "Тұман"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "Мұзды тұман"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "Әлсіз сіркіреме жаңбыр"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "Сіркіреме жаңбыр"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "Қатты сіркіреме жаңбыр"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "Мұзды сіркіреме жаңбыр"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "Әлсіз жаңбыр"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "Жаңбыр"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "Нөсер жаңбыр"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "Мұзды жаңбыр"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "Әлсіз қар"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "Қар"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "Қалың қар"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "Қар түйіршіктері"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "Әлсіз нөсер"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "Нөсер"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "Қатты нөсер"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "Нөсерлі қар"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "Қатты нөсерлі қар"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "Найзағай"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "Бұршақ аралас найзағай"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "Макс.: %s  Мин.: %s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "Төтенше"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "С"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "ССШ"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "СШ"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "ШСШ"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "Ш"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "ШОШ"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "ОШ"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "ООШ"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "О"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "ООБ"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "ОБ"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "БОБ"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "Б"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "БСБ"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "СБ"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "ССБ"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "Жел салдарынан суығырақ сезіледі."
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "Ылғалдылық салдарынан жылырақ сезіледі."
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "Нақты температураға жақын."
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "Көріну өте жақсы."
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "Жеңіл мұнар көрінуді төмендетеді."
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "Мұнар көрінуге әсер етеді."
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "Тұман көрінуді шектейді."
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Kiwi Weather ашу"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "Шығу"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "Сезілуі %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "Макс.: %s Мин.: %s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "Жел %s %s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "Ылғалдылық %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "Жауын-шашын ықтималдығы %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "Фаренгейт (°F)"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "Цельсий (°C)"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "Жауын-шашын ықтималдығы (%)"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "Жел жылдамдығы (%s)"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "Температура (%s)"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "Ауа райы деректері: %s · Белгішелер: %s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "Қазір"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "Бағыты"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "Күннің батуы: %s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "Күннің шығуы: %s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "Орташа мән әлі жоқ."
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "орташа тәуліктік максимумнан"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "Макс.: %s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "Қазір шық нүктесі %s."
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "Дс"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "Сс"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "Ср"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "Бс"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "Жм"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "Сб"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "Жс"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "Қаланы іздеу"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "Қайталау"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "Ауа райын жүктеу мүмкін болмады"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "Қала қосу"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "Қалалар жоқ"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "Ауа райын көру үшін қаланы іздеңіз."
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "Бүйір панелін көрсету/жасыру"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "%s жобасын _қолдау"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "_Баптаулар"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "%s _туралы"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "_Шығу"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "Басты мәзір"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "Менің орналасуым"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"Оны көрсететін ешнәрсе жоқ. GNOME үшін Kiwi кеңейтімі немесе AppIndicator "
+"Support сияқты трей кеңейтімі қажет."
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "Жүйелік трей қолжетімсіз."
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "Жүйеге кіргенде іске қосу баптауын өзгерту мүмкін болмады."
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "Сұраным күтпеген жерден үзілді."
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "Ағымдағы орналасу"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "Қаланы өшіру"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "Іздеу сәтсіз аяқталды"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "Нәтиже жоқ"

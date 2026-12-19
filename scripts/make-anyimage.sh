@@ -66,6 +66,7 @@ pacman -Syu --noconfirm \
     glib2 \
     gtk4 \
     libadwaita \
+    gettext \
     desktop-file-utils \
     squashfs-tools \
     patchelf \
@@ -109,6 +110,12 @@ for icon in kiwi-weather-qrcode-symbolic kiwi-weather-github-symbolic; do
     install -Dm644 data/icons/hicolor/scalable/actions/$icon.svg \
         /usr/share/icons/hicolor/scalable/actions/$icon.svg
 done
+while IFS= read -r lang; do
+    case "$lang" in \#*|"") continue ;; esac
+    [ -f "po/$lang.po" ] || continue
+    mkdir -p "/usr/share/locale/$lang/LC_MESSAGES"
+    msgfmt -o "/usr/share/locale/$lang/LC_MESSAGES/kiwi-weather.mo" "po/$lang.po"
+done < po/LINGUAS
 
 # ── Get version ──────────────────────────────────────────────────────
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
@@ -139,6 +146,28 @@ echo "---------------------------------------------------------------"
 
 # quick-sharun auto-detects GTK4, libadwaita and their deps.
 "$QS" /usr/bin/kiwi-weather
+
+# ── Restore locale files removed by quick-sharun debloating ─────────
+# quick-sharun deletes .mo files that do not match a bundled binary name.
+# Restore the app domain and the toolkit domains for the shipped languages.
+echo "Restoring locale files..."
+
+restore_locale_domain() {
+    domain=$1
+    while IFS= read -r lang; do
+        case "$lang" in \#*|"") continue ;; esac
+        src="/usr/share/locale/$lang/LC_MESSAGES/$domain.mo"
+        dst="$APPDIR/share/locale/$lang/LC_MESSAGES"
+        if [ -f "$src" ]; then
+            mkdir -p "$dst"
+            cp "$src" "$dst/"
+        fi
+    done < po/LINGUAS
+}
+
+for domain in kiwi-weather gtk40 glib20 libadwaita; do
+    restore_locale_domain "$domain"
+done
 
 # ── Create AppImage ─────────────────────────────────────────────────
 "$QS" --make-appimage

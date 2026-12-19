@@ -2,6 +2,7 @@
 
 use crate::api::Forecast;
 use crate::details::{hours, pressure_trend, Trend};
+use crate::i18n::{gettext, gettext_q, i18n_f};
 use crate::sky::{self, compass, deg, uv_level};
 use crate::units;
 
@@ -21,18 +22,18 @@ pub enum Metric {
 }
 
 impl Metric {
-    pub fn title(self) -> &'static str {
+    pub fn title(self) -> String {
         match self {
-            Metric::Conditions => "Conditions",
-            Metric::Wind => "Wind",
-            Metric::Uv => "UV Index",
-            Metric::Precipitation => "Precipitation",
-            Metric::Visibility => "Visibility",
-            Metric::Humidity => "Humidity",
-            Metric::Pressure => "Pressure",
-            Metric::Sun => "Sun",
-            Metric::Moon => "Moon",
-            Metric::Averages => "Averages",
+            Metric::Conditions => gettext("Conditions"),
+            Metric::Wind => gettext("Wind"),
+            Metric::Uv => gettext("UV Index"),
+            Metric::Precipitation => gettext("Precipitation"),
+            Metric::Visibility => gettext("Visibility"),
+            Metric::Humidity => gettext("Humidity"),
+            Metric::Pressure => gettext("Pressure"),
+            Metric::Sun => gettext("Sun"),
+            Metric::Moon => gettext("Moon"),
+            Metric::Averages => gettext("Averages"),
         }
     }
 
@@ -174,42 +175,69 @@ fn tense(f: &Forecast, date: &str) -> Tense {
 
 /// "Today", "Yesterday", "Tomorrow" or "On Monday".
 pub fn day_word(f: &Forecast, date: &str) -> String {
-    let all = dates(f);
-    let (i, t) = (all.iter().position(|d| d == date), all.iter().position(|d| d == today(f)));
-    match (i, t) {
-        (Some(i), Some(t)) if i == t => "Today".into(),
-        (Some(i), Some(t)) if i + 1 == t => "Yesterday".into(),
-        (Some(i), Some(t)) if i == t + 1 => "Tomorrow".into(),
-        _ => format!("On {}", weekday(date)),
+    match offset(f, date) {
+        Some(0) => gettext("Today"),
+        Some(-1) => gettext("Yesterday"),
+        Some(1) => gettext("Tomorrow"),
+        _ => on_weekday(date),
     }
 }
 
-/// English weekday name for "YYYY-MM-DD".
-pub fn weekday(date: &str) -> &'static str {
-    const NAMES: [&str; 7] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+/// Days from today to `date`, when both are in the forecast.
+pub fn offset(f: &Forecast, date: &str) -> Option<i64> {
+    let all = dates(f);
+    let (i, t) = (all.iter().position(|d| d == date)?, all.iter().position(|d| d == today(f))?);
+    Some(i as i64 - t as i64)
+}
+
+/// "On Monday" for "YYYY-MM-DD".
+fn on_weekday(date: &str) -> String {
+    match weekday_index(date) {
+        0 => gettext("On Monday"),
+        1 => gettext("On Tuesday"),
+        2 => gettext("On Wednesday"),
+        3 => gettext("On Thursday"),
+        4 => gettext("On Friday"),
+        5 => gettext("On Saturday"),
+        _ => gettext("On Sunday"),
+    }
+}
+
+/// Weekday name for "YYYY-MM-DD".
+pub fn weekday(date: &str) -> String {
+    match weekday_index(date) {
+        0 => gettext("Monday"),
+        1 => gettext("Tuesday"),
+        2 => gettext("Wednesday"),
+        3 => gettext("Thursday"),
+        4 => gettext("Friday"),
+        5 => gettext("Saturday"),
+        _ => gettext("Sunday"),
+    }
+}
+
+/// One-letter weekday, 0 for Monday to 6 for Sunday.
+pub fn weekday_letter(i: usize) -> String {
+    match i {
+        0 => gettext_q("Monday|M"),
+        1 => gettext_q("Tuesday|T"),
+        2 => gettext_q("Wednesday|W"),
+        3 => gettext_q("Thursday|T"),
+        4 => gettext_q("Friday|F"),
+        5 => gettext_q("Saturday|S"),
+        _ => gettext_q("Sunday|S"),
+    }
+}
+
+/// Weekday of "YYYY-MM-DD", 0 for Monday to 6 for Sunday.
+pub fn weekday_index(date: &str) -> usize {
     let p = |r: std::ops::Range<usize>| date.get(r).and_then(|s| s.parse::<i64>().ok()).unwrap_or(1);
     let (y, m, d) = (p(0..4), p(5..7), p(8..10));
     // Sakamoto's method; 0 = Sunday.
     const T: [i64; 12] = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
     let y = if m < 3 { y - 1 } else { y };
     let dow = (y + y / 4 - y / 100 + y / 400 + T[(m.clamp(1, 12) - 1) as usize] + d).rem_euclid(7);
-    NAMES[((dow + 6) % 7) as usize]
-}
-
-fn verb(t: &Tense) -> &'static str {
-    match t {
-        Tense::Past => "were",
-        Tense::Present => "are",
-        Tense::Future => "will be",
-    }
-}
-
-fn verb_one(t: &Tense) -> &'static str {
-    match t {
-        Tense::Past => "was",
-        Tense::Present => "is",
-        Tense::Future => "will be",
-    }
+    ((dow + 6) % 7) as usize
 }
 
 fn r(v: f64) -> i64 {
@@ -217,12 +245,12 @@ fn r(v: f64) -> i64 {
 }
 
 /// Words for visibility in kilometres.
-pub fn visibility_word(km: f64) -> &'static str {
+pub fn visibility_word(km: f64) -> String {
     match km {
-        k if k >= 10.0 => "perfectly clear",
-        k if k >= 5.0 => "slightly hazy",
-        k if k >= 1.0 => "hazy",
-        _ => "foggy",
+        k if k >= 10.0 => gettext("perfectly clear"),
+        k if k >= 5.0 => gettext("slightly hazy"),
+        k if k >= 1.0 => gettext("hazy"),
+        _ => gettext("foggy"),
     }
 }
 
@@ -230,64 +258,75 @@ pub fn visibility_word(km: f64) -> &'static str {
 pub fn headline(f: &Forecast, metric: Metric, date: &str, feels: bool) -> (String, String) {
     let c = &f.current;
     let now = date == today(f);
-    let no_data = || ("--".to_string(), "No data".to_string());
+    let no_data = || ("--".to_string(), gettext("No data"));
     match metric {
         Metric::Sun | Metric::Moon | Metric::Averages => (String::new(), String::new()),
-        Metric::Conditions if now && feels => (deg(c.apparent_temperature), format!("Actual: {}", deg(c.temperature_2m))),
+        // xgettext:c-format
+        Metric::Conditions if now && feels => (deg(c.apparent_temperature), i18n_f("Actual: %s", &[&deg(c.temperature_2m)])),
         Metric::Conditions if now => {
-            (deg(c.temperature_2m), format!("H:{}  L:{}", deg(f.daily.temperature_2m_max[0]), deg(f.daily.temperature_2m_min[0])))
+            (deg(c.temperature_2m), sky::high_low(f.daily.temperature_2m_max[0], f.daily.temperature_2m_min[0]))
         }
         Metric::Conditions => match day_stats(f, date, if feels { Col::Feels } else { Col::Temp }) {
             Some(s) => (
                 format!("{} {}", deg(s.max), deg(s.min)),
-                if feels { format!("Feels like, {}", units::temp_unit()) } else { units::temp_name().into() },
+                // xgettext:c-format
+                if feels { i18n_f("Feels like, %s", &[units::temp_unit()]) } else { units::temp_name() },
             ),
             None => no_data(),
         },
         Metric::Wind if now => (
             format!("{} {}", units::speed_text(c.wind_speed_10m), compass(c.wind_direction_10m)),
-            format!("Gusts: {}", units::speed_text(c.wind_gusts_10m)),
+            // xgettext:c-format
+            i18n_f("Gusts: %s", &[&units::speed_text(c.wind_gusts_10m)]),
         ),
         Metric::Wind => match (day_stats(f, date, Col::Wind), day_stats(f, date, Col::Gusts)) {
             (Some(w), g) => (
                 format!("{}–{}", r(units::speed(w.min)), units::speed_text(w.max)),
-                g.map_or(String::new(), |g| format!("Gusts up to {}", units::speed_text(g.max))),
+                // xgettext:c-format
+                g.map_or(String::new(), |g| i18n_f("Gusts up to %s", &[&units::speed_text(g.max)])),
             ),
             _ => no_data(),
         },
         Metric::Uv => {
             let v = if now { c.uv_index } else { day_stats(f, date, Col::Uv).map(|s| s.max) };
             match v {
-                Some(v) => (format!("{} {}", r(v), uv_level(v)), "World Health Organization UVI".into()),
+                Some(v) => (format!("{} {}", r(v), uv_level(v)), gettext("World Health Organization UVI")),
                 None => no_data(),
             }
         }
         Metric::Precipitation => match day_stats(f, date, Col::Precip) {
-            Some(s) => (mm(s.sum), "Total for the day".into()),
+            Some(s) => (mm(s.sum), gettext("Total for the day")),
             None => no_data(),
         },
         Metric::Visibility => {
             let v = if now { c.visibility.map(|m| m / 1000.0) } else { day_stats(f, date, Col::Visibility).map(|s| s.min) };
             match v {
-                Some(km) => (km_text(km), capitalise(visibility_word(km))),
+                Some(km) => (km_text(km), capitalise(&visibility_word(km))),
                 None => no_data(),
             }
         }
-        Metric::Humidity if now => (format!("{}%", r(c.relative_humidity_2m)), format!("Dew point: {}", deg(c.dew_point_2m))),
+        // xgettext:c-format
+        Metric::Humidity if now => (format!("{}%", r(c.relative_humidity_2m)), i18n_f("Dew point: %s", &[&deg(c.dew_point_2m)])),
         Metric::Humidity => match (day_stats(f, date, Col::Humidity), day_stats(f, date, Col::DewPoint)) {
-            (Some(h), d) => (format!("{}%", r(h.avg)), d.map_or("Average".into(), |d| format!("Average; dew point {} to {}", deg(d.min), deg(d.max)))),
+            (Some(h), d) => (
+                format!("{}%", r(h.avg)),
+                d.map_or(gettext("Average"), |d| {
+                    // xgettext:c-format
+                    i18n_f("Average; dew point %s to %s", &[&deg(d.min), &deg(d.max)])
+                }),
+            ),
             _ => no_data(),
         },
         Metric::Pressure if now => {
             let trend = match pressure_trend(f, sky::hourly_start(f)) {
-                Trend::Rising => "Rising",
-                Trend::Falling => "Falling",
-                Trend::Steady => "Steady",
+                Trend::Rising => gettext("Rising"),
+                Trend::Falling => gettext("Falling"),
+                Trend::Steady => gettext("Steady"),
             };
-            (units::pressure_text(c.pressure_msl), trend.into())
+            (units::pressure_text(c.pressure_msl), trend)
         }
         Metric::Pressure => match day_stats(f, date, Col::Pressure) {
-            Some(s) => (units::pressure_text(s.avg), "Average".into()),
+            Some(s) => (units::pressure_text(s.avg), gettext("Average")),
             None => no_data(),
         },
     }
@@ -312,92 +351,154 @@ fn capitalise(s: &str) -> String {
 pub fn summary(f: &Forecast, metric: Metric, date: &str) -> String {
     let t = tense(f, date);
     let day = day_word(f, date);
+    let day = day.as_str();
     let c = &f.current;
+    let no_data = || gettext("No data.");
     match metric {
         Metric::Conditions | Metric::Sun | Metric::Moon | Metric::Averages => String::new(),
         Metric::Wind => match (day_stats(f, date, Col::Wind), day_stats(f, date, Col::Gusts)) {
             (Some(w), g) => {
-                let gusts = g.map_or(String::new(), |g| format!(", with gusts up to {}", units::speed_text(g.max)));
-                let range = format!("{day}, wind speeds {} {} to {}{gusts}.", verb(&t), r(units::speed(w.min)), units::speed_text(w.max));
+                let (min, max) = (r(units::speed(w.min)).to_string(), units::speed_text(w.max));
+                let range = match (g.map(|g| units::speed_text(g.max)), &t) {
+                    // xgettext:c-format
+                    (None, Tense::Past) => i18n_f("%s, wind speeds were %s to %s.", &[day, &min, &max]),
+                    // xgettext:c-format
+                    (None, Tense::Present) => i18n_f("%s, wind speeds are %s to %s.", &[day, &min, &max]),
+                    // xgettext:c-format
+                    (None, Tense::Future) => i18n_f("%s, wind speeds will be %s to %s.", &[day, &min, &max]),
+                    (Some(g), Tense::Past) => {
+                        // xgettext:c-format
+                        i18n_f("%s, wind speeds were %s to %s, with gusts up to %s.", &[day, &min, &max, &g])
+                    }
+                    (Some(g), Tense::Present) => {
+                        // xgettext:c-format
+                        i18n_f("%s, wind speeds are %s to %s, with gusts up to %s.", &[day, &min, &max, &g])
+                    }
+                    (Some(g), Tense::Future) => {
+                        // xgettext:c-format
+                        i18n_f("%s, wind speeds will be %s to %s, with gusts up to %s.", &[day, &min, &max, &g])
+                    }
+                };
                 match t {
-                    Tense::Present => format!(
-                        "Wind is currently {} from the {}. {range}",
-                        units::speed_text(c.wind_speed_10m),
-                        compass(c.wind_direction_10m)
-                    ),
+                    Tense::Present => {
+                        let (speed, from) = (units::speed_text(c.wind_speed_10m), compass(c.wind_direction_10m));
+                        // xgettext:c-format
+                        format!("{} {range}", i18n_f("Wind is currently %s from the %s.", &[&speed, &from]))
+                    }
                     _ => range,
                 }
             }
-            _ => "No data.".into(),
+            _ => no_data(),
         },
         Metric::Uv => {
             let points = day_points(f, date, Col::Uv);
             let high: Vec<f64> = points.iter().filter(|p| p.1.is_some_and(|v| v.round() >= 3.0)).map(|p| p.0).collect();
             match (stats(&points), high.first(), high.last()) {
-                (None, ..) => "No data.".into(),
-                (Some(_), Some(a), Some(b)) => format!("Use sun protection {:02}:00–{:02}:00.", *a as i64, (*b as i64 + 1) % 24),
-                (Some(s), ..) => format!("{} levels all day.", uv_level(s.max)),
+                (None, ..) => no_data(),
+                (Some(_), Some(a), Some(b)) => {
+                    let (from, to) = (format!("{:02}:00", *a as i64), format!("{:02}:00", (*b as i64 + 1) % 24));
+                    // xgettext:c-format
+                    i18n_f("Use sun protection %s–%s.", &[&from, &to])
+                }
+                // xgettext:c-format
+                (Some(s), ..) => i18n_f("%s levels all day.", &[&uv_level(s.max)]),
             }
         }
         Metric::Precipitation => match day_stats(f, date, Col::Precip) {
-            None => "No data.".into(),
+            None => no_data(),
             Some(s) => {
                 let amount = match (s.sum < 0.05, &t) {
-                    (true, Tense::Past) => format!("{day}, there was no precipitation."),
-                    (true, _) => format!("{day}, no precipitation is expected."),
-                    (false, Tense::Past) => format!("{day}, {} fell.", mm(s.sum)),
-                    (false, _) => format!("{day}, {} is expected.", mm(s.sum)),
+                    // xgettext:c-format
+                    (true, Tense::Past) => i18n_f("%s, there was no precipitation.", &[day]),
+                    // xgettext:c-format
+                    (true, _) => i18n_f("%s, no precipitation is expected.", &[day]),
+                    // xgettext:c-format
+                    (false, Tense::Past) => i18n_f("%s, %s fell.", &[day, &mm(s.sum)]),
+                    // xgettext:c-format
+                    (false, _) => i18n_f("%s, %s is expected.", &[day, &mm(s.sum)]),
                 };
                 let chance = day_points(f, date, Col::Chance)
                     .into_iter()
                     .filter_map(|(h, v)| v.map(|v| (h, v)))
                     .max_by(|a, b| a.1.total_cmp(&b.1).then(b.0.total_cmp(&a.0)));
                 match chance {
-                    Some((h, p)) if p >= 10.0 => format!("{amount} The chance is highest around {:02}:00, at {}%.", h as i64, r(p)),
+                    Some((h, p)) if p >= 10.0 => {
+                        let (at, p) = (format!("{:02}:00", h as i64), r(p).to_string());
+                        // xgettext:c-format
+                        format!("{amount} {}", i18n_f("The chance is highest around %s, at %s%%.", &[&at, &p]))
+                    }
                     _ => amount,
                 }
             }
         },
         Metric::Visibility => match day_stats(f, date, Col::Visibility) {
-            Some(s) => format!(
-                "{day}, the visibility {} {}, at {} to {}.",
-                verb_one(&t),
-                visibility_word(s.min),
-                r(units::distance(s.min)),
-                units::distance_text(s.max)
-            ),
-            None => "No data.".into(),
+            Some(s) => {
+                let (word, min, max) = (visibility_word(s.min), r(units::distance(s.min)).to_string(), units::distance_text(s.max));
+                let args: [&str; 4] = [day, &word, &min, &max];
+                match t {
+                    // xgettext:c-format
+                    Tense::Past => i18n_f("%s, the visibility was %s, at %s to %s.", &args),
+                    // xgettext:c-format
+                    Tense::Present => i18n_f("%s, the visibility is %s, at %s to %s.", &args),
+                    // xgettext:c-format
+                    Tense::Future => i18n_f("%s, the visibility will be %s, at %s to %s.", &args),
+                }
+            }
+            None => no_data(),
         },
         Metric::Humidity => match (day_stats(f, date, Col::Humidity), day_stats(f, date, Col::DewPoint)) {
-            (Some(h), Some(d)) => format!(
-                "{day}, the average humidity {} {}%. The dew point {} {} to {}.",
-                verb_one(&t),
-                r(h.avg),
-                verb_one(&t),
-                deg(d.min),
-                deg(d.max)
-            ),
-            (Some(h), None) => format!("{day}, the average humidity {} {}%.", verb_one(&t), r(h.avg)),
-            _ => "No data.".into(),
+            (Some(h), Some(d)) => {
+                let (avg, min, max) = (r(h.avg).to_string(), deg(d.min), deg(d.max));
+                let args: [&str; 4] = [day, &avg, &min, &max];
+                match t {
+                    // xgettext:c-format
+                    Tense::Past => i18n_f("%s, the average humidity was %s%%. The dew point was %s to %s.", &args),
+                    // xgettext:c-format
+                    Tense::Present => i18n_f("%s, the average humidity is %s%%. The dew point is %s to %s.", &args),
+                    // xgettext:c-format
+                    Tense::Future => i18n_f("%s, the average humidity will be %s%%. The dew point will be %s to %s.", &args),
+                }
+            }
+            (Some(h), None) => {
+                let avg = r(h.avg).to_string();
+                let args: [&str; 2] = [day, &avg];
+                match t {
+                    // xgettext:c-format
+                    Tense::Past => i18n_f("%s, the average humidity was %s%%.", &args),
+                    // xgettext:c-format
+                    Tense::Present => i18n_f("%s, the average humidity is %s%%.", &args),
+                    // xgettext:c-format
+                    Tense::Future => i18n_f("%s, the average humidity will be %s%%.", &args),
+                }
+            }
+            _ => no_data(),
         },
         Metric::Pressure => match day_stats(f, date, Col::Pressure) {
-            None => "No data.".into(),
+            None => no_data(),
             Some(s) => {
-                let day_part = format!(
-                    "{day}, the average pressure {} {}, and the lowest {} {}.",
-                    verb_one(&t),
-                    units::pressure_text(s.avg),
-                    verb_one(&t),
-                    units::pressure_text(s.min)
-                );
+                let (avg, min) = (units::pressure_text(s.avg), units::pressure_text(s.min));
+                let args: [&str; 3] = [day, &avg, &min];
+                let day_part = match t {
+                    // xgettext:c-format
+                    Tense::Past => i18n_f("%s, the average pressure was %s, and the lowest was %s.", &args),
+                    // xgettext:c-format
+                    Tense::Present => i18n_f("%s, the average pressure is %s, and the lowest is %s.", &args),
+                    // xgettext:c-format
+                    Tense::Future => i18n_f("%s, the average pressure will be %s, and the lowest will be %s.", &args),
+                };
                 match t {
                     Tense::Present => {
+                        let now = units::pressure_text(c.pressure_msl);
+                        let now = [now.as_str()];
                         let trend = match pressure_trend(f, sky::hourly_start(f)) {
-                            Trend::Rising => "rising",
-                            Trend::Falling => "falling",
-                            Trend::Steady => "steady",
+                            // xgettext:c-format
+                            Trend::Rising => i18n_f("Pressure is currently %s and rising.", &now),
+                            // xgettext:c-format
+                            Trend::Falling => i18n_f("Pressure is currently %s and falling.", &now),
+                            // xgettext:c-format
+                            Trend::Steady => i18n_f("Pressure is currently %s and steady.", &now),
                         };
-                        format!("Pressure is currently {} and {trend}. {day_part}", units::pressure_text(c.pressure_msl))
+                        format!("{trend} {day_part}")
                     }
                     _ => day_part,
                 }
@@ -406,29 +507,57 @@ pub fn summary(f: &Forecast, metric: Metric, date: &str) -> String {
     }
 }
 
-fn compare(a: f64, b: f64, tolerance: f64) -> &'static str {
+#[derive(Clone, Copy)]
+enum Compare {
+    Higher,
+    Lower,
+    Similar,
+}
+
+fn compare(a: f64, b: f64, tolerance: f64) -> Compare {
     if a > b + tolerance {
-        "higher than"
+        Compare::Higher
     } else if a < b - tolerance {
-        "lower than"
+        Compare::Lower
     } else {
-        "similar to"
+        Compare::Similar
     }
 }
 
 /// The "Daily Comparison" line against the day before, when both days have data.
 pub fn comparison(f: &Forecast, metric: Metric, date: &str) -> Option<String> {
+    use Compare::*;
     let prev = previous(f, date)?;
     let pair = |col: Col| Some((day_stats(f, date, col)?, day_stats(f, &prev, col)?));
-    let (what, rel) = match metric {
+    let text = match metric {
         Metric::Conditions | Metric::Pressure | Metric::Sun | Metric::Moon | Metric::Averages => return None,
-        Metric::Wind => pair(Col::Wind).map(|(a, b)| ("The peak wind speed", compare(a.max, b.max, 2.0)))?,
-        Metric::Uv => pair(Col::Uv).map(|(a, b)| ("The peak UV index", compare(a.max, b.max, 0.5)))?,
-        Metric::Precipitation => pair(Col::Precip).map(|(a, b)| ("Total precipitation", compare(a.sum, b.sum, 0.5)))?,
-        Metric::Visibility => pair(Col::Visibility).map(|(a, b)| ("The average visibility", compare(a.avg, b.avg, 2.0)))?,
-        Metric::Humidity => pair(Col::Humidity).map(|(a, b)| ("The average humidity", compare(a.avg, b.avg, 3.0)))?,
+        Metric::Wind => match pair(Col::Wind).map(|(a, b)| compare(a.max, b.max, 2.0))? {
+            Higher => gettext("The peak wind speed is higher than the day before."),
+            Lower => gettext("The peak wind speed is lower than the day before."),
+            Similar => gettext("The peak wind speed is similar to the day before."),
+        },
+        Metric::Uv => match pair(Col::Uv).map(|(a, b)| compare(a.max, b.max, 0.5))? {
+            Higher => gettext("The peak UV index is higher than the day before."),
+            Lower => gettext("The peak UV index is lower than the day before."),
+            Similar => gettext("The peak UV index is similar to the day before."),
+        },
+        Metric::Precipitation => match pair(Col::Precip).map(|(a, b)| compare(a.sum, b.sum, 0.5))? {
+            Higher => gettext("Total precipitation is higher than the day before."),
+            Lower => gettext("Total precipitation is lower than the day before."),
+            Similar => gettext("Total precipitation is similar to the day before."),
+        },
+        Metric::Visibility => match pair(Col::Visibility).map(|(a, b)| compare(a.avg, b.avg, 2.0))? {
+            Higher => gettext("The average visibility is higher than the day before."),
+            Lower => gettext("The average visibility is lower than the day before."),
+            Similar => gettext("The average visibility is similar to the day before."),
+        },
+        Metric::Humidity => match pair(Col::Humidity).map(|(a, b)| compare(a.avg, b.avg, 3.0))? {
+            Higher => gettext("The average humidity is higher than the day before."),
+            Lower => gettext("The average humidity is lower than the day before."),
+            Similar => gettext("The average humidity is similar to the day before."),
+        },
     };
-    Some(format!("{what} is {rel} the day before."))
+    Some(text)
 }
 
 #[cfg(test)]

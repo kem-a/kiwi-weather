@@ -1,6 +1,7 @@
 //! Pure mapping from forecast data to what the UI shows.
 
 use crate::api::Forecast;
+use crate::i18n::{gettext, i18n_f};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Sky {
@@ -98,40 +99,46 @@ pub const ALL_CSS_CLASSES: [&str; 11] = [
     "sky-storm",
 ];
 
-pub fn description(code: u8) -> &'static str {
+pub fn description(code: u8) -> String {
     match code {
-        0 => "Clear",
-        1 => "Mostly Clear",
-        2 => "Partly Cloudy",
-        3 => "Cloudy",
-        45 => "Fog",
-        48 => "Freezing Fog",
-        51 => "Light Drizzle",
-        53 => "Drizzle",
-        55 => "Heavy Drizzle",
-        56 | 57 => "Freezing Drizzle",
-        61 => "Light Rain",
-        63 => "Rain",
-        65 => "Heavy Rain",
-        66 | 67 => "Freezing Rain",
-        71 => "Light Snow",
-        73 => "Snow",
-        75 => "Heavy Snow",
-        77 => "Snow Grains",
-        80 => "Light Showers",
-        81 => "Showers",
-        82 => "Heavy Showers",
-        85 => "Snow Showers",
-        86 => "Heavy Snow Showers",
-        95 => "Thunderstorm",
-        96 | 99 => "Thunderstorm with Hail",
-        _ => "Unknown",
+        0 => gettext("Clear"),
+        1 => gettext("Mostly Clear"),
+        2 => gettext("Partly Cloudy"),
+        3 => gettext("Cloudy"),
+        45 => gettext("Fog"),
+        48 => gettext("Freezing Fog"),
+        51 => gettext("Light Drizzle"),
+        53 => gettext("Drizzle"),
+        55 => gettext("Heavy Drizzle"),
+        56 | 57 => gettext("Freezing Drizzle"),
+        61 => gettext("Light Rain"),
+        63 => gettext("Rain"),
+        65 => gettext("Heavy Rain"),
+        66 | 67 => gettext("Freezing Rain"),
+        71 => gettext("Light Snow"),
+        73 => gettext("Snow"),
+        75 => gettext("Heavy Snow"),
+        77 => gettext("Snow Grains"),
+        80 => gettext("Light Showers"),
+        81 => gettext("Showers"),
+        82 => gettext("Heavy Showers"),
+        85 => gettext("Snow Showers"),
+        86 => gettext("Heavy Snow Showers"),
+        95 => gettext("Thunderstorm"),
+        96 | 99 => gettext("Thunderstorm with Hail"),
+        _ => gettext("Unknown"),
     }
 }
 
 /// Rounded temperature (given in °C) with a degree sign in the chosen unit, never "-0°".
 pub fn deg(t: f64) -> String {
     format!("{}°", crate::units::temp(t).round() as i64)
+}
+
+/// "H:12°  L:3°" for a day's high and low, given in °C.
+pub fn high_low(high: f64, low: f64) -> String {
+    // xgettext:c-format
+    i18n_f("H:%s  L:%s", &[&deg(high), &deg(low)])
 }
 
 /// Index of the current hour in the hourly arrays.
@@ -145,38 +152,53 @@ pub fn frac(t: f64, min: f64, max: f64) -> f64 {
     if max > min { ((t - min) / (max - min)).clamp(0.0, 1.0) } else { 0.5 }
 }
 
-pub fn uv_level(uv: f64) -> &'static str {
+pub fn uv_level(uv: f64) -> String {
     match uv.round() as i64 {
-        ..=2 => "Low",
-        3..=5 => "Moderate",
-        6..=7 => "High",
-        8..=10 => "Very High",
-        _ => "Extreme",
+        ..=2 => gettext("Low"),
+        3..=5 => gettext("Moderate"),
+        6..=7 => gettext("High"),
+        8..=10 => gettext("Very High"),
+        _ => gettext("Extreme"),
     }
 }
 
 /// 16-point compass name for a bearing, as macOS shows it.
-pub fn compass(deg: f64) -> &'static str {
-    const DIRS: [&str; 16] = [
-        "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
-    ];
-    DIRS[((deg.rem_euclid(360.0) + 11.25) / 22.5) as usize % 16]
-}
-
-pub fn feels_like_text(actual: f64, feels: f64) -> &'static str {
-    match feels - actual {
-        d if d <= -2.0 => "Wind is making it feel colder.",
-        d if d >= 2.0 => "Humidity is making it feel warmer.",
-        _ => "Similar to the actual temperature.",
+pub fn compass(deg: f64) -> String {
+    match ((deg.rem_euclid(360.0) + 11.25) / 22.5) as usize % 16 {
+        // TRANSLATORS: compass directions, abbreviated
+        0 => gettext("N"),
+        1 => gettext("NNE"),
+        2 => gettext("NE"),
+        3 => gettext("ENE"),
+        4 => gettext("E"),
+        5 => gettext("ESE"),
+        6 => gettext("SE"),
+        7 => gettext("SSE"),
+        8 => gettext("S"),
+        9 => gettext("SSW"),
+        10 => gettext("SW"),
+        11 => gettext("WSW"),
+        12 => gettext("W"),
+        13 => gettext("WNW"),
+        14 => gettext("NW"),
+        _ => gettext("NNW"),
     }
 }
 
-pub fn visibility_text(meters: f64) -> &'static str {
+pub fn feels_like_text(actual: f64, feels: f64) -> String {
+    match feels - actual {
+        d if d <= -2.0 => gettext("Wind is making it feel colder."),
+        d if d >= 2.0 => gettext("Humidity is making it feel warmer."),
+        _ => gettext("Similar to the actual temperature."),
+    }
+}
+
+pub fn visibility_text(meters: f64) -> String {
     match meters {
-        m if m >= 10_000.0 => "Perfectly clear view.",
-        m if m >= 5_000.0 => "Light haze is reducing visibility.",
-        m if m >= 1_000.0 => "Haze is affecting visibility.",
-        _ => "Fog is limiting visibility.",
+        m if m >= 10_000.0 => gettext("Perfectly clear view."),
+        m if m >= 5_000.0 => gettext("Light haze is reducing visibility."),
+        m if m >= 1_000.0 => gettext("Haze is affecting visibility."),
+        _ => gettext("Fog is limiting visibility."),
     }
 }
 

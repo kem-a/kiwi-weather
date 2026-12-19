@@ -8,6 +8,7 @@ use crate::chart::{self, Chart, Kind, Rgb, Series};
 use crate::climate::Climate;
 use crate::days::{self, Col, Metric};
 use crate::details::{self, hours, SunArc};
+use crate::i18n::{gettext, gettext_q, i18n_f};
 use crate::sky::{deg, Sky};
 use crate::{gauges, icons, units};
 use crate::view::{label, vbox};
@@ -277,18 +278,20 @@ impl Details {
         let summary = days::summary(&s.f, s.metric, &s.date);
         if !summary.is_empty() {
             body.append(&separator());
-            body.append(&section("Daily Summary", &summary));
+            body.append(&section(&gettext("Daily Summary"), &summary));
         }
         if let Some(text) = days::comparison(&s.f, s.metric, &s.date) {
             body.append(&separator());
-            body.append(&section("Daily Comparison", &text));
+            body.append(&section(&gettext("Daily Comparison"), &text));
         }
         if s.metric == Metric::Pressure {
             body.append(&separator());
             body.append(&section(
-                "About Pressure",
-                "Significant, rapid changes in pressure are used to predict changes in the weather. \
-                 A drop may mean rain or snow is coming; rising pressure usually brings settled weather.",
+                &gettext("About Pressure"),
+                &gettext(
+                    "Significant, rapid changes in pressure are used to predict changes in the weather. \
+                     A drop may mean rain or snow is coming; rising pressure usually brings settled weather.",
+                ),
             ));
         }
     }
@@ -301,16 +304,22 @@ impl Details {
         let hm = |t: &str| t.get(11..16).unwrap_or("--:--").to_string();
         let arc = details::sun_arc(f);
         let (glyph, head, value, sub) = match &arc {
-            Some(SunArc::Normal { rise, set, now }) if now < rise => ("sunrise", "Sunrise", hm(&d.sunrise[0]), "Sunrise today"),
-            Some(SunArc::Normal { set, now, .. }) if now < set => ("sunset", "Sunset", hm(&d.sunset[0]), "Sunset today"),
-            Some(SunArc::Normal { .. }) => ("sunrise", "Sunrise", d.sunrise.get(1).map_or("--:--".into(), |t| hm(t)), "Sunrise tomorrow"),
-            Some(SunArc::Polar(true)) => ("sunrise", "Sun", "Midnight Sun".into(), "The sun stays up all day."),
-            Some(SunArc::Polar(false)) => ("sunset", "Sun", "Polar Night".into(), "The sun stays below the horizon today."),
-            None => ("sunrise", "Sun", "--".into(), "No sun times for this place."),
+            Some(SunArc::Normal { rise, set, now }) if now < rise => {
+                ("sunrise", gettext("Sunrise"), hm(&d.sunrise[0]), gettext("Sunrise today"))
+            }
+            Some(SunArc::Normal { set, now, .. }) if now < set => ("sunset", gettext("Sunset"), hm(&d.sunset[0]), gettext("Sunset today")),
+            Some(SunArc::Normal { .. }) => {
+                ("sunrise", gettext("Sunrise"), d.sunrise.get(1).map_or("--:--".into(), |t| hm(t)), gettext("Sunrise tomorrow"))
+            }
+            Some(SunArc::Polar(true)) => ("sunrise", gettext("Sun"), gettext("Midnight Sun"), gettext("The sun stays up all day.")),
+            Some(SunArc::Polar(false)) => {
+                ("sunset", gettext("Sun"), gettext("Polar Night"), gettext("The sun stays below the horizon today."))
+            }
+            None => ("sunrise", gettext("Sun"), "--".into(), gettext("No sun times for this place.")),
         };
-        body.append(&title_with(glyph, head));
+        body.append(&title_with(glyph, &head));
         body.append(&separator());
-        headline(body, &value, sub);
+        headline(body, &value, &sub);
 
         // The sun's height through today, with the night below the horizon shaded.
         let path: Vec<(f64, Option<f64>)> =
@@ -330,18 +339,19 @@ impl Details {
         }));
 
         let polar = matches!(arc, Some(SunArc::Polar(_)) | None);
-        let twilight = |rising| astro::sun_event(lat, lon, &today, off, CIVIL, rising).map_or("None".into(), clock);
+        let none = || gettext("None");
+        let twilight = |rising| astro::sun_event(lat, lon, &today, off, CIVIL, rising).map_or_else(none, clock);
         let daylight = match arc {
             Some(SunArc::Normal { rise, set, .. }) => duration((set - rise) * 60.0),
-            Some(SunArc::Polar(true)) => "24 hrs".into(),
-            _ => "0 hrs".into(),
+            Some(SunArc::Polar(true)) => duration(24.0 * 60.0),
+            _ => duration(0.0),
         };
         body.append(&rows(&[
-            ("First Light", twilight(true)),
-            ("Sunrise Today", if polar { "None".into() } else { hm(&d.sunrise[0]) }),
-            ("Sunset Today", if polar { "None".into() } else { hm(&d.sunset[0]) }),
-            ("Last Light", twilight(false)),
-            ("Total Daylight", daylight),
+            (&gettext("First Light"), twilight(true)),
+            (&gettext("Sunrise Today"), if polar { none() } else { hm(&d.sunrise[0]) }),
+            (&gettext("Sunset Today"), if polar { none() } else { hm(&d.sunset[0]) }),
+            (&gettext("Last Light"), twilight(false)),
+            (&gettext("Total Daylight"), daylight),
         ]));
 
         // Daylight through the year at this latitude.
@@ -351,7 +361,7 @@ impl Details {
             .collect();
         let ((long_d, long_m), (short_d, short_m)) = astro::extremes(lat, lon, year, off);
         body.append(&separator());
-        let head = label("Daylight Through the Year", &["detail-h"]);
+        let head = label(&gettext("Daylight Through the Year"), &["detail-h"]);
         head.set_xalign(0.0);
         body.append(&head);
         body.append(&chart::chart(Chart {
@@ -364,18 +374,26 @@ impl Details {
             ..Default::default()
         }));
         // Near the poles the extremes are whole seasons, so name the spans instead.
-        let span = |runs: Vec<(String, String)>, verb: &str| {
-            runs.iter().map(|(a, b)| format!("The sun doesn't {verb} from about {} to about {}.", day_month(a), day_month(b))).collect::<Vec<_>>()
+        let span = |runs: Vec<(String, String)>, up: bool| {
+            let sentence = |a: &str, b: &str| match up {
+                // xgettext:c-format
+                true => i18n_f("The sun doesn't set from about %s to about %s.", &[a, b]),
+                // xgettext:c-format
+                false => i18n_f("The sun doesn't rise from about %s to about %s.", &[a, b]),
+            };
+            runs.iter().map(|(a, b)| sentence(&day_month(a), &day_month(b))).collect::<Vec<_>>()
         };
-        let up = span(astro::runs(lat, lon, year, off, 1440.0), "set");
-        let down = span(astro::runs(lat, lon, year, off, 0.0), "rise");
+        let up = span(astro::runs(lat, lon, year, off, 1440.0), true);
+        let down = span(astro::runs(lat, lon, year, off, 0.0), false);
         let mut text = vec![];
         if up.is_empty() {
-            text.push(format!("Longest day: {} on {}.", duration(long_m), day_month(&long_d)));
+            // xgettext:c-format
+            text.push(i18n_f("Longest day: %s on %s.", &[&duration(long_m), &day_month(&long_d)]));
         }
         text.extend(up);
         if down.is_empty() {
-            text.push(format!("Shortest day: {} on {}.", duration(short_m), day_month(&short_d)));
+            // xgettext:c-format
+            text.push(i18n_f("Shortest day: %s on %s.", &[&duration(short_m), &day_month(&short_d)]));
         }
         text.extend(down);
         body.append(&small(&text.join(" ")));
@@ -386,37 +404,42 @@ impl Details {
         let dates = f.daily.time.clone();
         let south = f.latitude < 0.0;
         let Some(phase) = details::phase_on(f, &s.date) else {
-            body.append(&title_with("moon-new", "Moon"));
-            body.append(&small("No moon data for this place."));
+            body.append(&title_with("moon-new", &gettext("Moon")));
+            body.append(&small(&gettext("No moon data for this place.")));
             return;
         };
         let name = details::phase_name(phase);
-        body.append(&title_with(&details::moon_glyph(name), "Moon"));
+        body.append(&title_with(details::moon_glyph(phase), &gettext("Moon")));
         body.append(&self.strip(s, &dates));
         body.append(&self.nav(s, &dates));
         body.append(&separator());
         let disc = gauges::moon_disc(phase, 150, south);
         disc.set_halign(gtk::Align::Center);
         body.append(&disc);
-        let n = label(name, &["detail-value"]);
+        let n = label(&name, &["detail-value"]);
         body.append(&n);
-        let when = if s.date == days::today(f) { format!("{} at {}", long_date(&s.date), &f.current.time[11..16]) } else { long_date(&s.date) };
+        let when = if s.date == days::today(f) {
+            // xgettext:c-format
+            i18n_f("%s at %s", &[&long_date(&s.date), &f.current.time[11..16]])
+        } else {
+            long_date(&s.date)
+        };
         let w = label(&when, &["detail-sub"]);
         w.set_margin_top(0);
         body.append(&w);
 
         let i = dates.iter().position(|d| *d == s.date);
-        let time = |col: &Vec<Option<String>>| i.and_then(|i| col[i].clone()).map_or("None".into(), |t| t[11..16].to_string());
+        let time = |col: &Vec<Option<String>>| i.and_then(|i| col[i].clone()).map_or_else(|| gettext("None"), |t| t[11..16].to_string());
         let full_in = details::next_full_moon(f, &s.date).map(|n| n.1);
         let off = f.utc_offset_seconds as f64 / 60.0;
         let minutes = if s.date == days::today(f) { hours(&s.date, &f.current.time).unwrap_or(12.0) * 60.0 } else { 720.0 };
         let km = astro::moon_distance(astro::julian(&s.date, minutes, off));
         body.append(&rows(&[
-            ("Illumination", format!("{}%", ((1.0 - (std::f64::consts::TAU * phase).cos()) / 2.0 * 100.0).round() as i64)),
-            ("Moonrise", time(&f.daily.moonrise)),
-            ("Moonset", time(&f.daily.moonset)),
-            ("Next Full Moon", match full_in { Some(0) => "Today".into(), Some(1) => "1 day".into(), Some(n) => format!("{n} days"), None => "Unknown".into() }),
-            ("Distance", format!("{} {}", thousands(units::distance(km).round() as i64), units::distance_unit())),
+            (&gettext("Illumination"), format!("{}%", ((1.0 - (std::f64::consts::TAU * phase).cos()) / 2.0 * 100.0).round() as i64)),
+            (&gettext("Moonrise"), time(&f.daily.moonrise)),
+            (&gettext("Moonset"), time(&f.daily.moonset)),
+            (&gettext("Next Full Moon"), full_in.map_or_else(|| gettext("Unknown"), details::days_away)),
+            (&gettext("Distance"), format!("{} {}", thousands(units::distance(km).round() as i64), units::distance_unit())),
         ]));
         body.append(&separator());
         body.append(&self.calendar(s));
@@ -436,7 +459,7 @@ impl Details {
 
         let b = vbox(6);
         let head = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        let t = label("Calendar", &["detail-h"]);
+        let t = label(&gettext("Calendar"), &["detail-h"]);
         t.set_xalign(0.0);
         t.set_hexpand(true);
         head.append(&t);
@@ -453,18 +476,17 @@ impl Details {
             btn
         };
         head.append(&step("go-previous-symbolic", -1));
-        head.append(&label(&format!("{} {y}", MONTHS[(m - 1) as usize]), &["detail-date"]));
+        // xgettext:c-format
+        let month_year = i18n_f("%s %s", &[&month_name(m as usize), &y.to_string()]);
+        head.append(&label(&month_year, &["detail-date"]));
         head.append(&step("go-next-symbolic", 1));
         b.append(&head);
 
         let grid = gtk::Grid::builder().column_homogeneous(true).row_spacing(6).build();
-        for (col, l) in ["M", "T", "W", "T", "F", "S", "S"].iter().enumerate() {
-            grid.attach(&label(l, &["day-letter"]), col as i32, 0, 1, 1);
+        for col in 0..7 {
+            grid.attach(&label(&days::weekday_letter(col), &["day-letter"]), col as i32, 0, 1, 1);
         }
-        let lead = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-            .iter()
-            .position(|d| *d == days::weekday(&first))
-            .unwrap_or(0) as i64;
+        let lead = days::weekday_index(&first) as i64;
         let south = f.latitude < 0.0;
         for i in 0..days_in {
             let date = astro::add_days(&first, i);
@@ -478,7 +500,7 @@ impl Details {
             }
             if full.contains(&date) {
                 cell.add_css_class("full-moon");
-                cell.set_tooltip_text(Some("Full moon"));
+                cell.set_tooltip_text(Some(&gettext("Full moon")));
             }
             cell.append(&num);
             let pos = lead + i;
@@ -493,8 +515,8 @@ impl Details {
         body.append(&title(Metric::Averages));
         let toggle = adw::ToggleGroup::new();
         toggle.add_css_class("round");
-        toggle.add(adw::Toggle::builder().name("temperature").label("Temperature").build());
-        toggle.add(adw::Toggle::builder().name("precipitation").label("Precipitation").build());
+        toggle.add(adw::Toggle::builder().name("temperature").label(gettext("Temperature")).build());
+        toggle.add(adw::Toggle::builder().name("precipitation").label(gettext("Precipitation")).build());
         toggle.set_active_name(Some(if s.precip { "precipitation" } else { "temperature" }));
         let me = Rc::downgrade(self);
         toggle.connect_active_name_notify(move |t| {
@@ -505,14 +527,20 @@ impl Details {
         });
         body.append(&toggle);
         let Some(c) = s.climate.as_deref() else {
-            body.append(&small("Averages aren't available yet. They load from the weather archive after the forecast; try again in a moment."));
+            body.append(&small(&gettext(
+                "Averages aren't available yet. They load from the weather archive after the forecast; try again in a moment.",
+            )));
             return;
         };
-        let month = MONTHS[(c.month.clamp(1, 12) - 1) as usize];
+        let month = month_name(c.month.clamp(1, 12) as usize);
         if !s.precip {
             let high = f.daily.temperature_2m_max[0];
             let diff = units::temp_delta(high - c.avg_high).round() as i64;
-            headline(body, &format!("{}° from average", if diff > 0 { format!("+{diff}") } else { diff.to_string() }), &format!("10-year average high: {}", deg(c.avg_high)));
+            let diff = if diff > 0 { format!("+{diff}") } else { diff.to_string() };
+            // xgettext:c-format
+            let value = i18n_f("%s° from average", &[&diff]);
+            // xgettext:c-format
+            headline(body, &value, &i18n_f("10-year average high: %s", &[&deg(c.avg_high)]));
             let today = conv(days::day_points(f, days::today(f), Col::Temp), units::temp);
             let (low, high_range) = (units::temp(c.range_low), units::temp(c.range_high));
             let (lo, hi) = days::stats(&today).map_or((low, high_range), |st| (st.min, st.max));
@@ -527,31 +555,33 @@ impl Details {
                 height: 150,
                 ..Default::default()
             }));
-            body.append(&small(&format!("━ Today    ▒ 10-year range ({} to {})", deg(c.range_low), deg(c.range_high))));
+            // xgettext:c-format
+            let range = i18n_f("10-year range (%s to %s)", &[&deg(c.range_low), &deg(c.range_high)]);
+            body.append(&small(&format!("━ {}    ▒ {range}", gettext("Today"))));
             body.append(&separator());
+            let args = [day_month(days::today(f)), deg(c.range_low), deg(c.range_high), deg(c.avg_high), deg(high)];
+            let args: Vec<&str> = args.iter().map(String::as_str).collect();
             body.append(&section(
-                "Summary",
-                &format!(
-                    "For {}, daily temperatures over the last 10 years ranged from {} to {}, and the average high was {}. Today's high is {}.",
-                    day_month(days::today(f)),
-                    deg(c.range_low),
-                    deg(c.range_high),
-                    deg(c.avg_high),
-                    deg(high)
+                &gettext("Summary"),
+                &i18n_f(
+                    // xgettext:c-format
+                    "For %s, daily temperatures over the last 10 years ranged from %s to %s, and the average high was %s. Today's high is %s.",
+                    &args,
                 ),
             ));
             body.append(&separator());
             body.append(&section(
-                "Monthly Averages",
-                &format!(
-                    "In {month} over the last 10 years, the average daily low was {} and the average daily high was {}.",
-                    deg(c.month_low),
-                    deg(c.month_high)
+                &gettext("Monthly Averages"),
+                &i18n_f(
+                    // xgettext:c-format
+                    "In %s over the last 10 years, the average daily low was %s and the average daily high was %s.",
+                    &[&month, &deg(c.month_low), &deg(c.month_high)],
                 ),
             ));
         } else {
             let this = c.monthly_precip[(c.month - 1) as usize];
-            headline(body, &this.map_or("--".into(), days::mm), &format!("Average for {month}, last 10 years"));
+            // xgettext:c-format
+            headline(body, &this.map_or("--".into(), days::mm), &i18n_f("Average for %s, last 10 years", &[&month]));
             let points: Vec<(f64, Option<f64>)> =
                 c.monthly_precip.iter().enumerate().map(|(i, v)| (i as f64, v.map(units::precip))).collect();
             let max = points.iter().filter_map(|p| p.1).fold(0.0, f64::max);
@@ -567,12 +597,13 @@ impl Details {
                 ..Default::default()
             }));
             body.append(&separator());
+            let (total, wet) = (this.map_or("--".into(), days::mm), (c.month_wet_days.round() as i64).to_string());
             body.append(&section(
-                "Summary",
-                &format!(
-                    "{month} has averaged {} of precipitation over the last 10 years, with about {} days of at least 1 mm.",
-                    this.map_or("--".into(), days::mm),
-                    c.month_wet_days.round() as i64
+                &gettext("Summary"),
+                &i18n_f(
+                    // xgettext:c-format
+                    "%s has averaged %s of precipitation over the last 10 years, with about %s days of at least 1 mm.",
+                    &[&month, &total, &wet],
                 ),
             ));
         }
@@ -584,7 +615,7 @@ impl Details {
         let start = i.saturating_sub(7).min(all.len().saturating_sub(8));
         let grid = gtk::Grid::builder().column_homogeneous(true).row_spacing(2).build();
         for (col, date) in all.iter().skip(start).take(8).enumerate() {
-            let letter = label(&days::weekday(date)[..1], &["day-letter"]);
+            let letter = label(&days::weekday_letter(days::weekday_index(date)), &["day-letter"]);
             grid.attach(&letter, col as i32, 0, 1, 1);
             let b = gtk::Button::builder().label(date[8..10].trim_start_matches('0')).halign(gtk::Align::Center).build();
             b.add_css_class("day");
@@ -644,8 +675,8 @@ impl Details {
                 let mut marks = vec![];
                 if let Some(st) = days::stats(&p) {
                     let at = |v: f64| p.iter().find(|q| q.1 == Some(v)).map(|q| q.0);
-                    marks.extend(at(st.min).map(|h| (h, st.min, "L".to_string())));
-                    marks.extend(at(st.max).map(|h| (h, st.max, "H".to_string())));
+                    marks.extend(at(st.min).map(|h| (h, st.min, gettext_q("lowest temperature|L"))));
+                    marks.extend(at(st.max).map(|h| (h, st.max, gettext_q("highest temperature|H"))));
                 }
                 let temp = chart::chart(Chart {
                     series: vec![Series { points: p, kind: Kind::Area, dashed: false, color: BLUE }],
@@ -663,8 +694,8 @@ impl Details {
                 });
                 let toggle = adw::ToggleGroup::new();
                 toggle.add_css_class("round");
-                toggle.add(adw::Toggle::builder().name("actual").label("Actual").build());
-                toggle.add(adw::Toggle::builder().name("feels").label("Feels Like").build());
+                toggle.add(adw::Toggle::builder().name("actual").label(gettext("Actual")).build());
+                toggle.add(adw::Toggle::builder().name("feels").label(gettext("Feels Like")).build());
                 toggle.set_active_name(Some(if s.feels { "feels" } else { "actual" }));
                 let me = Rc::downgrade(self);
                 toggle.connect_active_name_notify(move |t| {
@@ -674,11 +705,11 @@ impl Details {
                     }
                 });
                 let about = if s.feels {
-                    "What the temperature feels like as a result of humidity, sunlight or wind."
+                    gettext("What the temperature feels like as a result of humidity, sunlight or wind.")
                 } else {
-                    "The actual temperature."
+                    gettext("The actual temperature.")
                 };
-                let mut out = vec![icon_row(f, &s.date).upcast(), temp.upcast(), toggle.upcast(), small(about).upcast(), separator().upcast()];
+                let mut out = vec![icon_row(f, &s.date).upcast(), temp.upcast(), toggle.upcast(), small(&about).upcast(), separator().upcast()];
                 out.extend(chance(f, &s.date, now));
                 out
             }
@@ -706,7 +737,7 @@ impl Details {
                     hover: Some(|v| format!("{} {}", v.round() as i64, units::speed_unit())),
                     height: 170,
                 })
-                .upcast(), legend(&[("Wind", false), ("Gusts", true)]).upcast()]
+                .upcast(), legend(&[(&gettext("Wind"), false), (&gettext("Gusts"), true)]).upcast()]
             }
             Metric::Uv => {
                 let p = points(Col::Uv);
@@ -716,7 +747,7 @@ impl Details {
                     series: vec![Series { points: p, kind: Kind::Area, dashed: false, color: GREEN }],
                     y,
                     ticks: ticks_every(y, 1.0, ""),
-                    bands: vec![(1.0, "Low".into()), (3.5, "Moderate".into()), (6.5, "High".into()), (8.5, "Very High".into())],
+                    bands: vec![(1.0, gettext("Low")), (3.5, gettext("Moderate")), (6.5, gettext("High")), (8.5, gettext("Very High"))],
                     top,
                     marks: vec![],
                     now,
@@ -736,7 +767,7 @@ impl Details {
                     series: vec![Series { points: conv(points(Col::Precip), units::precip), kind: Kind::Bars, dashed: false, color: BLUE }],
                     y,
                     ticks: vec![],
-                    bands: vec![(units::precip(0.6), "Light".into()), (units::precip(3.0), "Moderate".into()), (units::precip(8.0), "Heavy".into())],
+                    bands: vec![(units::precip(0.6), gettext("Light")), (units::precip(3.0), gettext("Moderate")), (units::precip(8.0), gettext("Heavy"))],
                     top: vec![],
                     marks: vec![],
                     now,
@@ -748,7 +779,7 @@ impl Details {
                 })
                 .upcast()];
                 out.extend(chance(f, &s.date, now));
-                out.push(small("The chance for the whole day tends to be higher than the chance for each hour.").upcast());
+                out.push(small(&gettext("The chance for the whole day tends to be higher than the chance for each hour.")).upcast());
                 out
             }
             Metric::Visibility => {
@@ -840,9 +871,6 @@ impl Details {
 
 const BLUE: Rgb = (0.45, 0.78, 1.0);
 const SUN: Rgb = (1.0, 0.82, 0.35);
-const MONTHS: [&str; 12] = [
-    "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",
-];
 const TEAL: Rgb = (0.35, 0.8, 0.85);
 const GREEN: Rgb = (0.23, 0.71, 0.29);
 const WHITE: Rgb = (0.95, 0.95, 0.95);
@@ -972,15 +1000,20 @@ fn icon_row(f: &Forecast, date: &str) -> gtk::Box {
 fn chance(f: &Forecast, date: &str, now: Option<f64>) -> Vec<gtk::Widget> {
     let p = days::day_points(f, date, Col::Chance);
     let peak = days::stats(&p).map_or(0, |s| s.max.round() as i64);
-    let day = match days::day_word(f, date).as_str() {
-        "Today" => "Today's".to_string(),
-        "Yesterday" => "Yesterday's".to_string(),
-        "Tomorrow" => "Tomorrow's".to_string(),
-        _ => format!("{}'s", days::weekday(date)),
+    let peak = peak.to_string();
+    let line = match days::offset(f, date) {
+        // xgettext:c-format
+        Some(0) => i18n_f("Today's chance: %s%%", &[&peak]),
+        // xgettext:c-format
+        Some(-1) => i18n_f("Yesterday's chance: %s%%", &[&peak]),
+        // xgettext:c-format
+        Some(1) => i18n_f("Tomorrow's chance: %s%%", &[&peak]),
+        // xgettext:c-format
+        _ => i18n_f("%s's chance: %s%%", &[&days::weekday(date), &peak]),
     };
-    let head = label("Chance of Precipitation", &["detail-h"]);
+    let head = label(&gettext("Chance of Precipitation"), &["detail-h"]);
     head.set_xalign(0.0);
-    let line = small(&format!("{day} chance: {peak}%"));
+    let line = small(&line);
     let y = (0.0, 100.0);
     let c = chart::chart(Chart {
         series: vec![Series { points: p, kind: Kind::Area, dashed: false, color: BLUE }],
@@ -1008,7 +1041,7 @@ fn legend(items: &[(&str, bool)]) -> gtk::Box {
 }
 
 fn title(metric: Metric) -> gtk::Box {
-    title_with(metric.glyph(), metric.title())
+    title_with(metric.glyph(), &metric.title())
 }
 
 fn title_with(glyph: &str, text: &str) -> gtk::Box {
@@ -1049,7 +1082,43 @@ fn rows(items: &[(&str, String)]) -> gtk::Box {
 
 /// Twelve months on a chart's horizontal axis, labelled by initial and named in full on hover.
 fn month_axis() -> (f64, f64, Vec<(f64, String)>, fn(f64) -> String) {
-    (0.0, 12.0, MONTHS.iter().enumerate().map(|(i, m)| (i as f64, m[..1].to_string())).collect(), |m| MONTHS[(m as usize).min(11)].to_string())
+    (0.0, 12.0, (1..=12).map(|m| (m as f64 - 1.0, month_letter(m))).collect(), |m| month_name((m as usize).min(11) + 1))
+}
+
+/// Month name, 1 for January.
+fn month_name(m: usize) -> String {
+    match m {
+        1 => gettext("January"),
+        2 => gettext("February"),
+        3 => gettext("March"),
+        4 => gettext("April"),
+        5 => gettext("May"),
+        6 => gettext("June"),
+        7 => gettext("July"),
+        8 => gettext("August"),
+        9 => gettext("September"),
+        10 => gettext("October"),
+        11 => gettext("November"),
+        _ => gettext("December"),
+    }
+}
+
+/// One-letter month, 1 for January.
+fn month_letter(m: usize) -> String {
+    match m {
+        1 => gettext_q("January|J"),
+        2 => gettext_q("February|F"),
+        3 => gettext_q("March|M"),
+        4 => gettext_q("April|A"),
+        5 => gettext_q("May|M"),
+        6 => gettext_q("June|J"),
+        7 => gettext_q("July|J"),
+        8 => gettext_q("August|A"),
+        9 => gettext_q("September|S"),
+        10 => gettext_q("October|O"),
+        11 => gettext_q("November|N"),
+        _ => gettext_q("December|D"),
+    }
 }
 
 /// "08:01" for minutes after local midnight.
@@ -1062,8 +1131,10 @@ fn clock(minutes: f64) -> String {
 fn duration(minutes: f64) -> String {
     let m = minutes.round() as i64;
     match (m / 60, m % 60) {
-        (h, 0) => format!("{h} hrs"),
-        (h, min) => format!("{h} hrs {min} min"),
+        // xgettext:c-format
+        (h, 0) => i18n_f("%s hrs", &[&h.to_string()]),
+        // xgettext:c-format
+        (h, min) => i18n_f("%s hrs %s min", &[&h.to_string(), &min.to_string()]),
     }
 }
 
@@ -1084,7 +1155,34 @@ fn thousands(n: i64) -> String {
 fn day_month(date: &str) -> String {
     let m: usize = date.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(1);
     let d: u32 = date.get(8..10).and_then(|s| s.parse().ok()).unwrap_or(1);
-    format!("{d} {}", MONTHS[m.clamp(1, 12) - 1])
+    let d = d.to_string();
+    let d = [d.as_str()];
+    match m {
+        // xgettext:c-format
+        1 => i18n_f("%s January", &d),
+        // xgettext:c-format
+        2 => i18n_f("%s February", &d),
+        // xgettext:c-format
+        3 => i18n_f("%s March", &d),
+        // xgettext:c-format
+        4 => i18n_f("%s April", &d),
+        // xgettext:c-format
+        5 => i18n_f("%s May", &d),
+        // xgettext:c-format
+        6 => i18n_f("%s June", &d),
+        // xgettext:c-format
+        7 => i18n_f("%s July", &d),
+        // xgettext:c-format
+        8 => i18n_f("%s August", &d),
+        // xgettext:c-format
+        9 => i18n_f("%s September", &d),
+        // xgettext:c-format
+        10 => i18n_f("%s October", &d),
+        // xgettext:c-format
+        11 => i18n_f("%s November", &d),
+        // xgettext:c-format
+        _ => i18n_f("%s December", &d),
+    }
 }
 
 fn section(head: &str, text: &str) -> gtk::Box {
@@ -1113,9 +1211,8 @@ fn separator() -> gtk::Separator {
 
 /// "Friday, 11 December 2026" for "2026-12-11".
 fn long_date(date: &str) -> String {
-    let m: usize = date.get(5..7).and_then(|s| s.parse().ok()).unwrap_or(1);
-    let d: u32 = date.get(8..10).and_then(|s| s.parse().ok()).unwrap_or(1);
-    format!("{}, {d} {} {}", days::weekday(date), MONTHS[(m.clamp(1, 12)) - 1], &date[..4])
+    // xgettext:c-format
+    i18n_f("%s, %s %s", &[&days::weekday(date), &day_month(date), &date[..4]])
 }
 
 #[cfg(test)]

@@ -1,0 +1,1611 @@
+# Kiwi Weather translation template.
+# Copyright (C) 2026 kem-a
+# This file is distributed under the same license as the kiwi-weather package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kiwi-weather 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/kem-a/kiwi-weather/issues\n"
+"POT-Creation-Date: 2026-12-19 20:02+0200\n"
+"PO-Revision-Date: 2026-12-19 19:18+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/days.rs:27
+msgid "Conditions"
+msgstr "天気"
+
+#: src/days.rs:28
+msgid "Wind"
+msgstr "風"
+
+#: src/days.rs:29
+msgid "UV Index"
+msgstr "UV指数"
+
+#: src/days.rs:30
+msgid "Precipitation"
+msgstr "降水量"
+
+#: src/days.rs:31
+msgid "Visibility"
+msgstr "視程"
+
+#: src/days.rs:32
+msgid "Humidity"
+msgstr "湿度"
+
+#: src/days.rs:33
+msgid "Pressure"
+msgstr "気圧"
+
+#: src/days.rs:34
+msgid "Sun"
+msgstr "太陽"
+
+#: src/days.rs:35
+msgid "Moon"
+msgstr "月"
+
+#: src/days.rs:36
+msgid "Averages"
+msgstr "平均"
+
+#: src/days.rs:179
+msgid "Today"
+msgstr "今日"
+
+#: src/days.rs:180
+msgid "Yesterday"
+msgstr "昨日"
+
+#: src/days.rs:181
+msgid "Tomorrow"
+msgstr "明日"
+
+#: src/days.rs:196
+msgid "On Monday"
+msgstr "月曜日"
+
+#: src/days.rs:197
+msgid "On Tuesday"
+msgstr "火曜日"
+
+#: src/days.rs:198
+msgid "On Wednesday"
+msgstr "水曜日"
+
+#: src/days.rs:199
+msgid "On Thursday"
+msgstr "木曜日"
+
+#: src/days.rs:200
+msgid "On Friday"
+msgstr "金曜日"
+
+#: src/days.rs:201
+msgid "On Saturday"
+msgstr "土曜日"
+
+#: src/days.rs:202
+msgid "On Sunday"
+msgstr "日曜日"
+
+#: src/days.rs:209
+msgid "Monday"
+msgstr "月曜日"
+
+#: src/days.rs:210
+msgid "Tuesday"
+msgstr "火曜日"
+
+#: src/days.rs:211
+msgid "Wednesday"
+msgstr "水曜日"
+
+#: src/days.rs:212
+msgid "Thursday"
+msgstr "木曜日"
+
+#: src/days.rs:213
+msgid "Friday"
+msgstr "金曜日"
+
+#: src/days.rs:214
+msgid "Saturday"
+msgstr "土曜日"
+
+#: src/days.rs:215
+msgid "Sunday"
+msgstr "日曜日"
+
+#: src/days.rs:222
+msgid "Monday|M"
+msgstr "月"
+
+#: src/days.rs:223
+msgid "Tuesday|T"
+msgstr "火"
+
+#: src/days.rs:224
+msgid "Wednesday|W"
+msgstr "水"
+
+#: src/days.rs:225
+msgid "Thursday|T"
+msgstr "木"
+
+#: src/days.rs:226
+msgid "Friday|F"
+msgstr "金"
+
+#: src/days.rs:227
+msgid "Saturday|S"
+msgstr "土"
+
+#: src/days.rs:228
+msgid "Sunday|S"
+msgstr "日"
+
+#: src/days.rs:250
+msgid "perfectly clear"
+msgstr "視界良好"
+
+#: src/days.rs:251
+msgid "slightly hazy"
+msgstr "うすいもや"
+
+#: src/days.rs:252
+msgid "hazy"
+msgstr "もや"
+
+#: src/days.rs:253
+msgid "foggy"
+msgstr "霧"
+
+#: src/days.rs:261
+msgid "No data"
+msgstr "データなし"
+
+#: src/days.rs:265
+#, c-format
+msgid "Actual: %s"
+msgstr "実際の気温：%s"
+
+#: src/days.rs:273
+#, c-format
+msgid "Feels like, %s"
+msgstr "体感温度（%s）"
+
+#: src/days.rs:280
+#, c-format
+msgid "Gusts: %s"
+msgstr "突風：%s"
+
+#: src/days.rs:286
+#, c-format
+msgid "Gusts up to %s"
+msgstr "突風 最大%s"
+
+#: src/days.rs:293
+msgid "World Health Organization UVI"
+msgstr "世界保健機関（WHO）UVI"
+
+#: src/days.rs:298
+msgid "Total for the day"
+msgstr "1日の合計"
+
+#: src/days.rs:309
+#, c-format
+msgid "Dew point: %s"
+msgstr "露点：%s"
+
+#: src/days.rs:313 src/days.rs:329
+msgid "Average"
+msgstr "平均"
+
+#: src/days.rs:315
+#, c-format
+msgid "Average; dew point %s to %s"
+msgstr "平均、露点 %s～%s"
+
+#: src/days.rs:322
+msgid "Rising"
+msgstr "上昇中"
+
+#: src/days.rs:323
+msgid "Falling"
+msgstr "下降中"
+
+#: src/days.rs:324
+msgid "Steady"
+msgstr "安定"
+
+#: src/days.rs:356
+msgid "No data."
+msgstr "データがありません。"
+
+#: src/days.rs:364
+#, c-format
+msgid "%s, wind speeds were %s to %s."
+msgstr "%sの風速は%s～%sでした。"
+
+#: src/days.rs:366
+#, c-format
+msgid "%s, wind speeds are %s to %s."
+msgstr "%sの風速は%s～%sです。"
+
+#: src/days.rs:368
+#, c-format
+msgid "%s, wind speeds will be %s to %s."
+msgstr "%sの風速は%s～%sの見込みです。"
+
+#: src/days.rs:371
+#, c-format
+msgid "%s, wind speeds were %s to %s, with gusts up to %s."
+msgstr "%sの風速は%s～%sで、突風は最大%sでした。"
+
+#: src/days.rs:375
+#, c-format
+msgid "%s, wind speeds are %s to %s, with gusts up to %s."
+msgstr "%sの風速は%s～%sで、突風は最大%sです。"
+
+#: src/days.rs:379
+#, c-format
+msgid "%s, wind speeds will be %s to %s, with gusts up to %s."
+msgstr "%sの風速は%s～%sで、突風は最大%sの見込みです。"
+
+#: src/days.rs:386
+#, c-format
+msgid "Wind is currently %s from the %s."
+msgstr "現在は%2$sの風、風速%1$sです。"
+
+#: src/days.rs:401
+#, c-format
+msgid "Use sun protection %s–%s."
+msgstr "%s～%sは日焼け対策をしましょう。"
+
+#: src/days.rs:404
+#, c-format
+msgid "%s levels all day."
+msgstr "終日「%s」レベルです。"
+
+#: src/days.rs:412
+#, c-format
+msgid "%s, there was no precipitation."
+msgstr "%sは降水がありませんでした。"
+
+#: src/days.rs:414
+#, c-format
+msgid "%s, no precipitation is expected."
+msgstr "%sは降水の予想はありません。"
+
+#: src/days.rs:416
+#, c-format
+msgid "%s, %s fell."
+msgstr "%sの降水量は%sでした。"
+
+#: src/days.rs:418
+#, c-format
+msgid "%s, %s is expected."
+msgstr "%sは%sの降水が予想されます。"
+
+#: src/days.rs:428
+#, c-format
+msgid "The chance is highest around %s, at %s%%."
+msgstr "確率は%s頃が最も高く、%s%%です。"
+
+#: src/days.rs:440
+#, c-format
+msgid "%s, the visibility was %s, at %s to %s."
+msgstr "%sは%sで、視程は%s～%sでした。"
+
+#: src/days.rs:442
+#, c-format
+msgid "%s, the visibility is %s, at %s to %s."
+msgstr "%sは%sで、視程は%s～%sです。"
+
+#: src/days.rs:444
+#, c-format
+msgid "%s, the visibility will be %s, at %s to %s."
+msgstr "%sは%sで、視程は%s～%sの見込みです。"
+
+#: src/days.rs:455
+#, c-format
+msgid "%s, the average humidity was %s%%. The dew point was %s to %s."
+msgstr "%sの平均湿度は%s%%でした。露点は%s～%sでした。"
+
+#: src/days.rs:457
+#, c-format
+msgid "%s, the average humidity is %s%%. The dew point is %s to %s."
+msgstr "%sの平均湿度は%s%%です。露点は%s～%sです。"
+
+#: src/days.rs:459
+#, c-format
+msgid "%s, the average humidity will be %s%%. The dew point will be %s to %s."
+msgstr "%sの平均湿度は%s%%、露点は%s～%sの見込みです。"
+
+#: src/days.rs:467
+#, c-format
+msgid "%s, the average humidity was %s%%."
+msgstr "%sの平均湿度は%s%%でした。"
+
+#: src/days.rs:469
+#, c-format
+msgid "%s, the average humidity is %s%%."
+msgstr "%sの平均湿度は%s%%です。"
+
+#: src/days.rs:471
+#, c-format
+msgid "%s, the average humidity will be %s%%."
+msgstr "%sの平均湿度は%s%%の見込みです。"
+
+#: src/days.rs:483
+#, c-format
+msgid "%s, the average pressure was %s, and the lowest was %s."
+msgstr "%sの平均気圧は%sで、最低気圧は%sでした。"
+
+#: src/days.rs:485
+#, c-format
+msgid "%s, the average pressure is %s, and the lowest is %s."
+msgstr "%sの平均気圧は%sで、最低気圧は%sです。"
+
+#: src/days.rs:487
+#, c-format
+msgid "%s, the average pressure will be %s, and the lowest will be %s."
+msgstr "%sの平均気圧は%s、最低気圧は%sの見込みです。"
+
+#: src/days.rs:495
+#, c-format
+msgid "Pressure is currently %s and rising."
+msgstr "現在の気圧は%sで、上昇中です。"
+
+#: src/days.rs:497
+#, c-format
+msgid "Pressure is currently %s and falling."
+msgstr "現在の気圧は%sで、下降中です。"
+
+#: src/days.rs:499
+#, c-format
+msgid "Pressure is currently %s and steady."
+msgstr "現在の気圧は%sで、安定しています。"
+
+#: src/days.rs:535
+msgid "The peak wind speed is higher than the day before."
+msgstr "最大風速は前日を上回っています。"
+
+#: src/days.rs:536
+msgid "The peak wind speed is lower than the day before."
+msgstr "最大風速は前日を下回っています。"
+
+#: src/days.rs:537
+msgid "The peak wind speed is similar to the day before."
+msgstr "最大風速は前日と同程度です。"
+
+#: src/days.rs:540
+msgid "The peak UV index is higher than the day before."
+msgstr "UV指数の最大値は前日を上回っています。"
+
+#: src/days.rs:541
+msgid "The peak UV index is lower than the day before."
+msgstr "UV指数の最大値は前日を下回っています。"
+
+#: src/days.rs:542
+msgid "The peak UV index is similar to the day before."
+msgstr "UV指数の最大値は前日と同程度です。"
+
+#: src/days.rs:545
+msgid "Total precipitation is higher than the day before."
+msgstr "総降水量は前日を上回っています。"
+
+#: src/days.rs:546
+msgid "Total precipitation is lower than the day before."
+msgstr "総降水量は前日を下回っています。"
+
+#: src/days.rs:547
+msgid "Total precipitation is similar to the day before."
+msgstr "総降水量は前日と同程度です。"
+
+#: src/days.rs:550
+msgid "The average visibility is higher than the day before."
+msgstr "平均視程は前日を上回っています。"
+
+#: src/days.rs:551
+msgid "The average visibility is lower than the day before."
+msgstr "平均視程は前日を下回っています。"
+
+#: src/days.rs:552
+msgid "The average visibility is similar to the day before."
+msgstr "平均視程は前日と同程度です。"
+
+#: src/days.rs:555
+msgid "The average humidity is higher than the day before."
+msgstr "平均湿度は前日を上回っています。"
+
+#: src/days.rs:556
+msgid "The average humidity is lower than the day before."
+msgstr "平均湿度は前日を下回っています。"
+
+#: src/days.rs:557
+msgid "The average humidity is similar to the day before."
+msgstr "平均湿度は前日と同程度です。"
+
+#: src/detail.rs:281
+msgid "Daily Summary"
+msgstr "1日の概要"
+
+#: src/detail.rs:285
+msgid "Daily Comparison"
+msgstr "前日との比較"
+
+#: src/detail.rs:290
+msgid "About Pressure"
+msgstr "気圧について"
+
+#: src/detail.rs:292
+msgid ""
+"Significant, rapid changes in pressure are used to predict changes in the "
+"weather. A drop may mean rain or snow is coming; rising pressure usually "
+"brings settled weather."
+msgstr ""
+"気圧の急激で大きな変化は、天気の変化を予測するのに使われます。気圧が下がると"
+"雨や雪が近づいている可能性があり、気圧が上がると通常は天気が安定します。"
+
+#: src/detail.rs:308 src/detail.rs:312
+msgid "Sunrise"
+msgstr "日の出"
+
+#: src/detail.rs:308
+msgid "Sunrise today"
+msgstr "今日の日の出"
+
+#: src/detail.rs:310
+msgid "Sunset"
+msgstr "日の入り"
+
+#: src/detail.rs:310
+msgid "Sunset today"
+msgstr "今日の日の入り"
+
+#: src/detail.rs:312
+msgid "Sunrise tomorrow"
+msgstr "明日の日の出"
+
+#: src/detail.rs:314
+msgid "Midnight Sun"
+msgstr "白夜"
+
+#: src/detail.rs:314
+msgid "The sun stays up all day."
+msgstr "太陽は一日中沈みません。"
+
+#: src/detail.rs:316
+msgid "Polar Night"
+msgstr "極夜"
+
+#: src/detail.rs:316
+msgid "The sun stays below the horizon today."
+msgstr "今日は太陽が地平線の上に昇りません。"
+
+#: src/detail.rs:318
+msgid "No sun times for this place."
+msgstr "この場所の日の出・日の入りの時刻はありません。"
+
+#: src/detail.rs:342 src/detail.rs:432
+msgid "None"
+msgstr "なし"
+
+#: src/detail.rs:350
+msgid "First Light"
+msgstr "夜明け"
+
+#: src/detail.rs:351
+msgid "Sunrise Today"
+msgstr "今日の日の出"
+
+#: src/detail.rs:352
+msgid "Sunset Today"
+msgstr "今日の日の入り"
+
+#: src/detail.rs:353
+msgid "Last Light"
+msgstr "日暮れ"
+
+#: src/detail.rs:354
+msgid "Total Daylight"
+msgstr "昼の長さ"
+
+#: src/detail.rs:364
+msgid "Daylight Through the Year"
+msgstr "1年間の昼の長さ"
+
+#: src/detail.rs:380
+#, c-format
+msgid "The sun doesn't set from about %s to about %s."
+msgstr "%s頃から%s頃まで太陽は沈みません。"
+
+#: src/detail.rs:382
+#, c-format
+msgid "The sun doesn't rise from about %s to about %s."
+msgstr "%s頃から%s頃まで太陽は昇りません。"
+
+#: src/detail.rs:391
+#, c-format
+msgid "Longest day: %s on %s."
+msgstr "昼が最も長い日：%2$s（%1$s）。"
+
+#: src/detail.rs:396
+#, c-format
+msgid "Shortest day: %s on %s."
+msgstr "昼が最も短い日：%2$s（%1$s）。"
+
+#: src/detail.rs:408
+msgid "No moon data for this place."
+msgstr "この場所の月のデータはありません。"
+
+#: src/detail.rs:423
+#, c-format
+msgid "%s at %s"
+msgstr "%s %s"
+
+#: src/detail.rs:438
+msgid "Illumination"
+msgstr "輝面比"
+
+#: src/detail.rs:439
+msgid "Moonrise"
+msgstr "月の出"
+
+#: src/detail.rs:440
+msgid "Moonset"
+msgstr "月の入り"
+
+#: src/detail.rs:441
+msgid "Next Full Moon"
+msgstr "次の満月"
+
+#: src/detail.rs:441
+msgid "Unknown"
+msgstr "不明"
+
+#: src/detail.rs:442
+msgid "Distance"
+msgstr "距離"
+
+#: src/detail.rs:462
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: src/detail.rs:480
+#, c-format
+msgid "%s %s"
+msgstr "%2$s年%1$s"
+
+#: src/detail.rs:503
+msgid "Full moon"
+msgstr "満月"
+
+#: src/detail.rs:518
+msgid "Temperature"
+msgstr "気温"
+
+#: src/detail.rs:531
+msgid ""
+"Averages aren't available yet. They load from the weather archive after the "
+"forecast; try again in a moment."
+msgstr ""
+"平均値はまだ利用できません。予報の取得後に気象アーカイブから読み込まれます。"
+"しばらくしてからもう一度お試しください。"
+
+#: src/detail.rs:541
+#, c-format
+msgid "%s° from average"
+msgstr "平均より%s°"
+
+#: src/detail.rs:543
+#, c-format
+msgid "10-year average high: %s"
+msgstr "10年平均の最高気温：%s"
+
+#: src/detail.rs:559
+#, c-format
+msgid "10-year range (%s to %s)"
+msgstr "10年間の範囲（%s～%s）"
+
+#: src/detail.rs:565 src/detail.rs:602
+msgid "Summary"
+msgstr "概要"
+
+#: src/detail.rs:568
+#, c-format
+msgid ""
+"For %s, daily temperatures over the last 10 years ranged from %s to %s, and "
+"the average high was %s. Today's high is %s."
+msgstr ""
+"過去10年間の%sの気温は%s～%sで、平均最高気温は%sでした。今日の最高気温は%sで"
+"す。"
+
+#: src/detail.rs:574
+msgid "Monthly Averages"
+msgstr "月平均"
+
+#: src/detail.rs:577
+#, c-format
+msgid ""
+"In %s over the last 10 years, the average daily low was %s and the average "
+"daily high was %s."
+msgstr "過去10年間の%sの平均最低気温は%s、平均最高気温は%sでした。"
+
+#: src/detail.rs:584
+#, c-format
+msgid "Average for %s, last 10 years"
+msgstr "%sの平均（過去10年間）"
+
+#: src/detail.rs:605
+#, c-format
+msgid ""
+"%s has averaged %s of precipitation over the last 10 years, with about %s "
+"days of at least 1 mm."
+msgstr ""
+"過去10年間の%sの平均降水量は%sで、1 mm以上の降水があった日は約%s日でした。"
+
+#: src/detail.rs:678
+msgid "lowest temperature|L"
+msgstr "最低"
+
+#: src/detail.rs:679
+msgid "highest temperature|H"
+msgstr "最高"
+
+#: src/detail.rs:697
+msgid "Actual"
+msgstr "実際"
+
+#: src/detail.rs:698
+msgid "Feels Like"
+msgstr "体感温度"
+
+#: src/detail.rs:708
+msgid ""
+"What the temperature feels like as a result of humidity, sunlight or wind."
+msgstr "湿度、日差し、風の影響で感じられる温度です。"
+
+#: src/detail.rs:710
+msgid "The actual temperature."
+msgstr "実際の気温です。"
+
+#: src/detail.rs:740
+msgid "Gusts"
+msgstr "突風"
+
+#: src/detail.rs:750
+msgid "Low"
+msgstr "低い"
+
+#: src/detail.rs:750 src/detail.rs:770
+msgid "Moderate"
+msgstr "中程度"
+
+#: src/detail.rs:750
+msgid "High"
+msgstr "高い"
+
+#: src/detail.rs:750
+msgid "Very High"
+msgstr "非常に高い"
+
+#: src/detail.rs:770
+msgid "Light"
+msgstr "弱い"
+
+#: src/detail.rs:770
+msgid "Heavy"
+msgstr "強い"
+
+#: src/detail.rs:782
+msgid ""
+"The chance for the whole day tends to be higher than the chance for each "
+"hour."
+msgstr "1日全体の確率は、1時間ごとの確率より高くなる傾向があります。"
+
+#: src/detail.rs:1006
+#, c-format
+msgid "Today's chance: %s%%"
+msgstr "今日の確率：%s%%"
+
+#: src/detail.rs:1008
+#, c-format
+msgid "Yesterday's chance: %s%%"
+msgstr "昨日の確率：%s%%"
+
+#: src/detail.rs:1010
+#, c-format
+msgid "Tomorrow's chance: %s%%"
+msgstr "明日の確率：%s%%"
+
+#: src/detail.rs:1012
+#, c-format
+msgid "%s's chance: %s%%"
+msgstr "%sの確率：%s%%"
+
+#: src/detail.rs:1014
+msgid "Chance of Precipitation"
+msgstr "降水確率"
+
+#: src/detail.rs:1091
+msgid "January"
+msgstr "1月"
+
+#: src/detail.rs:1092
+msgid "February"
+msgstr "2月"
+
+#: src/detail.rs:1093
+msgid "March"
+msgstr "3月"
+
+#: src/detail.rs:1094
+msgid "April"
+msgstr "4月"
+
+#: src/detail.rs:1095
+msgid "May"
+msgstr "5月"
+
+#: src/detail.rs:1096
+msgid "June"
+msgstr "6月"
+
+#: src/detail.rs:1097
+msgid "July"
+msgstr "7月"
+
+#: src/detail.rs:1098
+msgid "August"
+msgstr "8月"
+
+#: src/detail.rs:1099
+msgid "September"
+msgstr "9月"
+
+#: src/detail.rs:1100
+msgid "October"
+msgstr "10月"
+
+#: src/detail.rs:1101
+msgid "November"
+msgstr "11月"
+
+#: src/detail.rs:1102
+msgid "December"
+msgstr "12月"
+
+#: src/detail.rs:1109
+msgid "January|J"
+msgstr "1"
+
+#: src/detail.rs:1110
+msgid "February|F"
+msgstr "2"
+
+#: src/detail.rs:1111
+msgid "March|M"
+msgstr "3"
+
+#: src/detail.rs:1112
+msgid "April|A"
+msgstr "4"
+
+#: src/detail.rs:1113
+msgid "May|M"
+msgstr "5"
+
+#: src/detail.rs:1114
+msgid "June|J"
+msgstr "6"
+
+#: src/detail.rs:1115
+msgid "July|J"
+msgstr "7"
+
+#: src/detail.rs:1116
+msgid "August|A"
+msgstr "8"
+
+#: src/detail.rs:1117
+msgid "September|S"
+msgstr "9"
+
+#: src/detail.rs:1118
+msgid "October|O"
+msgstr "10"
+
+#: src/detail.rs:1119
+msgid "November|N"
+msgstr "11"
+
+#: src/detail.rs:1120
+msgid "December|D"
+msgstr "12"
+
+#: src/detail.rs:1135
+#, c-format
+msgid "%s hrs"
+msgstr "%s時間"
+
+#: src/detail.rs:1137
+#, c-format
+msgid "%s hrs %s min"
+msgstr "%s時間%s分"
+
+#: src/detail.rs:1162
+#, c-format
+msgid "%s January"
+msgstr "1月%s日"
+
+#: src/detail.rs:1164
+#, c-format
+msgid "%s February"
+msgstr "2月%s日"
+
+#: src/detail.rs:1166
+#, c-format
+msgid "%s March"
+msgstr "3月%s日"
+
+#: src/detail.rs:1168
+#, c-format
+msgid "%s April"
+msgstr "4月%s日"
+
+#: src/detail.rs:1170
+#, c-format
+msgid "%s May"
+msgstr "5月%s日"
+
+#: src/detail.rs:1172
+#, c-format
+msgid "%s June"
+msgstr "6月%s日"
+
+#: src/detail.rs:1174
+#, c-format
+msgid "%s July"
+msgstr "7月%s日"
+
+#: src/detail.rs:1176
+#, c-format
+msgid "%s August"
+msgstr "8月%s日"
+
+#: src/detail.rs:1178
+#, c-format
+msgid "%s September"
+msgstr "9月%s日"
+
+#: src/detail.rs:1180
+#, c-format
+msgid "%s October"
+msgstr "10月%s日"
+
+#: src/detail.rs:1182
+#, c-format
+msgid "%s November"
+msgstr "11月%s日"
+
+#: src/detail.rs:1184
+#, c-format
+msgid "%s December"
+msgstr "12月%s日"
+
+#: src/detail.rs:1215
+#, c-format
+msgid "%s, %s %s"
+msgstr "%3$s年%2$s %1$s"
+
+#: src/details.rs:98
+msgid "New Moon"
+msgstr "新月"
+
+#: src/details.rs:99
+msgid "Waxing Crescent"
+msgstr "三日月"
+
+#: src/details.rs:100
+msgid "First Quarter"
+msgstr "上弦の月"
+
+#: src/details.rs:101
+msgid "Waxing Gibbous"
+msgstr "十三夜月"
+
+#: src/details.rs:102
+msgid "Full Moon"
+msgstr "満月"
+
+#: src/details.rs:103
+msgid "Waning Gibbous"
+msgstr "寝待月"
+
+#: src/details.rs:104
+msgid "Last Quarter"
+msgstr "下弦の月"
+
+#: src/details.rs:105
+msgid "Waning Crescent"
+msgstr "有明月"
+
+#: src/details.rs:127
+#, c-format
+msgid "%s for the rest of the day."
+msgstr "この後は終日「%s」レベルです。"
+
+#: src/details.rs:144
+#, c-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s日後"
+
+#: src/details.rs:169
+#, c-format
+msgid "About %s of snow expected tomorrow."
+msgstr "明日は約%sの降雪が予想されます。"
+
+#: src/details.rs:172
+#, c-format
+msgid "%s expected tomorrow."
+msgstr "明日は%sの降水が予想されます。"
+
+#: src/details.rs:174
+msgid "None expected tomorrow."
+msgstr "明日は降水の予想はありません。"
+
+#: src/integration.rs:109
+#, c-format
+msgid "Wind (%s)"
+msgstr "風（%s）"
+
+#: src/location.rs:68 src/location.rs:166 src/location.rs:187
+msgid "Location services aren't available."
+msgstr "位置情報サービスを利用できません。"
+
+#: src/location.rs:136
+msgid "Location access was denied."
+msgstr "位置情報へのアクセスが拒否されました。"
+
+#: src/location.rs:136
+msgid "The location service didn't answer."
+msgstr "位置情報サービスから応答がありませんでした。"
+
+#: src/location.rs:198
+msgid "No location was found."
+msgstr "位置情報が見つかりませんでした。"
+
+#: src/main.rs:62
+msgid "Start without showing the window"
+msgstr "ウィンドウを表示せずに起動"
+
+#: src/prefs.rs:48
+msgid "Units"
+msgstr "単位"
+
+#: src/prefs.rs:51
+msgid "Metric"
+msgstr "メートル法"
+
+#: src/prefs.rs:52
+msgid "Imperial"
+msgstr "ヤード・ポンド法"
+
+#: src/prefs.rs:60
+msgid "°F also switches to mph, inches, miles and inHg"
+msgstr "°Fにすると、mph、インチ、マイル、inHgにも切り替わります"
+
+#: src/prefs.rs:66
+msgid "Appearance"
+msgstr "外観"
+
+#: src/prefs.rs:68
+msgid "Weather Animations"
+msgstr "天気アニメーション"
+
+#: src/prefs.rs:69
+msgid "Moving rain, snow, clouds and stars behind the forecast"
+msgstr "予報の背景で雨、雪、雲、星が動きます"
+
+#: src/prefs.rs:79
+msgid "Sky"
+msgstr "空"
+
+#: src/prefs.rs:83
+msgid ""
+"Plasma uses your color scheme, Breeze controls and KWin title bars. Title "
+"bars change after a restart."
+msgstr ""
+"Plasmaでは、配色、Breezeのコントロール、KWinのタイトルバーを使用します。タイ"
+"トルバーは再起動後に変わります。"
+
+#: src/prefs.rs:85
+msgid "Adwaita follows the system’s light or dark style"
+msgstr "Adwaitaはシステムのライト／ダークスタイルに従います"
+
+#: src/prefs.rs:95
+msgid "Style"
+msgstr "スタイル"
+
+#: src/prefs.rs:103
+msgid "Location"
+msgstr "位置情報"
+
+#: src/prefs.rs:105
+msgid "Use My Location"
+msgstr "現在地を使用"
+
+#: src/prefs.rs:107
+msgid ""
+"Shows the weather where you are, from the system location service. Only "
+"coordinates rounded to about 1 km go to Open-Meteo."
+msgstr ""
+"システムの位置情報サービスを使って、現在地の天気を表示します。Open-Meteoに送"
+"信されるのは、約1 km単位に丸めた座標だけです。"
+
+#: src/prefs.rs:121
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: src/prefs.rs:124
+msgid ""
+"A weather button with the temperature, drawn by the Kiwi extension. Click it "
+"to open Kiwi Weather, which keeps running when its window is closed."
+msgstr ""
+"Kiwi拡張機能が表示する、気温付きの天気ボタンです。クリックするとKiwi Weather"
+"が開きます。Kiwi Weatherはウィンドウを閉じても実行を続けます。"
+
+#: src/prefs.rs:127
+msgid ""
+"A tray icon with the weather and temperature. Click it to open Kiwi Weather, "
+"which keeps running when its window is closed."
+msgstr ""
+"天気と気温を表示するトレイアイコンです。クリックするとKiwi Weatherが開きま"
+"す。Kiwi Weatherはウィンドウを閉じても実行を続けます。"
+
+#: src/prefs.rs:129
+msgid ""
+"Needs the Kiwi extension or a tray extension, such as AppIndicator Support."
+msgstr ""
+"Kiwi拡張機能、またはAppIndicator Supportなどのトレイ拡張機能が必要です。"
+
+#: src/prefs.rs:131
+msgid "Needs a system tray, which isn't running."
+msgstr "システムトレイが必要ですが、実行されていません。"
+
+#: src/prefs.rs:133
+msgid "Show in Top Bar"
+msgstr "トップバーに表示"
+
+#: src/prefs.rs:142
+msgid "Run in Background"
+msgstr "バックグラウンドで実行"
+
+#: src/prefs.rs:143
+msgid ""
+"Keep running when the window is closed, so the top bar and date menu stay up "
+"to date"
+msgstr ""
+"ウィンドウを閉じても実行を続け、トップバーと日付メニューを最新の状態に保ちま"
+"す"
+
+#: src/prefs.rs:153
+msgid "Start on Login"
+msgstr "ログイン時に起動"
+
+#: src/prefs.rs:154
+msgid "Start without a window when you log in"
+msgstr "ログイン時にウィンドウを表示せずに起動します"
+
+#: src/prefs.rs:168
+msgid "Date Menu"
+msgstr "日付メニュー"
+
+#: src/prefs.rs:169
+msgid ""
+"GNOME only. The Kiwi GNOME Shell extension shows the next five hours in the "
+"date and calendar menu."
+msgstr ""
+"GNOMEのみ。Kiwi GNOME Shell拡張機能が、日付とカレンダーのメニューに今後5時間"
+"の天気を表示します。"
+
+#: src/prefs.rs:172
+msgid "Show in Date Menu"
+msgstr "日付メニューに表示"
+
+#: src/prefs.rs:173
+msgid "Needs the Kiwi extension, which isn’t running"
+msgstr "Kiwi拡張機能が必要ですが、実行されていません"
+
+#: src/prefs.rs:177
+msgid "Get Kiwi"
+msgstr "Kiwiを入手"
+
+#: src/prefs.rs:182
+msgid "Date Menu Shows"
+msgstr "日付メニューの表示内容"
+
+#: src/prefs.rs:205
+msgid "Preferences"
+msgstr "設定"
+
+#: src/prefs.rs:222
+msgid "Weather Data"
+msgstr "気象データ"
+
+#: src/prefs.rs:224
+msgid "Weather data"
+msgstr "気象データ"
+
+#: src/prefs.rs:227
+msgid "Weather data by Open-Meteo.com, licensed under CC BY 4.0."
+msgstr ""
+"気象データはOpen-Meteo.comによるもので、CC BY 4.0でライセンスされています。"
+
+#: src/prefs.rs:229
+msgid "Meteocons icons"
+msgstr "Meteoconsアイコン"
+
+#: src/prefs.rs:255
+msgid "Buy Me a Coffee"
+msgstr "Buy Me a Coffee"
+
+#: src/prefs.rs:261
+msgid "Sponsor Me ♡"
+msgstr "スポンサーになる ♡"
+
+#: src/prefs.rs:262
+msgid "Become a Sponsor on GitHub"
+msgstr "GitHubでスポンサーになる"
+
+#: src/prefs.rs:274
+#, c-format
+msgid "Star %s"
+msgstr "%sにスターを付ける"
+
+#: src/prefs.rs:276
+#, c-format
+msgid "Star %s on GitHub"
+msgstr "GitHubで%sにスターを付ける"
+
+#: src/prefs.rs:280
+msgid "Contributors"
+msgstr "貢献者"
+
+#: src/prefs.rs:281
+msgid "View Contributors on GitHub"
+msgstr "GitHubで貢献者を見る"
+
+#: src/prefs.rs:302
+#, c-format
+msgid "Support %s"
+msgstr "%sを支援"
+
+#: src/sky.rs:104
+msgid "Clear"
+msgstr "快晴"
+
+#: src/sky.rs:105
+msgid "Mostly Clear"
+msgstr "晴れ"
+
+#: src/sky.rs:106
+msgid "Partly Cloudy"
+msgstr "晴れ時々曇り"
+
+#: src/sky.rs:107
+msgid "Cloudy"
+msgstr "曇り"
+
+#: src/sky.rs:108
+msgid "Fog"
+msgstr "霧"
+
+#: src/sky.rs:109
+msgid "Freezing Fog"
+msgstr "着氷性の霧"
+
+#: src/sky.rs:110
+msgid "Light Drizzle"
+msgstr "弱い霧雨"
+
+#: src/sky.rs:111
+msgid "Drizzle"
+msgstr "霧雨"
+
+#: src/sky.rs:112
+msgid "Heavy Drizzle"
+msgstr "強い霧雨"
+
+#: src/sky.rs:113
+msgid "Freezing Drizzle"
+msgstr "着氷性の霧雨"
+
+#: src/sky.rs:114
+msgid "Light Rain"
+msgstr "小雨"
+
+#: src/sky.rs:115
+msgid "Rain"
+msgstr "雨"
+
+#: src/sky.rs:116
+msgid "Heavy Rain"
+msgstr "大雨"
+
+#: src/sky.rs:117
+msgid "Freezing Rain"
+msgstr "着氷性の雨"
+
+#: src/sky.rs:118
+msgid "Light Snow"
+msgstr "小雪"
+
+#: src/sky.rs:119
+msgid "Snow"
+msgstr "雪"
+
+#: src/sky.rs:120
+msgid "Heavy Snow"
+msgstr "大雪"
+
+#: src/sky.rs:121
+msgid "Snow Grains"
+msgstr "霧雪"
+
+#: src/sky.rs:122
+msgid "Light Showers"
+msgstr "弱いにわか雨"
+
+#: src/sky.rs:123
+msgid "Showers"
+msgstr "にわか雨"
+
+#: src/sky.rs:124
+msgid "Heavy Showers"
+msgstr "強いにわか雨"
+
+#: src/sky.rs:125
+msgid "Snow Showers"
+msgstr "にわか雪"
+
+#: src/sky.rs:126
+msgid "Heavy Snow Showers"
+msgstr "強いにわか雪"
+
+#: src/sky.rs:127
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+#: src/sky.rs:128
+msgid "Thunderstorm with Hail"
+msgstr "ひょうを伴う雷雨"
+
+#: src/sky.rs:141
+#, c-format
+msgid "H:%s  L:%s"
+msgstr "最高:%s  最低:%s"
+
+#: src/sky.rs:161
+msgid "Extreme"
+msgstr "極端に高い"
+
+#. TRANSLATORS: compass directions, abbreviated
+#: src/sky.rs:169
+msgid "N"
+msgstr "北"
+
+#: src/sky.rs:170
+msgid "NNE"
+msgstr "北北東"
+
+#: src/sky.rs:171
+msgid "NE"
+msgstr "北東"
+
+#: src/sky.rs:172
+msgid "ENE"
+msgstr "東北東"
+
+#: src/sky.rs:173
+msgid "E"
+msgstr "東"
+
+#: src/sky.rs:174
+msgid "ESE"
+msgstr "東南東"
+
+#: src/sky.rs:175
+msgid "SE"
+msgstr "南東"
+
+#: src/sky.rs:176
+msgid "SSE"
+msgstr "南南東"
+
+#: src/sky.rs:177
+msgid "S"
+msgstr "南"
+
+#: src/sky.rs:178
+msgid "SSW"
+msgstr "南南西"
+
+#: src/sky.rs:179
+msgid "SW"
+msgstr "南西"
+
+#: src/sky.rs:180
+msgid "WSW"
+msgstr "西南西"
+
+#: src/sky.rs:181
+msgid "W"
+msgstr "西"
+
+#: src/sky.rs:182
+msgid "WNW"
+msgstr "西北西"
+
+#: src/sky.rs:183
+msgid "NW"
+msgstr "北西"
+
+#: src/sky.rs:184
+msgid "NNW"
+msgstr "北北西"
+
+#: src/sky.rs:190
+msgid "Wind is making it feel colder."
+msgstr "風の影響で実際より寒く感じられます。"
+
+#: src/sky.rs:191
+msgid "Humidity is making it feel warmer."
+msgstr "湿度の影響で実際より暑く感じられます。"
+
+#: src/sky.rs:192
+msgid "Similar to the actual temperature."
+msgstr "実際の気温とほぼ同じです。"
+
+#: src/sky.rs:198
+msgid "Perfectly clear view."
+msgstr "視界は良好です。"
+
+#: src/sky.rs:199
+msgid "Light haze is reducing visibility."
+msgstr "うすいもやで視界がやや悪くなっています。"
+
+#: src/sky.rs:200
+msgid "Haze is affecting visibility."
+msgstr "もやで視界が悪くなっています。"
+
+#: src/sky.rs:201
+msgid "Fog is limiting visibility."
+msgstr "霧で視界が限られています。"
+
+#: src/tray.rs:45
+msgid "Open Kiwi Weather"
+msgstr "Kiwi Weatherを開く"
+
+#: src/tray.rs:47
+msgid "Quit"
+msgstr "終了"
+
+#: src/tray.rs:113
+#, c-format
+msgid "Feels like %s"
+msgstr "体感温度 %s"
+
+#: src/tray.rs:115
+#, c-format
+msgid "H:%s L:%s"
+msgstr "最高:%s 最低:%s"
+
+#: src/tray.rs:117
+#, c-format
+msgid "Wind %s %s"
+msgstr "%2$sの風 %1$s"
+
+#: src/tray.rs:119
+#, c-format
+msgid "Humidity %s%%"
+msgstr "湿度 %s%%"
+
+#: src/tray.rs:123
+#, c-format
+msgid "Precipitation chance %s%%"
+msgstr "降水確率 %s%%"
+
+#: src/units.rs:33
+msgid "Fahrenheit (°F)"
+msgstr "華氏（°F）"
+
+#: src/units.rs:33
+msgid "Celsius (°C)"
+msgstr "摂氏（°C）"
+
+#: src/view.rs:80
+msgid "Chance of Precipitation (%)"
+msgstr "降水確率（%）"
+
+#: src/view.rs:82
+#, c-format
+msgid "Wind Speed (%s)"
+msgstr "風速（%s）"
+
+#: src/view.rs:84
+#, c-format
+msgid "Temperature (%s)"
+msgstr "気温（%s）"
+
+#: src/view.rs:116
+#, c-format
+msgid "Weather data by %s · Icons by %s"
+msgstr "気象データ：%s · アイコン：%s"
+
+#: src/view.rs:305
+msgid "Now"
+msgstr "今"
+
+#: src/view.rs:442
+msgid "Direction"
+msgstr "風向"
+
+#: src/view.rs:492
+#, c-format
+msgid "Sunset: %s"
+msgstr "日の入り：%s"
+
+#: src/view.rs:494
+#, c-format
+msgid "Sunrise: %s"
+msgstr "日の出：%s"
+
+#: src/view.rs:538
+msgid "No average available yet."
+msgstr "平均値はまだありません。"
+
+#: src/view.rs:544
+msgid "from average daily high"
+msgstr "平均最高気温との差"
+
+#: src/view.rs:546
+#, c-format
+msgid "H:%s"
+msgstr "最高:%s"
+
+#: src/view.rs:569
+#, c-format
+msgid "The dew point is %s right now."
+msgstr "現在の露点は%sです。"
+
+#. TRANSLATORS: short weekday names
+#: src/view.rs:741
+msgid "Mon"
+msgstr "月"
+
+#: src/view.rs:742
+msgid "Tue"
+msgstr "火"
+
+#: src/view.rs:743
+msgid "Wed"
+msgstr "水"
+
+#: src/view.rs:744
+msgid "Thu"
+msgstr "木"
+
+#: src/view.rs:745
+msgid "Fri"
+msgstr "金"
+
+#: src/view.rs:746
+msgid "Sat"
+msgstr "土"
+
+#: src/view.rs:747
+msgid "weekday|Sun"
+msgstr "日"
+
+#: src/window.rs:66
+msgid "Search for a city"
+msgstr "都市を検索"
+
+#: src/window.rs:94
+msgid "Try Again"
+msgstr "再試行"
+
+#: src/window.rs:97
+msgid "Couldn't Load the Weather"
+msgstr "天気を読み込めませんでした"
+
+#: src/window.rs:100
+msgid "Add a City"
+msgstr "都市を追加"
+
+#: src/window.rs:103
+msgid "No Cities"
+msgstr "都市がありません"
+
+#: src/window.rs:104
+msgid "Search for a city to see its weather."
+msgstr "都市を検索して天気を確認しましょう。"
+
+#: src/window.rs:126
+msgid "Toggle Sidebar"
+msgstr "サイドバーの表示切り替え"
+
+#: src/window.rs:133
+#, c-format
+msgid "_Support %s"
+msgstr "%sを支援(_S)"
+
+#: src/window.rs:136
+msgid "_Preferences"
+msgstr "設定(_P)"
+
+#: src/window.rs:138
+#, c-format
+msgid "_About %s"
+msgstr "%sについて(_A)"
+
+#: src/window.rs:141
+msgid "_Quit"
+msgstr "終了(_Q)"
+
+#: src/window.rs:145
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+#: src/window.rs:346
+msgid "My Location"
+msgstr "現在地"
+
+#: src/window.rs:412
+msgid ""
+"Nothing can show it. GNOME needs the Kiwi extension or a tray extension, "
+"such as AppIndicator Support."
+msgstr ""
+"表示する手段がありません。GNOMEではKiwi拡張機能、またはAppIndicator Supportな"
+"どのトレイ拡張機能が必要です。"
+
+#: src/window.rs:414
+msgid "No system tray is available."
+msgstr "システムトレイを利用できません。"
+
+#: src/window.rs:499
+msgid "Couldn't change starting on login."
+msgstr "ログイン時の起動設定を変更できませんでした。"
+
+#: src/window.rs:659
+msgid "The request crashed."
+msgstr "リクエストがクラッシュしました。"
+
+#: src/window.rs:797
+msgid "Current location"
+msgstr "現在地"
+
+#: src/window.rs:818
+msgid "Remove City"
+msgstr "都市を削除"
+
+#: src/window.rs:859
+msgid "Search failed"
+msgstr "検索に失敗しました"
+
+#: src/window.rs:864
+msgid "No results"
+msgstr "結果がありません"

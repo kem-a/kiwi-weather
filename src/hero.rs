@@ -160,8 +160,8 @@ impl Hero {
         texts[CITY] = place.name.clone();
         texts[NOW] = format!("{now} | ");
         texts[TEMP] = now;
-        texts[DESC] = sky::description(f.current.weather_code).into();
-        texts[HL] = format!("H:{}  L:{}", deg(f.daily.temperature_2m_max[0]), deg(f.daily.temperature_2m_min[0]));
+        texts[DESC] = sky::description(f.current.weather_code);
+        texts[HL] = sky::high_low(f.daily.temperature_2m_max[0], f.daily.temperature_2m_min[0]);
         for (line, text) in self.imp().lines.iter().zip(texts) {
             line.set_visible(!text.is_empty());
             line.set_text(&text);
