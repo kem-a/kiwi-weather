@@ -169,6 +169,12 @@ for domain in kiwi-weather gtk40 glib20 libadwaita; do
     restore_locale_domain "$domain"
 done
 
+# ── Bundle AppStream metainfo ───────────────────────────────────────
+# quick-sharun copies a share/ folder only when its name is a string in
+# the binary, so it leaves the metainfo out.
+install -Dm644 /usr/share/metainfo/com.github.KiwiWeather.metainfo.xml \
+    "$APPDIR/share/metainfo/com.github.KiwiWeather.metainfo.xml"
+
 # ── Create AppImage ─────────────────────────────────────────────────
 "$QS" --make-appimage
 
