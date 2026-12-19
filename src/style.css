@@ -28,6 +28,8 @@ window.weather overlay-split-view > .sidebar-pane { background: none; }
 .city-list { background: none; }
 .city-list row { padding: 4px 8px; background: none; }
 .city-list row:selected .city-card { box-shadow: inset 0 0 0 1px alpha(white, 0.5), 0 1px 3px alpha(black, 0.25); }
+/* A dragged card leaves a gap. Its drag image is a live copy, which `opacity: 0` would stop drawing. */
+.city-list row.dragged { filter: opacity(0); }
 .city-card { border-radius: 12px; padding: 10px 12px; min-height: 64px; }
 .city-name { font-size: 17px; font-weight: 700; }
 .city-cond { font-size: 12px; font-weight: 500; opacity: 0.85; }
@@ -112,6 +114,7 @@ popover.detail.closing > contents { animation: detail-shrink 150ms ease-in forwa
 .adwaita .city-card { background: none; color: inherit; box-shadow: none; }
 .adwaita .city-list row:hover .city-card { background: color-mix(in srgb, currentColor 7%, transparent); }
 .adwaita .city-list row:selected .city-card { background: color-mix(in srgb, currentColor 10%, transparent); box-shadow: none; }
+.adwaita .city-list row.dragged .city-card { background: var(--popover-bg-color); }
 .adwaita .city-list button.remove { background: color-mix(in srgb, currentColor 15%, transparent); color: inherit; }
 .adwaita .hero { text-shadow: none; }
 .adwaita .glass { background-color: var(--card-bg-color); color: var(--card-fg-color); border-radius: 12px;

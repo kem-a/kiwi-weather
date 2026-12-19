@@ -1,4 +1,5 @@
-//! A grid cell whose card glides to its new place and size when the grid changes layout.
+//! A cell whose card glides to its new place and size when the layout around it changes,
+//! or when the cell is told to hold the card off its own place.
 
 use adw::prelude::*;
 use gtk::graphene::Point;
@@ -18,6 +19,8 @@ mod imp {
         pub progress: Cell<f64>,
         /// Set when the layout changes: the next allocation starts a glide.
         pub armed: Cell<bool>,
+        /// How far below its cell the card is held.
+        pub shift: Cell<f32>,
         pub anim: OnceCell<adw::TimedAnimation>,
     }
 
@@ -56,6 +59,16 @@ mod imp {
         }
     }
 
+    impl Glide {
+        /// The cell's corner in the page's coordinates.
+        pub fn origin(&self) -> Option<Point> {
+            let obj = self.obj();
+            // The clamp is the page: it holds whichever layout is shown. In the sidebar the list is.
+            let page = obj.ancestor(adw::Clamp::static_type()).or_else(|| obj.ancestor(gtk::ListBox::static_type()))?;
+            obj.compute_point(&page, &Point::zero())
+        }
+    }
+
     impl WidgetImpl for Glide {
         fn request_mode(&self) -> gtk::SizeRequestMode {
             self.child.borrow().as_ref().map_or(gtk::SizeRequestMode::ConstantSize, |c| c.request_mode())
@@ -67,11 +80,8 @@ mod imp {
 
         fn size_allocate(&self, width: i32, height: i32, _baseline: i32) {
             let Some(child) = self.child.borrow().clone() else { return };
-            let obj = self.obj();
-            // The clamp is the page: it holds whichever layout is shown.
-            let origin = obj.ancestor(adw::Clamp::static_type()).and_then(|page| obj.compute_point(&page, &Point::zero()));
-            let Some(origin) = origin else { return child.allocate(width, height, -1, None) };
-            let to = [origin.x(), origin.y(), width as f32, height as f32];
+            let Some(origin) = self.origin() else { return child.allocate(width, height, -1, None) };
+            let to = [origin.x(), origin.y() + self.shift.get(), width as f32, height as f32];
             if self.armed.take() && self.shown.get().is_some() {
                 self.from.set(self.shown.get());
                 // A replayed animation keeps its old value until the next frame.
@@ -84,7 +94,9 @@ mod imp {
                 _ => to,
             };
             self.shown.set(Some(now));
-            let offset = gsk::Transform::new().translate(&Point::new(now[0] - to[0], now[1] - to[1]));
+            // Whole pixels: text drawn between them leaves a trail where the card has no background.
+            let step = Point::new((now[0] - origin.x()).round(), (now[1] - origin.y()).round());
+            let offset = gsk::Transform::new().translate(&step);
             child.allocate(now[2].round() as i32, now[3].round() as i32, -1, Some(offset));
         }
     }
@@ -112,5 +124,21 @@ impl Glide {
     pub fn glide(&self) {
         self.imp().armed.set(true);
         self.queue_allocate();
+    }
+
+    /// Hold the card `dy` below the cell, gliding there; 0 lets it back.
+    pub fn set_shift(&self, dy: f32) {
+        let imp = self.imp();
+        let old = imp.shift.replace(dy);
+        if old == dy {
+            return;
+        }
+        // A resting card stands at its cell, which may have moved unseen: a parent that only
+        // changes place is not allocated again.
+        let resting = !imp.armed.get() && (imp.from.get().is_none() || imp.progress.get() >= 1.0);
+        if let (true, Some(origin)) = (resting, imp.origin()) {
+            imp.shown.set(Some([origin.x(), origin.y() + old, self.width() as f32, self.height() as f32]));
+        }
+        self.glide();
     }
 }

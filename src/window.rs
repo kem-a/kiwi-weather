@@ -5,12 +5,13 @@ use crate::sky::{self, deg, Sky};
 use crate::sky_view::SkyView;
 use crate::view::{label, pill, vbox, WeatherView};
 use crate::climate::Climate;
+use crate::glide::Glide;
 use crate::i18n::{gettext, i18n_f};
 use crate::settings::{self, Settings};
 use crate::places::Row;
 use crate::{anim, autostart, climate, integration, kwin_frames, location, places, plasma_look, prefs, tray, APP_NAME};
 use adw::prelude::*;
-use gtk::{gio, glib, glib::clone, gsk};
+use gtk::{gdk, gio, glib, glib::clone, gsk};
 use std::cell::{Cell, RefCell};
 use std::{collections::HashMap, path::PathBuf, rc::Rc, time::Duration};
 
@@ -242,6 +243,7 @@ impl Ui {
             }
         }));
         ui.connect_search(&results, &side_stack);
+        ui.connect_reorder();
         ui.add_actions(app);
         ui.list.connect_row_selected(clone!(#[weak] ui, move |_, _| ui.on_selected()));
         ui.list.connect_row_activated(clone!(#[weak] ui, move |_, _| ui.close_sidebar_if_collapsed()));
@@ -822,10 +824,30 @@ impl Ui {
         remove.add_css_class("circular");
         remove.add_css_class("remove");
         let overlay = gtk::Overlay::builder().child(&card).build();
-        let row = gtk::ListBoxRow::builder().child(&overlay).build();
+        // The cell lets the card step aside for one being dragged.
+        let cell = Glide::new();
+        cell.set_child(&overlay);
+        let row = gtk::ListBoxRow::builder().child(&cell).build();
         if removable {
             overlay.add_overlay(&remove);
             remove.connect_clicked(clone!(#[weak(rename_to = ui)] self, #[weak] row, move |_| ui.remove_place(&row)));
+            // Dragging the card carries its row to the list's drop target.
+            let drag = gtk::DragSource::builder().actions(gdk::DragAction::MOVE).build();
+            drag.connect_prepare(clone!(#[weak] card, #[weak] row, #[upgrade_or] None, move |source, x, y| {
+                // The image includes the card's padding, which the pointer's coordinates leave out.
+                let edge = card.compute_bounds(&card)?;
+                let image = gtk::WidgetPaintable::new(Some(&card));
+                source.set_icon(Some(&image), (x as f32 - edge.x()) as i32, (y as f32 - edge.y()) as i32);
+                Some(gdk::ContentProvider::for_value(&row.to_value()))
+            }));
+            // `dragged` leaves a gap in the list and fills the drag image, the card itself, in the
+            // looks where it has no background.
+            drag.connect_drag_begin(clone!(#[weak] row, move |_, _| row.add_css_class("dragged")));
+            drag.connect_drag_end(clone!(#[weak(rename_to = ui)] self, #[weak] row, move |_, _, _| {
+                row.remove_css_class("dragged");
+                ui.open_gap(None);
+            }));
+            card.add_controller(drag);
         }
 
         let c = CityCard { card, cond, temp, hl };
@@ -834,6 +856,77 @@ impl Ui {
         }
         self.cards.borrow_mut().insert(places::key(p), c);
         row
+    }
+
+    /// A dragged city card opens a gap in the slot it is over, and dropping it moves it there.
+    fn connect_reorder(self: &Rc<Self>) {
+        let target = gtk::DropTarget::new(gtk::ListBoxRow::static_type(), gdk::DragAction::MOVE);
+        target.connect_motion(clone!(#[weak(rename_to = ui)] self, #[upgrade_or] gdk::DragAction::empty(), move |_, _, y| {
+            ui.open_gap(ui.drop_row(y).as_ref());
+            gdk::DragAction::MOVE
+        }));
+        target.connect_leave(clone!(#[weak(rename_to = ui)] self, move |_| ui.open_gap(None)));
+        target.connect_drop(clone!(#[weak(rename_to = ui)] self, #[upgrade_or] false, move |_, value, _, y| {
+            let (Ok(row), Some(onto)) = (value.get::<gtk::ListBoxRow>(), ui.drop_row(y)) else { return false };
+            // The cards already stand where the new order puts them.
+            ui.open_gap(None);
+            ui.move_place(&row, &onto);
+            true
+        }));
+        self.list.add_controller(target);
+    }
+
+    /// The city row a card dragged to `y` would land on: over the pinned "My Location" counts
+    /// as the first city, and below the last one as the last.
+    fn drop_row(&self, y: f64) -> Option<gtk::ListBoxRow> {
+        let row = self.list.row_at_y(y as i32).or_else(|| self.list.last_child().and_downcast())?;
+        if self.location_row.borrow().as_ref() == Some(&row) { self.list.row_at_index(1) } else { Some(row) }
+    }
+
+    /// Show where the dragged card would land: the cards between its own slot and `onto` step
+    /// over by one, which leaves `onto`'s slot free. `None` lets them back.
+    fn open_gap(&self, onto: Option<&gtk::ListBoxRow>) {
+        let rows: Vec<gtk::ListBoxRow> = (0..).map_while(|i| self.list.row_at_index(i)).collect();
+        let dragged = rows.iter().find(|r| r.has_css_class("dragged"));
+        let (from, to) = dragged.zip(onto).map_or((0, 0), |(row, onto)| (row.index(), onto.index()));
+        let step = dragged.and_then(|row| row.compute_bounds(&self.list)).map_or(0.0, |b| b.height());
+        for (i, row) in (0..).zip(&rows) {
+            let dy = if from < i && i <= to {
+                -step
+            } else if to <= i && i < from {
+                step
+            } else {
+                0.0
+            };
+            if let Some(cell) = row.child().and_downcast::<Glide>() {
+                cell.set_shift(dy);
+            }
+        }
+    }
+
+    /// Move a city's row into the slot of another.
+    fn move_place(&self, row: &gtk::ListBoxRow, onto: &gtk::ListBoxRow) {
+        let has_location = self.has_location();
+        let (Row::City(from), Row::City(to)) = (
+            places::row_kind(row.index() as usize, has_location),
+            places::row_kind(onto.index() as usize, has_location),
+        ) else {
+            return;
+        };
+        if from == to {
+            return;
+        }
+        let was_selected = row.is_selected();
+        places::move_to(&mut self.places.borrow_mut(), from, to);
+        self.save();
+        let slot = onto.index();
+        // A row removed while selected keeps its flag, and selecting it again would do nothing.
+        self.list.unselect_row(row);
+        self.list.remove(row);
+        self.list.insert(row, slot);
+        if was_selected {
+            self.list.select_row(Some(row));
+        }
     }
 
     /// Typing in the sidebar search swaps the city list for results; picking one adds it.

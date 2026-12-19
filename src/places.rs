@@ -24,6 +24,12 @@ pub fn neighbor(removed: usize, len: usize) -> Option<usize> {
     (len > 0).then(|| removed.min(len - 1))
 }
 
+/// Moves the city at `from` into slot `to`; the cities in between shift by one.
+pub fn move_to(list: &mut Vec<Place>, from: usize, to: usize) {
+    let p = list.remove(from);
+    list.insert(to, p);
+}
+
 /// What a sidebar row shows: the pinned "My Location" row comes first when present.
 #[derive(Debug, PartialEq, Eq)]
 pub enum Row {
@@ -106,6 +112,18 @@ mod tests {
         assert_eq!(neighbor(0, 2), Some(0));
         assert_eq!(neighbor(2, 2), Some(1));
         assert_eq!(neighbor(0, 0), None);
+    }
+
+    #[test]
+    fn move_to_takes_the_slot() {
+        let names = |v: &[Place]| v.iter().map(|p| p.name.as_str()).collect::<String>();
+        let mut v = vec![place("A", 1.0), place("B", 2.0), place("C", 3.0)];
+        move_to(&mut v, 0, 2);
+        assert_eq!(names(&v), "BCA");
+        move_to(&mut v, 2, 1);
+        assert_eq!(names(&v), "BAC");
+        move_to(&mut v, 1, 1);
+        assert_eq!(names(&v), "BAC");
     }
 
     #[test]

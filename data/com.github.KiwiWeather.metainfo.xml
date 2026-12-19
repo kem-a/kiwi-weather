@@ -72,9 +72,12 @@
     <release version="1.1.0" date="2026-12-19">
       <description>
         <ul>
+          <li>Add drag-and-drop reordering of saved cities in the sidebar. Fixes #4</li>
+          <li>Add translations for the UI with gettext and 22 languages</li>
+          <li>Shrink the header to a pinned title on scroll and glide cards between layouts</li>
+          <li>Update app store screenshots and captions</li>
           <li>Add Breeze look and KWin title bars for Plasma on KDE</li>
           <li>Add Adwaita style option that follows the system light/dark theme</li>
-          <li>Update app store screenshots and captions</li>
         </ul>
       </description>
     </release>
