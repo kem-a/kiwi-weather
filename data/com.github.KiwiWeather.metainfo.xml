@@ -44,23 +44,40 @@
   <url type="vcs-browser">https://github.com/kem-a/kiwi-weather</url>
   <screenshots>
     <screenshot type="default">
-      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/1_Oslo_night.png</image>
-      <caption>A clear night in Oslo with the wind forecast</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/1_hero.png</image>
+      <caption>Forecasts with animated skies</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/2_Paris_rain.png</image>
-      <caption>Light rain in Paris with the precipitation forecast</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/2_sky_theme.png</image>
+      <caption>A sky for every forecast</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/3_Florida_sun.png</image>
-      <caption>Sun and clouds in Florida, Uruguay</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/3_gnome_adwaita.png</image>
+      <caption>Native Adwaita look on GNOME</caption>
     </screenshot>
     <screenshot>
-      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/4_Cape_Town_cloudy.png</image>
-      <caption>A cloudy evening in Cape Town</caption>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/4_kde_plasma.png</image>
+      <caption>At home on KDE Plasma</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/5_top_bar_date_menu.png</image>
+      <caption>In your top bar and date menu</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/kem-a/kiwi-weather/main/data/screenshots/6_units.png</image>
+      <caption>Celsius or Fahrenheit</caption>
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.1.0" date="2026-12-19">
+      <description>
+        <ul>
+          <li>Add Breeze look and KWin title bars for Plasma on KDE</li>
+          <li>Add Adwaita style option that follows the system light/dark theme</li>
+          <li>Update app store screenshots and captions</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-15">
       <description>
         <p>Fixes "Show in Top Bar" turning itself off after the session is locked or the laptop sleeps.</p>
