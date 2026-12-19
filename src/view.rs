@@ -6,6 +6,8 @@ use crate::climate::Climate;
 use crate::days::{self, Col, Metric};
 use crate::detail::Details;
 use crate::details::{self, SunArc, Trend};
+use crate::glide::Glide;
+use crate::hero::Hero;
 use crate::sky::{self, deg, Sky};
 use crate::{gauges, icons, units};
 use adw::prelude::*;
@@ -72,7 +74,9 @@ fn metric_subtitle(id: &str) -> String {
 }
 
 pub struct WeatherView {
-    pub root: gtk::ScrolledWindow,
+    pub root: gtk::Overlay,
+    scroll: gtk::ScrolledWindow,
+    hero: Hero,
     layout: adw::MultiLayoutView,
     clamp: adw::Clamp,
     /// The Conditions tab, kept when the forecast refreshes.
@@ -88,6 +92,12 @@ impl WeatherView {
         layout.add_layout(grid_layout("narrow", &NARROW_CELLS));
         layout.add_layout(grid_layout("wide", &WIDE_CELLS));
         layout.set_layout_name("narrow");
+        // The hero, the first cell, is pinned over the pane; its slot only keeps the room for it.
+        let room = vbox(0);
+        layout.set_child("hero", &room);
+        for (slot, ..) in &NARROW_CELLS[1..] {
+            layout.set_child(slot, &Glide::new());
+        }
 
         let footer = label(
             "Weather data by <a href=\"https://open-meteo.com/\">Open-Meteo.com</a> · \
@@ -97,23 +107,44 @@ impl WeatherView {
         footer.set_use_markup(true);
         footer.set_wrap(true);
         footer.set_justify(gtk::Justification::Center);
-        layout.set_child("footer", &footer);
+        put(&layout, "footer", &footer);
 
         let clamp = adw::Clamp::builder().maximum_size(520).child(&layout).build();
-        let root = gtk::ScrolledWindow::builder()
+        let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
             .child(&clamp)
             .build();
+        let hero = Hero::new();
+        hero.set_valign(gtk::Align::Start);
+        hero.set_can_target(false);
+        // The page starts under the compact title and scrolls the rest of the text's room.
+        hero.connect_metrics(glib::clone!(#[weak] room, #[weak] scroll, move |range, compact| {
+            room.set_height_request(range);
+            scroll.set_margin_top(compact);
+        }));
+        scroll.vadjustment().connect_value_changed(glib::clone!(#[weak] hero, move |page| hero.set_scroll(page.value())));
+        scroll.add_css_class("cards");
+        let root = gtk::Overlay::builder().child(&scroll).build();
+        root.add_overlay(&hero);
+        // The compact title is above the scroller: the wheel scrolls the page there too.
+        forward_vertical_scroll(&root, scroll.vadjustment(), gtk::PropagationPhase::Bubble);
         // Popovers hang off the scroller, which outlives the cards they point at.
-        let details = Details::new(&root);
+        let details = Details::new(&scroll);
         let d = Rc::downgrade(&details);
-        layout.connect_layout_name_notify(move |_| {
+        layout.connect_layout_name_notify(move |layout| {
             if let Some(d) = d.upgrade() {
                 d.close();
+            }
+            for (slot, ..) in &NARROW_CELLS[1..] {
+                if let Some(cell) = layout.child(slot).and_downcast::<Glide>() {
+                    cell.glide();
+                }
             }
         });
         WeatherView {
             root,
+            scroll,
+            hero,
             layout,
             clamp,
             metric: Rc::new(RefCell::new(METRICS[0].0.into())),
@@ -144,7 +175,7 @@ impl WeatherView {
         let start = sky::hourly_start(f);
         let l = &self.layout;
         let d = &self.details;
-        l.set_child("hero", &hero(place, f));
+        self.hero.set(place, f);
         // The 10-day list follows the Conditions tab, now and whenever the tab changes.
         let rebuild_daily: Rc<dyn Fn(&str)> = {
             let (layout, d, rc) = (l.downgrade(), d.clone(), rc.clone());
@@ -152,16 +183,16 @@ impl WeatherView {
                 let Some(layout) = layout.upgrade() else { return };
                 let (card, rows) = daily(&rc, mode);
                 d.attach_rows(&card, &rc, rows);
-                layout.set_child("daily", &card);
+                put(&layout, "daily", &card);
             })
         };
-        let cond = conditions(f, start, &self.root.vadjustment(), &self.metric, rebuild_daily.clone());
+        let cond = conditions(f, start, &self.scroll.vadjustment(), &self.metric, rebuild_daily.clone());
         d.attach(&cond, rc, Metric::Conditions, false, None);
-        l.set_child("conditions", &cond);
+        put(l, "conditions", &cond);
         rebuild_daily(&self.metric.borrow());
         let avg = averages(f, climate.as_deref());
         d.attach(&avg, rc, Metric::Averages, false, climate);
-        l.set_child("averages", &avg);
+        put(l, "averages", &avg);
         for (slot, card, metric, feels) in [
             ("moon", moon(f), Metric::Moon, false),
             ("sun", sun(f), Metric::Sun, false),
@@ -174,8 +205,15 @@ impl WeatherView {
             ("pressure", pressure(f, start), Metric::Pressure, false),
         ] {
             d.attach(&card, rc, metric, feels, None);
-            l.set_child(slot, &card);
+            put(l, slot, &card);
         }
+    }
+}
+
+/// Put a card in its slot's glide cell.
+fn put(layout: &adw::MultiLayoutView, slot: &str, card: &impl IsA<gtk::Widget>) {
+    if let Some(cell) = layout.child(slot).and_downcast::<Glide>() {
+        cell.set_child(card);
     }
 }
 
@@ -197,22 +235,6 @@ fn grid_layout(name: &str, cells: &[Cell]) -> adw::Layout {
     let l = adw::Layout::new(&g);
     l.set_name(Some(name));
     l
-}
-
-fn hero(place: &Place, f: &Forecast) -> gtk::Box {
-    let c = &f.current;
-    let b = vbox(0);
-    b.add_css_class("hero");
-    let loc = place.subtitle();
-    if !loc.is_empty() {
-        b.append(&label(&loc.to_uppercase(), &["hero-loc"]));
-    }
-    b.append(&label(&place.name, &["hero-city"]));
-    b.append(&label(&deg(c.temperature_2m), &["hero-temp"]));
-    b.append(&label(sky::description(c.weather_code), &["hero-desc"]));
-    let hl = format!("H:{}  L:{}", deg(f.daily.temperature_2m_max[0]), deg(f.daily.temperature_2m_min[0]));
-    b.append(&label(&hl, &["hero-hl"]));
-    b
 }
 
 fn conditions(
@@ -303,14 +325,15 @@ fn strip(f: &Forecast, start: usize, metric: &str, page: &gtk::Adjustment) -> gt
         .vscrollbar_policy(gtk::PolicyType::Never)
         .child(&row)
         .build();
-    forward_vertical_scroll(&sw, page.clone());
+    forward_vertical_scroll(&sw, page.clone(), gtk::PropagationPhase::Capture);
     sw
 }
 
 /// Let the mouse wheel scroll the page while over a horizontal strip; Shift+wheel scrolls the strip.
-fn forward_vertical_scroll(strip: &gtk::ScrolledWindow, page: gtk::Adjustment) {
+/// In the bubble phase it only gets what the widgets under the pointer left unused.
+fn forward_vertical_scroll(from: &impl IsA<gtk::Widget>, page: gtk::Adjustment, phase: gtk::PropagationPhase) {
     let ctrl = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::BOTH_AXES);
-    ctrl.set_propagation_phase(gtk::PropagationPhase::Capture);
+    ctrl.set_propagation_phase(phase);
     ctrl.connect_scroll(move |ctrl, dx, dy| {
         let shift = ctrl.current_event_state().contains(gdk::ModifierType::SHIFT_MASK);
         if shift || dy.abs() <= dx.abs() {
@@ -323,7 +346,7 @@ fn forward_vertical_scroll(strip: &gtk::ScrolledWindow, page: gtk::Adjustment) {
         page.set_value(page.value() + dy * step);
         glib::Propagation::Stop
     });
-    strip.add_controller(ctrl);
+    from.add_controller(ctrl);
 }
 
 /// The 10-day card in the Conditions tab's mode, and each row's day label with its date for

@@ -8,6 +8,8 @@ mod days;
 mod detail;
 mod details;
 mod gauges;
+mod glide;
+mod hero;
 mod icons;
 mod integration;
 mod kwin_frames;

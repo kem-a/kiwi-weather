@@ -15,6 +15,9 @@ window.weather:not(.adwaita) { font-family: Inter, Cantarell, sans-serif; }
 .weather-pane, .city-card { color: white; }
 .weather-pane headerbar { background: none; box-shadow: none; color: white; }
 .weather-pane scrolledwindow, .weather-pane viewport { background: none; }
+/* The page scrolls under the pinned title, not under the header bar: no edge line or
+   overshoot glow across the text there. */
+scrolledwindow.cards > undershoot.top, scrolledwindow.cards > overshoot.top { background: none; box-shadow: none; }
 .weather-pane label link { color: white; }
 
 /* Sidebar: the current sky, darkened, instead of the default grey. */
