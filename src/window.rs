@@ -182,8 +182,8 @@ impl Ui {
         window.add_css_class("weather");
         // Hide the sidebar before the pane drops below the wide grid: 900sp pane + 1/4 sidebar = 1200sp.
         let collapse = adw::Breakpoint::new(adw::BreakpointCondition::parse("max-width: 1200sp").unwrap());
-        collapse.add_setter(&split, "collapsed", Some(&true.to_value()));
-        collapse.add_setter(&split, "show-sidebar", Some(&false.to_value()));
+        collapse.connect_apply(clone!(#[weak] split, move |_| collapse_sidebar(&split, true)));
+        collapse.connect_unapply(clone!(#[weak] split, move |_| collapse_sidebar(&split, false)));
         window.add_breakpoint(collapse);
         // Dev hook: WF_SIZE=WxH sets the starting window size.
         if let Ok(size) = std::env::var("WF_SIZE") {
@@ -1000,6 +1000,25 @@ impl CityCard {
         self.temp.set_text(&deg(c.temperature_2m));
         self.hl.set_text(&sky::high_low(f.daily.temperature_2m_max[0], f.daily.temperature_2m_min[0]));
     }
+}
+
+/// Collapse or expand the split view. On its own that hides or shows the sidebar at once, which
+/// is right for the first layout; later the sidebar is pinned and slides instead. A breakpoint
+/// switch unmaps the window content for a frame, which would skip the slide, so it waits for that.
+fn collapse_sidebar(split: &adw::OverlaySplitView, collapsed: bool) {
+    split.set_pin_sidebar(split.width() > 0);
+    split.set_collapsed(collapsed);
+    if !split.is_pin_sidebar() {
+        return;
+    }
+    // Several may wait at once while the window is resized quickly: follow the latest state.
+    split.add_tick_callback(|s, _| {
+        if !s.is_mapped() {
+            return glib::ControlFlow::Continue;
+        }
+        s.set_show_sidebar(!s.is_collapsed());
+        glib::ControlFlow::Break
+    });
 }
 
 /// The first descendant of `root` with this widget name.
