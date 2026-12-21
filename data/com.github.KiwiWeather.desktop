@@ -52,3 +52,4 @@ Keywords[uk]=погода;прогноз;температура;дощ;віте�
 Keywords[vi]=thời tiết;dự báo;nhiệt độ;mưa;gió;
 Keywords[zh_CN]=天气;预报;气温;雨;风;
 StartupNotify=true
+StartupWMClass=kiwi-weather
